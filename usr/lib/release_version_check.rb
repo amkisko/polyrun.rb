@@ -130,10 +130,12 @@ module ReleaseVersionCheck
   end
 
   def rubygems_platform_digests(version, gem_name)
-    response = http_get("https://rubygems.org/api/v1/versions/#{gem_name}.json")
-    abort "Could not read published platforms from RubyGems" unless response
+    code, body = http_get_response("https://rubygems.org/api/v1/versions/#{gem_name}.json")
+    # A never-published gem name returns 404; treat that as no platforms yet.
+    return {} if code == 404
+    abort "Could not read published platforms from RubyGems" unless code == 200 && body
 
-    JSON.parse(response).select { |entry| entry["number"] == version }
+    JSON.parse(body).select { |entry| entry["number"] == version }
       .to_h { |entry| [entry.fetch("platform"), entry.fetch("sha")] }
   rescue JSON::ParserError, KeyError
     abort "Could not read platform digests from RubyGems"
@@ -148,6 +150,11 @@ module ReleaseVersionCheck
   end
 
   def http_get(url)
+    code, body = http_get_response(url)
+    body if code == 200
+  end
+
+  def http_get_response(url)
     uri = URI(url)
     response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https", open_timeout: 5, read_timeout: 5) do |http|
       request = Net::HTTP::Get.new(uri)
@@ -155,8 +162,8 @@ module ReleaseVersionCheck
       http.request(request)
     end
 
-    response.body if response.is_a?(Net::HTTPSuccess)
+    [response.code.to_i, response.body]
   rescue
-    nil
+    [nil, nil]
   end
 end
