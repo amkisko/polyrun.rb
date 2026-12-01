@@ -13,6 +13,16 @@ RSpec.describe ReleaseVersionCheck do
 
         def self.rubygems_platform_digests(*)
           @registry_reads = @registry_reads.to_i + 1
+          if ENV["TEST_NEVER_CONFIRM_JAVA"]
+            return @registry_reads == 1 ? {} : {"ruby" => "ruby-digest"}
+          end
+          if ENV["TEST_DELAY_CONFIRMATION"]
+            return case @registry_reads
+            when 1 then {}
+            when 2 then {"ruby" => "ruby-digest"}
+            else {"ruby" => "ruby-digest", "java" => "java-digest"}
+            end
+          end
           if @registry_reads == 1
             ENV["TEST_PUBLISHED_SOURCE_DIGEST"] ? {"ruby" => ENV["TEST_PUBLISHED_SOURCE_DIGEST"]} : {}
           else
@@ -36,6 +46,10 @@ RSpec.describe ReleaseVersionCheck do
 
         def `(command)
           ""
+        end
+
+        def sleep(seconds)
+          puts "SLEEP:\#{seconds}"
         end
       end)
       load "usr/bin/release.rb"
@@ -80,6 +94,35 @@ RSpec.describe ReleaseVersionCheck do
     expect(status.exitstatus).to eq(1)
     expect(error).to include("RubyGems already has different bytes for platform ruby")
     expect(output).not_to include("EXEC:gem push")
+  end
+
+  it "waits for RubyGems to list both packages after upload" do
+    environment = {"TEST_DELAY_CONFIRMATION" => "1", "POLYRUN_RELEASE_CONFIRM_INTERVAL" => "0"}
+    output, error, status = Open3.capture3(environment, Gem.ruby, "-e", bootstrap, stdin_data: "\n")
+
+    aggregate_failures do
+      expect(status).to be_success, error
+      expect(output.lines.grep(/EXEC:gem push/).size).to eq(2)
+      expect(output).to include("SLEEP:0")
+      expect(output).to include("EXEC:gh release create")
+      expect(output).not_to include("has not confirmed both packages")
+    end
+  end
+
+  it "aborts when RubyGems never confirms both packages" do
+    environment = {
+      "TEST_NEVER_CONFIRM_JAVA" => "1",
+      "POLYRUN_RELEASE_CONFIRM_ATTEMPTS" => "2",
+      "POLYRUN_RELEASE_CONFIRM_INTERVAL" => "0"
+    }
+    output, error, status = Open3.capture3(environment, Gem.ruby, "-e", bootstrap, stdin_data: "\n")
+
+    aggregate_failures do
+      expect(status.exitstatus).to eq(1)
+      expect(error).to include("RubyGems has not confirmed both packages")
+      expect(output).to include("SLEEP:0")
+      expect(output).not_to include("EXEC:git tag")
+    end
   end
 
   it "builds installable source and Java variants without running the release" do
