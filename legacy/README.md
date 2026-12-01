@@ -93,20 +93,20 @@ The main gem includes database provisioning, the file-backed queue, the Quick ru
 
 ## Validate
 
-From the checkout root, run the focused specs on the project's current Ruby and the smoke on the target interpreter.
+From the checkout root, run the focused specs on the project's current Ruby and the smoke check.
 
 ```sh
 bundle exec rspec --options /dev/null legacy/spec
-POLYRUN_LEGACY_RUBY=/path/to/ruby-1.8.7 make smoke-legacy
+make smoke-legacy
 ```
 
-Set `POLYRUN_LEGACY_RUBY` to the MRI, JRuby, or TruffleRuby Native executable you want to check. The focused specs use the same variable for their CLI subprocesses. RSpec itself runs on the project's Ruby. The smoke target reports a skip when the variable is unset.
+Smoke defaults to `rbenv which ruby` (the active rbenv version, including `.ruby-version`). Override with `POLYRUN_LEGACY_RUBY` for another MRI, JRuby, or TruffleRuby Native executable. The focused specs use the same variable for their CLI subprocesses and otherwise use the current Ruby. RSpec itself runs on the project's Ruby.
 
 Both checks run without Rails. The focused specs use a fixture executable to check delegation to `bin/rails`. See the release matrix in [RFC 0011](../rfcs/0011-polyrun-legacy.md#compatibility-checks).
 
 ## Build and publish
 
-From the checkout root, run the following in a current Ruby environment with RubyGems publishing access. Set `POLYRUN_LEGACY_RUBY` so the release smoke check exercises a target interpreter. Release versions are set in `lib/polyrun/legacy/version.rb` relative to this directory.
+From the checkout root, run the following in a current Ruby environment with RubyGems publishing access. The release smoke uses the active rbenv Ruby unless `POLYRUN_LEGACY_RUBY` is set. Release versions are set in `lib/polyrun/legacy/version.rb` relative to this directory.
 
 ```sh
 make release-legacy

@@ -1,12 +1,10 @@
 require "json"
 require "open3"
 require "tmpdir"
+require_relative "../lib/legacy_ruby_executable"
 
-interpreter = ENV["POLYRUN_LEGACY_RUBY"]
-if interpreter.to_s.empty?
-  puts "Skipping legacy smoke. Set POLYRUN_LEGACY_RUBY to a Ruby executable."
-  exit 0
-end
+interpreter = LegacyRubyExecutable.resolve
+puts "Legacy smoke using #{interpreter}"
 
 def run(*arguments)
   stdout, stderr, status = if defined?(Bundler)
