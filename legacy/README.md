@@ -106,10 +106,10 @@ Both checks run without Rails. The focused specs use a fixture executable to che
 
 ## Build and publish
 
-From the checkout root, run the following in a current Ruby environment with RubyGems publishing access. Run the target-interpreter smoke before publishing. Release versions are set in `lib/polyrun/legacy/version.rb` relative to this directory.
+From the checkout root, run the following in a current Ruby environment with RubyGems publishing access. Set `POLYRUN_LEGACY_RUBY` so the release smoke check exercises a target interpreter. Release versions are set in `lib/polyrun/legacy/version.rb` relative to this directory.
 
 ```sh
-cd legacy
-gem build polyrun-legacy.gemspec
-gem push polyrun-legacy-0.1.0.gem
+make release-legacy
 ```
+
+The release runs the focused Legacy specs, the Legacy smoke check, builds `polyrun-legacy`, pushes to RubyGems, and creates the `polyrun-legacy-<version>` git tag and GitHub release. Use `ruby usr/bin/release_legacy.rb --build-only` for a local artifact, or `--artifacts DIR` to finish a partial publish.

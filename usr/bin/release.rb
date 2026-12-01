@@ -96,15 +96,9 @@ Dir.chdir(root_dir) do
     execute_command(Shellwords.join(["gem", "push", artifact.fetch(:path)]))
   end
   # MFA and registry indexing can lag the versions API right after a successful push.
-  confirm_attempts = Integer(ENV.fetch("POLYRUN_RELEASE_CONFIRM_ATTEMPTS", "12"))
-  confirm_interval = Float(ENV.fetch("POLYRUN_RELEASE_CONFIRM_INTERVAL", "2"))
-  confirmed = confirm_attempts.times.any? do |index|
-    published = ReleaseVersionCheck.rubygems_platform_digests(version, gem_name)
-    break true if ReleaseArtifacts.pending_uploads(artifacts, published).empty?
-
-    sleep(confirm_interval) if index < confirm_attempts - 1
-    false
-  end
+  confirmed = ReleaseArtifacts.wait_for_confirmation!(artifacts, lambda {
+    ReleaseVersionCheck.rubygems_platform_digests(version, gem_name)
+  })
   unless confirmed
     abort "RubyGems has not confirmed both packages. Retry with --artifacts #{artifact_directory || output_directory}"
   end

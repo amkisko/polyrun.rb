@@ -1,4 +1,4 @@
-.PHONY: trunk-fmt trunk-check lint native-extension release test test-coverage smoke-legacy smoke-engine smoke-spinel bench-load graph mutate observe measure quality-self clean
+.PHONY: trunk-fmt trunk-check lint native-extension release release-legacy test test-coverage smoke-legacy smoke-engine smoke-spinel bench-load graph mutate observe measure quality-self clean
 
 trunk-fmt:
 	trunk fmt
@@ -16,6 +16,9 @@ native-extension:
 
 release:
 	ruby usr/bin/release.rb
+
+release-legacy:
+	ruby usr/bin/release_legacy.rb
 
 test: lint
 	rm -rf coverage

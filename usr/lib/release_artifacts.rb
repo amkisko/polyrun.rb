@@ -53,4 +53,15 @@ module ReleaseArtifacts
       true
     end
   end
+
+  def wait_for_confirmation!(artifacts, digests_proc, attempts: nil, interval: nil)
+    attempts = Integer(ENV.fetch("POLYRUN_RELEASE_CONFIRM_ATTEMPTS", "12")) if attempts.nil?
+    interval = Float(ENV.fetch("POLYRUN_RELEASE_CONFIRM_INTERVAL", "2")) if interval.nil?
+    attempts.times do |index|
+      return true if pending_uploads(artifacts, digests_proc.call).empty?
+
+      sleep(interval) if index < attempts - 1
+    end
+    false
+  end
 end
