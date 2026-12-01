@@ -6,6 +6,11 @@ Use `polyrun graph` for guarded Ruby graph edits, `polyrun mutate` for mutation 
 
 Design changes go through `rfcs/` (RFC 0001).
 
+## Ruby support
+
+- `polyrun` requires Ruby 3.4 or newer. CI tests Ruby 3.4 and 4.0.
+- [`polyrun-legacy`](legacy/README.md) is a separate, experimental gem for MRI Ruby 1.8.7 and newer on POSIX. It provides local and CI sharding, suite configuration, preparation, and coverage, timing, and failure reports, with a manual smoke test.
+
 ## Why?
 
 Running tests in parallel across processes still requires a single merged coverage report, stable shard assignment, isolated databases per worker so rows are not shared, and reliable timing data for cost-based splits—without wiring together many small tools and shell scripts.

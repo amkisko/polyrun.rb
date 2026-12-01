@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- Add the experimental `polyrun-legacy` gem under `legacy/` for local and CI sharding, suite configuration, preparation, and test reports on MRI Ruby 1.8.7 and newer.
+
 ## 3.1.0 (2026-11-14)
 
 - Run graph indexing, curated mutation, observe, and measure against this repository (`make quality-self`, quality CI).

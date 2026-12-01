@@ -1,4 +1,4 @@
-.PHONY: trunk-fmt trunk-check lint native-extension release test test-coverage bench-load graph mutate observe measure quality-self clean
+.PHONY: trunk-fmt trunk-check lint native-extension release test test-coverage smoke-legacy bench-load graph mutate observe measure quality-self clean
 
 trunk-fmt:
 	trunk fmt
@@ -21,6 +21,9 @@ test: lint
 	rm -rf coverage
 	POLYRUN_WORKER_OUTPUT_ROUTING=1 POLYRUN_WORKER_OUTPUT_PREFIX=0 \
 		bundle exec polyrun parallel-rspec --workers 5 --merge-failures
+
+smoke-legacy:
+	ruby usr/scripts/smoke_polyrun_legacy.rb
 
 graph:
 	mkdir -p tmp
