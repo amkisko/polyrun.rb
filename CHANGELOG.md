@@ -3,6 +3,10 @@
 ## Unreleased
 
 - Add the experimental `polyrun-legacy` gem under `legacy/` for local and CI sharding, suite configuration, preparation, and test reports on MRI Ruby 1.8.7 and newer.
+- Build an extension-free `java` gem for JRuby and exercise installed sharding and artifact reporting on JRuby and TruffleRuby Native (RFC 0012).
+- Handle `SIGINT` and `SIGTERM` while waiting for shard workers on JRuby and TruffleRuby so worker groups stop before Polyrun exits.
+- Accept TruffleRuby's line coverage format for per-example deltas and report unavailable branch coverage before starting collection.
+- Add a maintainer smoke run for a Spinel-compiled shard worker using the Polyrun legacy partition library.
 
 ## 3.1.0 (2026-11-14)
 

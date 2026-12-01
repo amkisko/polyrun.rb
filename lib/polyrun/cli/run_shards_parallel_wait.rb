@@ -23,13 +23,15 @@ module Polyrun
         idle_sec = ctx[:worker_idle_timeout_sec]
         idle_sec = nil if idle_sec.is_a?(Numeric) && idle_sec <= 0
 
-        Polyrun::Debug.time("Process.wait (#{pids.size} worker process(es))") do
-          if timeout_sec || idle_sec
-            run_shards_wait_all_children_multiplex(
-              pids, hook_cfg, ctx, workers, timeout_sec, idle_sec, shard_results, after_hook_err
-            )
-          else
-            run_shards_wait_all_children_sequential(pids, hook_cfg, workers, shard_results, after_hook_err)
+        run_shards_with_interrupt_handlers do
+          Polyrun::Debug.time("Process.wait (#{pids.size} worker process(es))") do
+            if timeout_sec || idle_sec
+              run_shards_wait_all_children_multiplex(
+                pids, hook_cfg, ctx, workers, timeout_sec, idle_sec, shard_results, after_hook_err
+              )
+            else
+              run_shards_wait_all_children_sequential(pids, hook_cfg, workers, shard_results, after_hook_err)
+            end
           end
         rescue Interrupt
           run_shards_shutdown_on_signal!(pids, 130)

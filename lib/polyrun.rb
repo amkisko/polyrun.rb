@@ -1,4 +1,5 @@
 require_relative "polyrun/version"
+require_relative "polyrun/error"
 require_relative "polyrun/log"
 require_relative "polyrun/debug"
 require_relative "polyrun/config"
@@ -39,8 +40,6 @@ if defined?(Rails::Railtie)
 end
 
 module Polyrun
-  class Error < StandardError; end
-
   # Delegate to {Polyrun::Log} for swappable stderr/stdout (CLI and library messages).
   def self.stderr=(io)
     Log.stderr = io

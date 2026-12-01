@@ -1,0 +1,55 @@
+name: alternative rubies
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  installed-gem:
+    name: Installed gem (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: jruby
+            executable: jruby
+            archive: https://repo.maven.apache.org/maven2/org/jruby/jruby-dist/10.0.8.0/jruby-dist-10.0.8.0-bin.tar.gz
+            sha256: e33cd86d198d695bd67dc867daf4c31bced385a9f138a00c47f7c12aa1f4e789
+          - engine: truffleruby
+            executable: ruby
+            archive: https://github.com/truffleruby/truffleruby/releases/download/graal-40.1.0/truffleruby-40.1.0-linux-amd64.tar.gz
+            sha256: 0211fdc9b057d26aa4ca50c84628d8aff47fe142f17fc0399a2b09329e4d84e6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b # v1
+        with:
+          ruby-version: "4.0"
+      - name: Build both artifacts
+        run: ruby usr/bin/release.rb --build-only --output "$RUNNER_TEMP/polyrun-artifacts"
+      - name: Select JDK 21
+        if: matrix.engine == 'jruby'
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+      - name: Install the pinned interpreter
+        env:
+          ENGINE_ARCHIVE: ${{ matrix.archive }}
+          ENGINE_SHA256: ${{ matrix.sha256 }}
+        run: |
+          archive="$RUNNER_TEMP/ruby-engine.tar.gz"
+          curl --fail --silent --show-error --location --retry 2 --max-time 180 "$ENGINE_ARCHIVE" --output "$archive"
+          echo "$ENGINE_SHA256  $archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/ruby-engine"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/ruby-engine" --strip-components=1
+      - name: Exercise installed Polyrun
+        env:
+          ENGINE_EXECUTABLE: ${{ matrix.executable }}
+        run: |
+          POLYRUN_ENGINE_RUBY="$RUNNER_TEMP/ruby-engine/bin/$ENGINE_EXECUTABLE" \
+            ruby usr/scripts/smoke_polyrun_engine.rb "$RUNNER_TEMP/polyrun-artifacts"

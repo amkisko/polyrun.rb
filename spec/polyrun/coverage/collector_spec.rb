@@ -344,6 +344,23 @@ RSpec.describe Polyrun::Coverage::Collector do
         expect(described_class.instance_variable_defined?(:@config) && described_class.instance_variable_get(:@config)).to be_falsy
       end
     end
+
+    it "fails before starting coverage or writing a fragment if requested branches are unsupported" do
+      previous = ENV["POLYRUN_COVERAGE_BRANCHES"]
+      ENV["POLYRUN_COVERAGE_BRANCHES"] = "1"
+      allow(Coverage).to receive(:supported?).with(:branches).and_return(false)
+      allow(Coverage).to receive(:start)
+
+      Dir.mktmpdir do |dir|
+        output = File.join(dir, "fragment.json")
+        expect { described_class.start!(root: dir, output_path: output) }
+          .to raise_error(Polyrun::Error, /does not support branch coverage/)
+        expect(Coverage).not_to have_received(:start)
+        expect(File).not_to exist(output)
+      end
+    ensure
+      ENV["POLYRUN_COVERAGE_BRANCHES"] = previous
+    end
   end
 
   describe ".branch_coverage_enabled?" do

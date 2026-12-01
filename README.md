@@ -8,8 +8,15 @@ Design changes go through `rfcs/` (RFC 0001).
 
 ## Ruby support
 
-- `polyrun` requires Ruby 3.4 or newer. CI tests Ruby 3.4 and 4.0.
+- `polyrun` requires Ruby 3.4 or newer. The main test suite runs on MRI 3.4 and 4.0.
+- Experimental JRuby and TruffleRuby checks cover installation, local and CI sharding, and coverage, timing, failure, and JUnit reports from existing artifacts. JRuby 10.0.8.0 with JDK 21 uses the `java` gem and the Ruby coverage merger. TruffleRuby Native 40.1.0 uses the standard source gem and builds its C extension. The [compatibility workflow](.github/workflows/alternative-rubies.yml) exercises both on Linux x86-64.
 - [`polyrun-legacy`](legacy/README.md) is a separate, experimental gem for MRI Ruby 1.8.7 and newer on POSIX. It provides local and CI sharding, suite configuration, preparation, and coverage, timing, and failure reports, with a manual smoke test.
+
+To try the experimental engines from a checkout, set `POLYRUN_ENGINE_RUBY` to the target executable and run `make smoke-engine`. This builds both gems and checks the installed CLI and Bundler's choice of package using only the local gems.
+
+JRuby 10.0.8.0 and TruffleRuby Native 40.1.0 collect line coverage. Leave `POLYRUN_COVERAGE_BRANCHES` unset for collection on these releases. You can merge existing branch coverage fragments on either engine.
+
+Polyrun can run a Spinel-compiled executable as a shard worker. Set `POLYRUN_SPINEL` to the compiler executable and run `make smoke-spinel` to compile and run a worker that uses the legacy partition library. For full CLI compatibility, see the [Spinel probe](docs/issues/20261201172900_alternative-ruby-implementations.md).
 
 ## Why?
 

@@ -3,6 +3,7 @@ require "fileutils"
 require "json"
 
 require_relative "../version"
+require_relative "../error"
 require_relative "cobertura_zero_lines"
 require_relative "filter"
 require_relative "formatter"
@@ -44,6 +45,11 @@ module Polyrun
       def start!(root:, reject_patterns: [], track_under: ["lib"], track_files: nil, groups: nil, output_path: nil, minimum_line_percent: nil, strict: nil, meta: {}, formatter: nil, report_output_dir: nil, report_basename: "polyrun-coverage")
         return if disabled?
 
+        branches = branch_coverage_enabled?
+        if branches && !::Coverage.supported?(:branches)
+          raise Polyrun::Error, "#{RUBY_ENGINE} does not support branch coverage"
+        end
+
         root = File.expand_path(root)
         basename = fragment_default_basename_from_env
         output_path ||= File.join(root, "coverage", "polyrun-fragment-#{basename}.json")
@@ -73,7 +79,7 @@ module Polyrun
         }
 
         unless ::Coverage.running?
-          ::Coverage.start(lines: true, branches: branch_coverage_enabled?)
+          ::Coverage.start(lines: true, branches: branches)
         end
         unless instance_variable_defined?(:@collector_finish_at_exit_registered)
           @collector_finish_at_exit_registered = true

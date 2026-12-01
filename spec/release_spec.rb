@@ -1,13 +1,32 @@
 require "spec_helper"
 require "open3"
+require "rubygems/package"
 require_relative "../usr/lib/release_version_check"
 
 RSpec.describe ReleaseVersionCheck do
   let(:bootstrap) do
     <<~RUBY
       require_relative "usr/lib/release_version_check"
+      require_relative "usr/lib/release_artifacts"
       module ReleaseVersionCheck
         def self.warn_if_already_released(**); end
+
+        def self.rubygems_platform_digests(*)
+          @registry_reads = @registry_reads.to_i + 1
+          if @registry_reads == 1
+            ENV["TEST_PUBLISHED_SOURCE_DIGEST"] ? {"ruby" => ENV["TEST_PUBLISHED_SOURCE_DIGEST"]} : {}
+          else
+            {"ruby" => "ruby-digest", "java" => "java-digest"}
+          end
+        end
+      end
+      module ReleaseArtifacts
+        def self.build(_directory, version)
+          [
+            {platform: "ruby", path: "polyrun-" + version + ".gem", sha: "ruby-digest"},
+            {platform: "java", path: "polyrun-" + version + "-java.gem", sha: "java-digest"}
+          ]
+        end
       end
       Kernel.prepend(Module.new do
         def system(*command)
@@ -38,10 +57,50 @@ RSpec.describe ReleaseVersionCheck do
     aggregate_failures do
       expect(status).to be_success, error
       expect(output).to include("EXEC:gem push")
+      expect(output.lines.grep(/EXEC:gem push/).size).to eq(2)
       expect(output).to include("EXEC:gh release create")
       expect(output).to include("--notes-file tmp/github-release-notes.md")
       expect(output).to include("--title")
       expect(output).not_to include("--generate-notes")
+    end
+  end
+
+  it "uploads only the missing variant on a partial release retry" do
+    environment = {"TEST_PUBLISHED_SOURCE_DIGEST" => "ruby-digest"}
+    output, error, status = Open3.capture3(environment, Gem.ruby, "-e", bootstrap, stdin_data: "\n")
+
+    expect(status).to be_success, error
+    expect(output.lines.grep(/EXEC:gem push/)).to contain_exactly("EXEC:gem push polyrun-#{Polyrun::VERSION}-java.gem\n")
+  end
+
+  it "stops before uploading when a published digest differs" do
+    environment = {"TEST_PUBLISHED_SOURCE_DIGEST" => "different-digest"}
+    output, error, status = Open3.capture3(environment, Gem.ruby, "-e", bootstrap, stdin_data: "\n")
+
+    expect(status.exitstatus).to eq(1)
+    expect(error).to include("RubyGems already has different bytes for platform ruby")
+    expect(output).not_to include("EXEC:gem push")
+  end
+
+  it "builds installable source and Java variants without running the release" do
+    require "tmpdir"
+
+    Dir.mktmpdir do |directory|
+      output, error, status = Open3.capture3(Gem.ruby, "usr/bin/release.rb", "--build-only", "--output", directory)
+      expect(status).to be_success, "#{output}\n#{error}"
+
+      archives = Dir[File.join(directory, "*.gem")].map { |file| Gem::Package.new(file) }
+      variants = archives.to_h { |archive| [archive.spec.platform.to_s, archive] }
+      expect(variants.keys).to contain_exactly("ruby", "java")
+      source = variants.fetch("ruby")
+      java = variants.fetch("java")
+      expect(java.spec.name).to eq(source.spec.name)
+      expect(java.spec.version).to eq(source.spec.version)
+      expect(java.spec.required_ruby_version).to eq(source.spec.required_ruby_version)
+      expect(java.spec.runtime_dependencies).to eq(source.spec.runtime_dependencies)
+      expect(java.spec.extensions).to be_empty
+      expect(source.spec.extensions).to eq(["ext/polyrun_coverage_merge/extconf.rb"])
+      expect(java.contents.grep(%r{\A(?:lib|bin)/}).sort).to eq(source.contents.grep(%r{\A(?:lib|bin)/}).sort)
     end
   end
 end

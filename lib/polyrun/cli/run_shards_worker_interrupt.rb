@@ -6,6 +6,22 @@ module Polyrun
     module RunShardsWorkerInterrupt
       private
 
+      def run_shards_with_interrupt_handlers
+        previous = {}
+        handlers = {"INT" => ->(_) { raise Interrupt }, "TERM" => ->(_) { raise SignalException, "SIGTERM" }}
+        handlers.each do |signal, handler|
+          original = Signal.trap(signal, handler)
+          if original == "DEFAULT"
+            previous[signal] = original
+          else
+            Signal.trap(signal, original)
+          end
+        end
+        yield
+      ensure
+        previous.each { |signal, handler| Signal.trap(signal, handler) }
+      end
+
       def run_shards_log_interrupt_workers(pids, _ctx)
         parts = pids.map { |h| "shard=#{h[:shard]} pid=#{h[:pid]}" }
         Polyrun::Log.orchestration_warn "polyrun run-shards: SIGINT/SIGTERM while waiting on workers — stopping: #{parts.join(", ")}"

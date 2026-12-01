@@ -26,11 +26,10 @@ module Polyrun
         filter = track_filter_for(root: root, track_under: track_under, ignore_paths: ignore_paths)
         out = {}
         raw.each do |path, coverage_entry|
-          next unless coverage_entry.is_a?(Hash)
           next if filter && !filter.include_path?(path.to_s)
 
-          lines = coverage_entry[:lines] || coverage_entry["lines"]
-          next unless lines.is_a?(Array)
+          lines = line_array(coverage_entry)
+          next if lines.empty?
 
           out[path.to_s] = Snapshot.sparse_snapshot_lines(lines)
         end
@@ -84,6 +83,7 @@ module Polyrun
       end
 
       def line_array(entry)
+        return entry if entry.is_a?(Array)
         return [] unless entry.is_a?(Hash)
         return [] if entry["sparse"]
 
@@ -158,11 +158,7 @@ module Polyrun
       end
 
       def lines_from_peek_entry(path, after_raw)
-        entry = after_raw[path] || after_raw[path.to_s]
-        return [] unless entry.is_a?(Hash)
-
-        arr = entry[:lines] || entry["lines"]
-        arr.is_a?(Array) ? arr : []
+        line_array(after_raw[path])
       end
 
       def track_filter_for(root:, track_under:, ignore_paths:)

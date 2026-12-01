@@ -1,6 +1,10 @@
 #!/usr/bin/env ruby
 
 require "fileutils"
+require "optparse"
+require "shellwords"
+require_relative "../../lib/polyrun/version"
+require_relative "../lib/release_artifacts"
 require_relative "../lib/release_version_check"
 
 def execute_command(command)
@@ -17,9 +21,28 @@ def execute_command(command)
 end
 
 root_dir = File.expand_path("../..", __dir__)
+output_directory = "tmp/release"
+build_only = false
+artifact_directory = nil
+OptionParser.new do |options|
+  options.on("--build-only", "Build the release gems locally") { build_only = true }
+  options.on("--output DIR", "Directory for built gems") { |value| output_directory = File.expand_path(value) }
+  options.on("--artifacts DIR", "Publish previously built gems") { |value| artifact_directory = File.expand_path(value) }
+end.parse!
+abort "Unexpected release arguments: #{ARGV.join(" ")}" unless ARGV.empty?
+abort "Choose --build-only or --artifacts" if build_only && artifact_directory
+
+version = Polyrun::VERSION
 
 # rubocop:disable ThreadSafety/DirChdir -- release script must run from repo root regardless of caller cwd
 Dir.chdir(root_dir) do
+  if build_only
+    ReleaseArtifacts.build(output_directory, version).each do |artifact|
+      puts "#{artifact[:sha]}  #{artifact[:path]}"
+    end
+    exit 0
+  end
+
   FileUtils.mkdir_p("tmp")
 
   execute_command("bundle")
@@ -44,18 +67,19 @@ Dir.chdir(root_dir) do
   end
 
   gem_name = "polyrun"
-  version_file = "lib/polyrun/version.rb"
-  version_content = File.read(version_file)
-  version = version_content.match(/VERSION\s*=\s*"([0-9.]+)"/)[1]
-  gem_file = "#{gem_name}-#{version}.gem"
 
   ReleaseVersionCheck.require_changelog_version!(version: version)
   changelog_notes = ReleaseVersionCheck.require_changelog_notes!(version: version)
   ReleaseVersionCheck.warn_if_already_released(version: version, package_name: gem_name, registry: :rubygems)
 
-  execute_command("gem build #{gem_name}.gemspec")
+  artifacts = if artifact_directory
+    ReleaseArtifacts.read(artifact_directory, version)
+  else
+    ReleaseArtifacts.build(output_directory, version)
+  end
 
-  puts "Ready to release #{gem_file} #{version}"
+  puts "Ready to release #{gem_name} #{version}"
+  artifacts.each { |artifact| puts "#{artifact[:sha]}  #{artifact[:path]}" }
   print "Continue? [Y/n] "
   answer = $stdin.gets&.chomp
   if answer.nil? || (answer != "" && !answer.casecmp?("y"))
@@ -67,7 +91,14 @@ Dir.chdir(root_dir) do
   notes_path = "tmp/github-release-notes.md"
   File.write(notes_path, changelog_notes)
 
-  execute_command("gem push #{gem_file}")
+  published = ReleaseVersionCheck.rubygems_platform_digests(version, gem_name)
+  ReleaseArtifacts.pending_uploads(artifacts, published).each do |artifact|
+    execute_command(Shellwords.join(["gem", "push", artifact.fetch(:path)]))
+  end
+  published = ReleaseVersionCheck.rubygems_platform_digests(version, gem_name)
+  unless ReleaseArtifacts.pending_uploads(artifacts, published).empty?
+    abort "RubyGems has not confirmed both packages. Retry with --artifacts #{artifact_directory || output_directory}"
+  end
   execute_command("git tag #{version}")
   execute_command("git push origin HEAD \"refs/tags/#{version}\"")
   execute_command("gh release create #{version} --title #{version} --notes-file #{notes_path}")

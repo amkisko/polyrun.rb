@@ -20,6 +20,15 @@ RSpec.describe Polyrun::Coverage::ExampleDiff do
       expect(described_class.diff(before, after_peek)).to eq(described_class.diff(before, after_blob))
     end
 
+    it "reports hit deltas when the interpreter returns bare line arrays" do
+      path = "/app/a.rb"
+      counts = [2, nil, 0]
+      before = described_class.snapshot_peek({path => counts})
+      counts[0] += 1
+      counts[2] += 2
+      expect(described_class.diff(before, {path => counts})[:lines]).to contain_exactly([path, 1, 1], [path, 3, 2])
+    end
+
     it "handles newly loaded files in after blob" do
       before = {}
       after = {"/lib/x.rb" => {"lines" => [nil, 1]}}

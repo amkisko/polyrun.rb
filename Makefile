@@ -1,4 +1,4 @@
-.PHONY: trunk-fmt trunk-check lint native-extension release test test-coverage smoke-legacy bench-load graph mutate observe measure quality-self clean
+.PHONY: trunk-fmt trunk-check lint native-extension release test test-coverage smoke-legacy smoke-engine smoke-spinel bench-load graph mutate observe measure quality-self clean
 
 trunk-fmt:
 	trunk fmt
@@ -24,6 +24,13 @@ test: lint
 
 smoke-legacy:
 	ruby usr/scripts/smoke_polyrun_legacy.rb
+
+smoke-engine:
+	ruby usr/bin/release.rb --build-only
+	ruby usr/scripts/smoke_polyrun_engine.rb tmp/release
+
+smoke-spinel:
+	ruby usr/scripts/smoke_polyrun_spinel.rb
 
 graph:
 	mkdir -p tmp

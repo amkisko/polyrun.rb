@@ -129,6 +129,16 @@ module ReleaseVersionCheck
     false
   end
 
+  def rubygems_platform_digests(version, gem_name)
+    response = http_get("https://rubygems.org/api/v1/versions/#{gem_name}.json")
+    abort "Could not read published platforms from RubyGems" unless response
+
+    JSON.parse(response).select { |entry| entry["number"] == version }
+      .to_h { |entry| [entry.fetch("platform"), entry.fetch("sha")] }
+  rescue JSON::ParserError, KeyError
+    abort "Could not read platform digests from RubyGems"
+  end
+
   def hex_version_exists?(version, package_name)
     !http_get("https://hex.pm/api/packages/#{package_name}/releases/#{version}").nil?
   end
