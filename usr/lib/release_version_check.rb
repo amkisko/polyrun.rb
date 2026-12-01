@@ -122,23 +122,60 @@ module ReleaseVersionCheck
 
   def rubygems_version_exists?(version, gem_name)
     response = http_get("https://rubygems.org/api/v1/versions/#{gem_name}.json")
-    return false unless response
+    if response
+      return JSON.parse(response).any? { |entry| entry["number"] == version }
+    end
 
-    JSON.parse(response).any? { |entry| entry["number"] == version }
+    !rubygems_compact_index_digests(version, gem_name).empty?
   rescue JSON::ParserError
     false
   end
 
   def rubygems_platform_digests(version, gem_name)
     code, body = http_get_response("https://rubygems.org/api/v1/versions/#{gem_name}.json")
-    # A never-published gem name returns 404; treat that as no platforms yet.
+    case code
+    when 200
+      JSON.parse(body).select { |entry| entry["number"] == version }
+        .to_h { |entry| [entry.fetch("platform"), entry.fetch("sha")] }
+    when 404
+      # versions.json can lag a first publish; compact index and gems.json update sooner.
+      rubygems_compact_index_digests(version, gem_name)
+    else
+      abort "Could not read published platforms from RubyGems"
+    end
+  rescue JSON::ParserError, KeyError
+    abort "Could not read platform digests from RubyGems"
+  end
+
+  def rubygems_compact_index_digests(version, gem_name)
+    code, body = http_get_response("https://rubygems.org/info/#{gem_name}")
     return {} if code == 404
     abort "Could not read published platforms from RubyGems" unless code == 200 && body
 
-    JSON.parse(body).select { |entry| entry["number"] == version }
-      .to_h { |entry| [entry.fetch("platform"), entry.fetch("sha")] }
-  rescue JSON::ParserError, KeyError
-    abort "Could not read platform digests from RubyGems"
+    digests = {}
+    body.each_line do |line|
+      next if line.start_with?("---") || line.strip.empty?
+
+      version_name, metadata = line.split("|", 2)
+      next unless metadata
+
+      version_name = version_name.strip
+      sha = metadata[/checksum:([a-f0-9]{64})/, 1]
+      next unless sha
+
+      platform = compact_index_platform(version_name, version)
+      digests[platform] = sha if platform
+    end
+    digests
+  end
+
+  def compact_index_platform(version_name, version)
+    return "ruby" if version_name == version
+
+    prefix = "#{version}-"
+    return version_name.delete_prefix(prefix) if version_name.start_with?(prefix)
+
+    nil
   end
 
   def hex_version_exists?(version, package_name)
