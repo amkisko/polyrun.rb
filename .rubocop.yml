@@ -60,6 +60,7 @@ RSpec/BeforeAfterAll:
 RSpec/MultipleExpectations:
   Exclude:
     - spec/**/*
+    - legacy/spec/**/*
 
 RSpec/InstanceVariable:
   Exclude:

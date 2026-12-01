@@ -28,6 +28,23 @@ RSpec.describe "legacy workflows" do
     end
   end
 
+  it "reports a missing preparation directory once and exits with status 2" do
+    Dir.mktmpdir do |directory|
+      File.write(File.join(directory, "polyrun.yml"), <<~YAML)
+        prepare:
+          recipe: shell
+          rails_root: ./missing-directory
+          command: echo unexpected
+      YAML
+
+      stdout, stderr, status = capture_polyrun("prepare", chdir: directory)
+
+      expect(status.exitstatus).to eq(2)
+      expect(stdout).to be_empty
+      expect(stderr.lines.grep(/missing-directory/).length).to eq(1)
+    end
+  end
+
   it "balances timing weights and reports the predicted totals" do
     Dir.mktmpdir do |directory|
       File.write(File.join(directory, "weights.json"), '{"a":10,"b":{"last_seconds":4},"c":3}')

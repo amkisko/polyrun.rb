@@ -47,6 +47,7 @@ RSpec.describe "Polyrun mutation testing" do
     File.write(File.join(@root, "slow.rb"), "require 'account'; sleep 10 unless Account.value == 2")
     report, status = mutate("--timeout", "0.2", probe: "slow.rb")
     expect(status.exitstatus).to eq(1)
+    expect(report["code"]).not_to eq("BASELINE_FAILED"), report.inspect
     expect(report["results"].map { |row| row["code"] }).to include("TIMEOUT")
     expect(report["killed"]).to be_nil
   end

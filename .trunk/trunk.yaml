@@ -51,6 +51,10 @@ lint:
         - gemfiles/**
         - .agents/**
         - usr/docs/**
+    - linters: [markdownlint]
+      paths:
+        - AGENTS.md
+        - usr/templates/**
   enabled:
     - biome@2.3.8
     - rubocop@1.91.0

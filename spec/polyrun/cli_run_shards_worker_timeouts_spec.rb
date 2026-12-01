@@ -4,6 +4,56 @@ require "tmpdir"
 require "rbconfig"
 
 RSpec.describe Polyrun::CLI do
+  it "flushes the last worker output before running the timeout teardown hook" do
+    Dir.mktmpdir do |directory|
+      with_chdir(directory) do
+        FileUtils.mkdir_p("spec")
+        File.write("spec/a_spec.rb", "")
+        File.write("polyrun.yml", <<~YAML)
+          hooks:
+            after_shard: 'cat worker-logs/shard-0.log > teardown.log'
+        YAML
+
+        output, status = polyrun("run-shards", "--workers", "1", "--worker-timeout", "1", "--",
+          "/bin/sh", "-c", "printf final-output; exec sleep 30", "worker",
+          env: {"POLYRUN_WORKER_LOG_DIR" => "worker-logs", "POLYRUN_WORKER_OUTPUT_PREFIX" => "0"})
+
+        expect(status.exitstatus).to eq(1)
+        expect(output).to include("exit 124")
+        expect(File.read("teardown.log")).to include("final-output")
+      end
+    end
+  end
+
+  it "reports the signal exit status of a terminated worker" do
+    Dir.mktmpdir do |directory|
+      with_chdir(directory) do
+        FileUtils.mkdir_p("spec")
+        File.write("spec/a_spec.rb", "")
+
+        output, status = polyrun("run-shards", "--workers", "1", "--", "/bin/sh", "-c", 'kill -TERM "$$"', "worker")
+
+        expect(status.exitstatus).to eq(1)
+        expect(output).to include("0 (exit 143)")
+      end
+    end
+  end
+
+  it "enforces a wall timeout shorter than the polling interval" do
+    Dir.mktmpdir do |directory|
+      with_chdir(directory) do
+        FileUtils.mkdir_p("spec")
+        File.write("spec/a_spec.rb", "")
+
+        output, status = polyrun("run-shards", "--workers", "1", "--worker-timeout", "0.05", "--",
+          "/bin/sh", "-c", "exec sleep 0.12", "worker")
+
+        expect(status.exitstatus).to eq(1)
+        expect(output).to include("WORKER TIMEOUT", "exit 124")
+      end
+    end
+  end
+
   it "run-shards --worker-timeout stops a stuck worker (exit 124) and reports shard" do
     Dir.mktmpdir do |dir|
       with_chdir(dir) do

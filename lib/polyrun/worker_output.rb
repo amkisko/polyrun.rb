@@ -52,40 +52,16 @@ module Polyrun
 
     def spawn_worker(child_env, cmd, paths, hook_cfg)
       shard = child_env.fetch("POLYRUN_SHARD_INDEX", "?")
+      log_io = File.open(log_path_for(shard), "wb")
       out_read, out_write = IO.pipe
       err_read, err_write = IO.pipe
 
-      begin
-        pid =
-          if hook_cfg.worker_hooks? && !Polyrun::Hooks.disabled?
-            Process.spawn(
-              child_env,
-              "sh",
-              "-c",
-              hook_cfg.build_worker_shell_script(cmd, paths),
-              out: out_write,
-              err: err_write,
-              pgroup: true
-            )
-          else
-            # Array(cmd) so a String command is one argv element (not character-splatted).
-            Process.spawn(
-              child_env,
-              *Array(cmd),
-              *Array(paths),
-              out: out_write,
-              err: err_write,
-              pgroup: true
-            )
-          end
-      rescue
-        [out_read, out_write, err_read, err_write].each do |io|
-          io.close unless io.closed?
-        rescue IOError
-          nil
-        end
-        raise
+      argv = if hook_cfg.worker_hooks? && !Polyrun::Hooks.disabled?
+        ["sh", "-c", hook_cfg.build_worker_shell_script(cmd, paths)]
+      else
+        Array(cmd) + Array(paths)
       end
+      pid = Process.spawn(child_env, *argv, out: out_write, err: err_write, pgroup: true)
 
       out_write.close
       err_write.close
@@ -95,16 +71,32 @@ module Polyrun
         shard: shard,
         stdout_io: out_read,
         stderr_io: err_read,
-        log_path: log_path_for(shard)
+        log_io: log_io
       )
       pid
+    rescue
+      [log_io, out_read, out_write, err_read, err_write].compact.each do |io|
+        io.close unless io.closed?
+      rescue IOError
+        nil
+      end
+      raise unless pid
+
+      begin
+        Process.kill("KILL", -pid)
+      rescue Errno::ESRCH
+        nil
+      ensure
+        Process.waitpid(pid)
+      end
+      raise
     end
 
-    def start_forwarders(pid:, shard:, stdout_io:, stderr_io:, log_path:)
+    def start_forwarders(pid:, shard:, stdout_io:, stderr_io:, log_io:)
       forwarder = WorkerForwarder.new(
         shard: shard,
         pid: pid,
-        log_path: log_path,
+        log_io: log_io,
         prefix_live: prefix_live?
       )
       threads = [

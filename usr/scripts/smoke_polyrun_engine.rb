@@ -43,6 +43,7 @@ class PolyrunEngineSmoke
     end
     verify_install
     verify_shards
+    verify_prepare_directory
     verify_timeouts
     verify_coverage_reports
     verify_collection
@@ -124,6 +125,17 @@ class PolyrunEngineSmoke
       [@engine, "1", "2", nil, nil, command.last, *PATHS.values_at(1, 3)]
     ]
     abort "Unexpected local worker output: #{rows.inspect}" unless rows == expected
+  end
+
+  def verify_prepare_directory
+    write("prepare.yml", <<~YAML)
+      prepare:
+        recipe: shell
+        rails_root: ./missing-directory
+        command: touch wrongly-prepared
+    YAML
+    polyrun("-c", "prepare.yml", "prepare", status: 1)
+    abort "Preparation ran outside the configured directory" if File.exist?(File.join(@directory, "wrongly-prepared"))
   end
 
   def verify_matrix_workers(settings, command)

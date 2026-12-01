@@ -7,7 +7,13 @@ module LegacyCli
   end
 
   def capture_polyrun(*arguments, env: {}, **options)
-    environment = (ruby == RbConfig.ruby) ? env : {"RUBYOPT" => nil}.merge(env)
+    environment = {}
+    unless ruby == RbConfig.ruby
+      ENV.each_key do |name|
+        environment[name] = nil if name =~ /\A(?:BUNDLE|BUNDLER)_/ || %w[RUBYOPT RUBYLIB].include?(name)
+      end
+    end
+    environment.merge!(env)
     Open3.capture3(environment, ruby, File.expand_path("../bin/polyrun", __dir__), *arguments, **options)
   end
 end

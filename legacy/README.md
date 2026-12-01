@@ -1,6 +1,6 @@
 # Polyrun Legacy
 
-`polyrun-legacy` provides local and CI test sharding, suite preparation, and test reports on MRI Ruby 1.8.7 and newer on POSIX. Support is experimental and verified by a manual smoke test. See [RFC 0011](../rfcs/0011-polyrun-legacy.md) for the contract.
+`polyrun-legacy` provides local and CI test sharding, suite preparation, and test reports on MRI Ruby 1.8.7 and newer on POSIX. Support is experimental. The smoke check also runs on JRuby and TruffleRuby Native. See [RFC 0011](../rfcs/0011-polyrun-legacy.md) for the contract.
 
 ## Install
 
@@ -100,9 +100,9 @@ bundle exec rspec --options /dev/null legacy/spec
 POLYRUN_LEGACY_RUBY=/path/to/ruby-1.8.7 make smoke-legacy
 ```
 
-The same variable can point the focused CLI specs at another interpreter while RSpec itself runs on the project's Ruby. With the variable unset, the smoke target reports a skip.
+Set `POLYRUN_LEGACY_RUBY` to the MRI, JRuby, or TruffleRuby Native executable you want to check. The focused specs use the same variable for their CLI subprocesses. RSpec itself runs on the project's Ruby. The smoke target reports a skip when the variable is unset.
 
-For the planned release smoke targets, see [RFC 0011 compatibility checks](../rfcs/0011-polyrun-legacy.md#compatibility-checks). Both commands run without Rails. A fixture executable covers delegation to `bin/rails`.
+Both checks run without Rails. The focused specs use a fixture executable to check delegation to `bin/rails`. See the release matrix in [RFC 0011](../rfcs/0011-polyrun-legacy.md#compatibility-checks).
 
 ## Build and publish
 

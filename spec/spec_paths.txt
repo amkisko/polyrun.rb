@@ -65,6 +65,7 @@ spec/polyrun/coverage/merge_native_html_spec.rb
 spec/polyrun/coverage/merge_native_spec.rb
 spec/polyrun/coverage/merge_scale_spec.rb
 spec/polyrun/coverage/merge_spec.rb
+spec/polyrun/coverage/native_integer_contract_spec.rb
 spec/polyrun/coverage/rails_spec.rb
 spec/polyrun/coverage/reporting_spec.rb
 spec/polyrun/coverage/track_files_spec.rb

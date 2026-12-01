@@ -14,13 +14,21 @@ module Polyrun
       def wait(children, timeout)
         return wait_in_order(children) unless timeout
 
-        order = children.map { |child| child.first }
-        results = {}
+        failed_index = nil
+        failed_status = 0
         until children.empty?
-          children.delete_if do |pid, _index, _started|
-            result = Process.waitpid2(pid, Process::WNOHANG)
-            results[pid] = exit_code(result.last) if result
-            result
+          children.delete_if do |pid, index, _started, failure|
+            unless failure
+              result = Process.waitpid2(pid, Process::WNOHANG)
+              failure = exit_code(result.last) if result
+            end
+            next false unless failure
+
+            if failure != 0 && (failed_index.nil? || index < failed_index)
+              failed_index = index
+              failed_status = failure
+            end
+            true
           end
           time = now
           overdue = children.find { |_pid, _index, started| time - started >= timeout }
@@ -31,16 +39,16 @@ module Polyrun
           sleep([0.02, timeout].min) unless children.empty?
         end
 
-        failed = order.find { |pid| results[pid] != 0 }
-        failed ? results[failed] : 0
+        failed_status
       end
 
       def wait_in_order(children)
         result = 0
         until children.empty?
-          _, status = Process.waitpid2(children.first.first)
+          pid, _index, _started, failure = children.first
+          failure ||= exit_code(Process.waitpid2(pid).last)
           children.shift
-          result = exit_code(status) if result == 0
+          result = failure if result == 0
         end
         result
       end
@@ -50,8 +58,8 @@ module Polyrun
       end
 
       def stop(children)
-        children.each { |pid, _index, _started| kill_group(pid) }
-        children.each { |pid, _index, _started| reap(pid) }
+        children.each { |pid, _index, _started, _failure| kill_group(pid) if pid }
+        children.each { |pid, _index, _started, _failure| reap(pid) if pid }
       end
 
       def kill_group(pid)

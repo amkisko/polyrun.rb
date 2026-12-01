@@ -18,14 +18,18 @@ module Polyrun
 
         @mutex.synchronize do
           if progress_chunk?(chunk)
-            write_tty(chunk)
+            write_tty(chunk) if @prefix_live
             @log_io&.write(chunk)
             return
           end
 
+          offset = @buffer.length
           @buffer << chunk
-          while (newline_index = @buffer.index("\n"))
-            emit_line(@buffer.slice!(0, newline_index + 1))
+          line_prefix = nil
+          while (newline_index = @buffer.index("\n", offset))
+            line_prefix ||= prefix
+            emit_line(@buffer.slice!(0, newline_index + 1), line_prefix)
+            offset = 0
           end
         end
       end
@@ -45,8 +49,8 @@ module Polyrun
         chunk.include?("\r") && !chunk.include?("\n")
       end
 
-      def emit_line(line)
-        prefixed = "#{prefix}#{line}"
+      def emit_line(line, line_prefix = prefix)
+        prefixed = "#{line_prefix}#{line}"
         @log_io&.write(prefixed)
         write_tty(prefixed) if @prefix_live
       end
@@ -62,10 +66,10 @@ module Polyrun
     end
 
     class WorkerForwarder
-      def initialize(shard:, pid:, log_path:, prefix_live:)
+      def initialize(shard:, pid:, log_io:, prefix_live:)
         @shard = shard
         @pid = pid
-        @log_io = File.open(log_path, "wb")
+        @log_io = log_io
         @stdout = LineForwarder.new(shard: shard, pid: pid, log_io: @log_io, prefix_live: prefix_live, tty_io: Polyrun::Log.stdout)
         @stderr = LineForwarder.new(shard: shard, pid: pid, log_io: @log_io, prefix_live: prefix_live, tty_io: Polyrun::Log.stderr)
         @write_mutex = Mutex.new

@@ -9,7 +9,11 @@ if interpreter.to_s.empty?
 end
 
 def run(*arguments)
-  stdout, stderr, status = Open3.capture3(*arguments)
+  stdout, stderr, status = if defined?(Bundler)
+    Bundler.with_unbundled_env { Open3.capture3(*arguments) }
+  else
+    Open3.capture3(*arguments)
+  end
   abort "#{arguments[1..].join(" ")} failed (#{status.exitstatus})\n#{stderr}#{stdout}" unless status.success?
 
   stdout

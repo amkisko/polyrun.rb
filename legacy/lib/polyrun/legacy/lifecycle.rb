@@ -77,8 +77,11 @@ module Polyrun
 
       def run_steps(actions, environment, directory, report)
         children = []
+        options = {:chdir => directory, :report => report, :launch_failure_status => 2} # rubocop:disable Style/HashSyntax
         actions.each do |script|
-          pid = fork { exec_script(script, environment, directory, report) }
+          pid, failure = ProcessLaunch.start(environment, ["sh", "-c", script], options)
+          return failure if failure
+
           children << [pid, 0, nil]
           status = WorkerWait.wait(children, nil)
           return status unless status == 0
@@ -86,17 +89,6 @@ module Polyrun
         0
       ensure
         WorkerWait.stop(children)
-      end
-
-      def exec_script(script, environment, directory, report)
-        Process.setpgid(0, 0)
-        environment.each { |name, value| ENV[name] = value.to_s }
-        Dir.chdir(directory) if directory # rubocop:disable ThreadSafety/DirChdir
-        $stdout.reopen($stderr) if report
-        exec("sh", "-c", script)
-      rescue ArgumentError, SystemCallError => error
-        warn "polyrun: #{error.message}"
-        exit! 2
       end
     end
   end

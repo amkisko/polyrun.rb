@@ -41,16 +41,20 @@ RSpec.describe Polyrun::ProcessStdio do
     end
 
     it "truncates very large failure captures" do
-      big = "x" * 40_000
-      st, out, _err = described_class.spawn_wait(
+      st, out, err = described_class.spawn_wait(
         nil,
         RbConfig.ruby,
         "-e",
-        "STDOUT.print #{big.inspect}; exit 1",
+        "STDOUT.write('x' * 40_000 + 'stdout-tail'); STDERR.write('y' * 40_000 + 'stderr-tail'); exit 1",
         silent: true
       )
       expect(st.success?).to be false
-      expect(out).to include("bytes total")
+      [out, err].zip(%w[stdout-tail stderr-tail]).each do |capture, tail|
+        header, payload = capture.split("\n", 2)
+        expect(header).to include("40011 bytes total")
+        expect(payload.bytesize).to eq(described_class::MAX_FAILURE_CAPTURE_BYTES)
+        expect(payload).to end_with(tail)
+      end
     end
 
     it "supports chdir when spawning" do

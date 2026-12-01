@@ -62,13 +62,38 @@ RSpec.describe Polyrun::WorkerOutput do
       forwarder.flush
       expect(log_io.string).to include("tail")
     end
+
+    it "keeps carriage-return progress in the log when live output is disabled" do
+      log_io = StringIO.new
+      tty_io = StringIO.new
+      forwarder = described_class.new(shard: 0, pid: 1, log_io: log_io, prefix_live: false, tty_io: tty_io)
+
+      forwarder.consume("\rprogress")
+      forwarder.flush
+
+      expect(log_io.string).to eq("\rprogress")
+      expect(tty_io.string).to be_empty
+    end
+
+    it "preserves line boundaries across multiple chunks and a partial final line" do
+      log_io = StringIO.new
+      forwarder = described_class.new(shard: 0, pid: 1, log_io: log_io, prefix_live: false, tty_io: nil)
+      prefix = "x" * 4096
+
+      forwarder.consume(prefix)
+      forwarder.consume("first\nsecond\nthi")
+      forwarder.consume("rd")
+      forwarder.flush
+
+      expect(log_io.string.lines.map { |line| line.split("] ", 2).last }).to eq(["#{prefix}first\n", "second\n", "third"])
+    end
   end
 
   describe Polyrun::WorkerOutput::WorkerForwarder do
     it "writes stdout and stderr streams to the shard log" do
       Dir.mktmpdir do |directory|
         path = File.join(directory, "shard-0.log")
-        forwarder = described_class.new(shard: 0, pid: $$, log_path: path, prefix_live: false)
+        forwarder = described_class.new(shard: 0, pid: $$, log_io: File.open(path, "wb"), prefix_live: false)
         forwarder.consume(:stdout, "stdout-line\n")
         forwarder.consume(:stderr, "stderr-line\n")
         forwarder.close

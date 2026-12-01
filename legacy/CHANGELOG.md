@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## 0.1.0 (2026-12-01)
 
 - Plan and run local or CI shards with round-robin, timing-based, and rendezvous assignments.
 - Run RSpec, Minitest, and Sus suites, with worker timeouts and per-shard logs.

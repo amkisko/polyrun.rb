@@ -73,7 +73,9 @@ module Polyrun
           project.copy_to(directory)
           apply_mutation(directory, mutation) if mutation
           command = @arguments.map { |argument| argument.start_with?("#{@root}/") ? File.join(directory, argument.delete_prefix("#{@root}/")) : argument }
-          result = Quality::Command.call(command, root: directory, timeout: @timeout, max_output: @settings["max_output_bytes"], env: Quality::Sandbox.environment(directory))
+          # Baseline keeps a floor so short per-mutation timeouts do not fail the clean run under load.
+          timeout = mutation ? @timeout : [@timeout, 5.0].max
+          result = Quality::Command.call(command, root: directory, timeout: timeout, max_output: @settings["max_output_bytes"], env: Quality::Sandbox.environment(directory))
           result.merge!(mutation) if mutation
           result["code"] = {0 => mutation ? "SURVIVED" : "BASELINE_OK", 1 => mutation ? "KILLED" : "BASELINE_FAILED",
                             122 => "OUTPUT_LIMIT", 124 => "TIMEOUT", 127 => "COMMAND_UNAVAILABLE"}.fetch(result["exitstatus"], "COMMAND_FAILED")

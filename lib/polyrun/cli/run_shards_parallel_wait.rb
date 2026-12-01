@@ -69,41 +69,38 @@ module Polyrun
           return [shard_results, after_hook_err] if pending.empty?
 
           now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-          violation = run_shards_timeout_violation(pids, pending, ctx, now, timeout_sec, idle_sec)
+          violation = run_shards_timeout_violation(pending, ctx, now, timeout_sec, idle_sec)
           if violation
             reason, timed_h = violation
-            others = pending.reject { |x| x[:pid] == timed_h[:pid] }
-            case reason
+            code = case reason
             when :wall_timeout
-              return run_shards_wait_flush_after_worker_timeout!(
-                timed_h, others, hook_cfg, ctx, timeout_sec, workers, shard_results, after_hook_err
-              )
+              run_shards_warn_worker_timeout!(timed_h, ctx, timeout_sec)
+              WORKER_TIMEOUT_EXIT_STATUS
             when :idle_timeout
-              return run_shards_wait_flush_after_worker_idle!(
-                timed_h, others, hook_cfg, ctx, idle_sec, workers, shard_results, after_hook_err
-              )
+              run_shards_warn_worker_idle!(timed_h, ctx, idle_sec)
+              WORKER_IDLE_TIMEOUT_EXIT_STATUS
             end
+            return run_shards_wait_flush_after_timeout!(
+              timed_h, pending, hook_cfg, code, workers, shard_results, after_hook_err
+            )
           end
 
-          sleep(0.2)
+          delay = timeout_sec ? run_shards_wall_deadline(pending.first, ctx, timeout_sec) - now : 0.2
+          sleep([0.2, delay].min)
         end
       end
 
       # @return [(Symbol, Hash), nil] e.g. +[:wall_timeout, h]+ when a limit is exceeded
-      def run_shards_timeout_violation(pids_order, pending, ctx, now, timeout_sec, idle_sec)
-        pids_order.each do |h|
-          next unless pending.any? { |p| p[:pid] == h[:pid] }
-
-          if timeout_sec && timeout_sec > 0
-            spawned_at = h[:spawned_at] || ctx[:run_t0]
-            return [:wall_timeout, h] if now >= spawned_at + timeout_sec
-          end
+      def run_shards_timeout_violation(pending, ctx, now, timeout_sec, idle_sec)
+        # Polling removes completed workers in place, preserving spawn order.
+        first = pending.first
+        if timeout_sec && now >= run_shards_wall_deadline(first, ctx, timeout_sec)
+          return [:wall_timeout, first]
         end
+        return unless idle_sec
 
-        pids_order.each do |h|
-          next unless pending.any? { |p| p[:pid] == h[:pid] }
-
-          next unless idle_sec && idle_sec > 0 && h[:ping_path]
+        pending.each do |h|
+          next unless h[:ping_path]
 
           t, = run_shards_read_worker_ping_payload(h[:ping_path])
           return [:idle_timeout, h] if t && (now - t) > idle_sec
@@ -112,16 +109,22 @@ module Polyrun
         nil
       end
 
+      def run_shards_wall_deadline(worker, ctx, timeout_sec)
+        (worker[:spawned_at] || ctx[:run_t0]) + timeout_sec
+      end
+
       def run_shards_finalize_reaped_worker!(h, hook_cfg, workers, st, shard_results, after_hook_err)
+        exitstatus = st.exitstatus || (128 + st.termsig)
+        Polyrun::Debug.log("[parent pid=#{$$}] run-shards: Process.wait child_pid=#{h[:pid]} shard=#{h[:shard]} exit=#{exitstatus} success=#{st.success?}")
+        run_shards_finalize_worker!(h, hook_cfg, workers, exitstatus, shard_results, after_hook_err)
+      end
+
+      def run_shards_finalize_worker!(h, hook_cfg, workers, exitstatus, shard_results, after_hook_err)
         Polyrun::WorkerOutput.finish_worker(h[:pid])
-        exitstatus = st.exitstatus
-        ok = st.success?
-        Polyrun::Debug.log("[parent pid=#{$$}] run-shards: Process.wait child_pid=#{h[:pid]} shard=#{h[:shard]} exit=#{exitstatus} success=#{ok}")
-        rc = run_shards_invoke_after_shard!(hook_cfg, h[:shard], workers, exitstatus)
-        after_hook_err = rc if rc != 0 && after_hook_err == 0
-        shard_results << {shard: h[:shard], exitstatus: exitstatus, success: ok}
         run_shards_unlink_ping_path(h[:ping_path])
-        after_hook_err
+        rc = run_shards_invoke_after_shard!(hook_cfg, h[:shard], workers, exitstatus)
+        shard_results << {shard: h[:shard], exitstatus: exitstatus, success: exitstatus == 0}
+        after_hook_err.zero? ? rc : after_hook_err
       end
 
       def run_shards_unlink_ping_path(path)
@@ -157,42 +160,15 @@ module Polyrun
         [nil, nil]
       end
 
-      def run_shards_wait_flush_after_worker_idle!(timed_h, others, hook_cfg, ctx, idle_sec, workers, shard_results, after_hook_err)
-        run_shards_warn_worker_idle!(timed_h, ctx, idle_sec)
+      def run_shards_wait_flush_after_timeout!(timed_h, pending, hook_cfg, code, workers, shard_results, after_hook_err)
         run_shards_force_stop_pid_status(timed_h[:pid])
-        run_shards_unlink_ping_path(timed_h[:ping_path])
-        rc = run_shards_invoke_after_shard!(hook_cfg, timed_h[:shard], workers, WORKER_IDLE_TIMEOUT_EXIT_STATUS)
-        after_hook_err = rc if rc != 0 && after_hook_err == 0
-        shard_results << {shard: timed_h[:shard], exitstatus: WORKER_IDLE_TIMEOUT_EXIT_STATUS, success: false}
-        others.each do |h2|
-          st2 = run_shards_wait_or_force_stop_status(h2[:pid])
-          exit2 = st2&.exitstatus
-          ok2 = st2 ? st2.success? : false
-          exit2 = WORKER_IDLE_TIMEOUT_EXIT_STATUS if exit2.nil?
-          run_shards_unlink_ping_path(h2[:ping_path])
-          rc2 = run_shards_invoke_after_shard!(hook_cfg, h2[:shard], workers, exit2)
-          after_hook_err = rc2 if rc2 != 0 && after_hook_err == 0
-          shard_results << {shard: h2[:shard], exitstatus: exit2, success: ok2}
+        pending.delete(timed_h)
+        statuses = pending.map do |worker|
+          run_shards_wait_or_force_stop_status(worker[:pid])&.exitstatus || code
         end
-        [shard_results, after_hook_err]
-      end
-
-      def run_shards_wait_flush_after_worker_timeout!(timed_h, others, hook_cfg, ctx, timeout_sec, workers, shard_results, after_hook_err)
-        run_shards_warn_worker_timeout!(timed_h, ctx, timeout_sec)
-        run_shards_force_stop_pid_status(timed_h[:pid])
-        run_shards_unlink_ping_path(timed_h[:ping_path])
-        rc = run_shards_invoke_after_shard!(hook_cfg, timed_h[:shard], workers, WORKER_TIMEOUT_EXIT_STATUS)
-        after_hook_err = rc if rc != 0 && after_hook_err == 0
-        shard_results << {shard: timed_h[:shard], exitstatus: WORKER_TIMEOUT_EXIT_STATUS, success: false}
-        others.each do |h2|
-          st2 = run_shards_wait_or_force_stop_status(h2[:pid])
-          exit2 = st2&.exitstatus
-          ok2 = st2 ? st2.success? : false
-          exit2 = WORKER_TIMEOUT_EXIT_STATUS if exit2.nil?
-          run_shards_unlink_ping_path(h2[:ping_path])
-          rc2 = run_shards_invoke_after_shard!(hook_cfg, h2[:shard], workers, exit2)
-          after_hook_err = rc2 if rc2 != 0 && after_hook_err == 0
-          shard_results << {shard: h2[:shard], exitstatus: exit2, success: ok2}
+        after_hook_err = run_shards_finalize_worker!(timed_h, hook_cfg, workers, code, shard_results, after_hook_err)
+        pending.zip(statuses).each do |worker, exitstatus|
+          after_hook_err = run_shards_finalize_worker!(worker, hook_cfg, workers, exitstatus, shard_results, after_hook_err)
         end
         [shard_results, after_hook_err]
       end

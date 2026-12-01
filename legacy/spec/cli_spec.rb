@@ -67,11 +67,40 @@ RSpec.describe "polyrun-legacy CLI" do
     end
   end
 
+  it "keeps the application's Bundler and Ruby load paths in workers" do
+    Dir.mktmpdir do |directory|
+      gemfile = File.join(directory, "Gemfile")
+      stdout, stderr, status = capture_polyrun(
+        "run-shards", "--workers", "1", "--", "/bin/sh", "-c", 'printf "%s\n" "$BUNDLE_GEMFILE" "$RUBYLIB"', "--",
+        env: {"BUNDLE_GEMFILE" => gemfile, "BUNDLER_SETUP" => nil, "RUBYLIB" => directory, "RUBYOPT" => nil}
+      )
+
+      expect(status.exitstatus).to eq(0), stderr
+      expect(stdout.lines.map(&:chomp)).to eq([gemfile, directory])
+    end
+  end
+
+  it "reports a missing worker executable in its shard log" do
+    Dir.mktmpdir do |directory|
+      _, _, status = polyrun("run-shards", "--worker-log-dir", directory, "--", "missing-polyrun-worker")
+
+      expect(status.exitstatus).to eq(127)
+      expect(File.read(File.join(directory, "shard-0.log"))).to include("missing-polyrun-worker")
+    end
+  end
+
   it "stops an overdue worker and returns the timeout exit code" do
     _, stderr, status = polyrun("run-shards", "--workers", "1", "--worker-timeout", "0.05", "--", ruby, "-e", "sleep 10", "--")
 
     expect(status.exitstatus).to eq(124)
     expect(stderr).to include("shard 0", "timed out")
+  end
+
+  it "returns the first failing shard's status with timeout monitoring enabled" do
+    script = 'first = ENV["POLYRUN_SHARD_INDEX"] == "0"; sleep 0.2 if first; exit(first ? 7 : 9)'
+    _, stderr, status = polyrun("run-shards", "--workers", "2", "--worker-timeout", "10", "--", ruby, "-e", script, "--")
+
+    expect(status.exitstatus).to eq(7), stderr
   end
 
   it "rejects a malformed worker count and reports a missing executable" do

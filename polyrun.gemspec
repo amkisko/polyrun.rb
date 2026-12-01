@@ -6,6 +6,7 @@ Gem::Specification.new do |spec|
   spec.authors = ["Andrei Makarov"]
   spec.email = ["contact@kiskolabs.com"]
   spec.summary = "Parallel tests, coverage (SimpleCov-compatible) formatters, fixtures/snapshots, assets & DB provisioning—zero runtime deps"
+  spec.description = "Polyrun runs parallel test shards, merges SimpleCov-compatible coverage, emits CI reports, and prepares fixtures, snapshots, assets, and databases. It ships with no runtime gem dependencies beyond the standard library and vendored or native code."
   spec.homepage = "https://github.com/amkisko/polyrun.rb"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.4"
@@ -18,11 +19,15 @@ Gem::Specification.new do |spec|
   spec.executables = ["polyrun"]
   spec.require_paths = ["lib"]
   spec.extensions = ["ext/polyrun_coverage_merge/extconf.rb"]
+  spec.extra_rdoc_files = %w[README.md CHANGELOG.md LICENSE CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md]
 
   spec.metadata = {
     "homepage_uri" => spec.homepage,
+    "source_code_uri" => "#{spec.homepage}/tree/main",
+    "changelog_uri" => "#{spec.homepage}/blob/main/CHANGELOG.md",
     "bug_tracker_uri" => "#{spec.homepage}/issues",
     "documentation_uri" => "#{spec.homepage}#readme",
+    "allowed_push_host" => "https://rubygems.org",
     "rubygems_mfa_required" => "true"
   }
 

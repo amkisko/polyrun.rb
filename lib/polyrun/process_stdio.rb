@@ -24,6 +24,11 @@ module Polyrun
       #
       # @return [Array(Process::Status, String, String)] status, stdout capture, stderr capture
       def spawn_wait(env, *argv, chdir: nil, silent: false)
+        if chdir && RUBY_ENGINE == "jruby"
+          # JRuby's shell launch can continue after its chdir fails.
+          argv = ["/bin/sh", "-c", 'cd -- "$1" && shift && exec "$@"', "polyrun", chdir, *argv]
+          chdir = nil
+        end
         args = spawn_argv(env, *argv)
         return spawn_wait_inherit(args, chdir) unless silent
 
@@ -71,20 +76,20 @@ module Polyrun
             if st.success?
               [st, "", ""]
             else
-              out = File.binread(out_path)
-              err = File.binread(err_path)
-              [st, truncate_failure_capture(out), truncate_failure_capture(err)]
+              [st, read_failure_capture(out_path), read_failure_capture(err_path)]
             end
           end
         end
       end
 
-      def truncate_failure_capture(bytes)
-        s = bytes.to_s
-        return s if s.bytesize <= MAX_FAILURE_CAPTURE_BYTES
+      def read_failure_capture(path)
+        File.open(path, "rb") do |capture|
+          size = capture.size
+          return capture.read(MAX_FAILURE_CAPTURE_BYTES).to_s if size <= MAX_FAILURE_CAPTURE_BYTES
 
-        tail = s.byteslice(-MAX_FAILURE_CAPTURE_BYTES, MAX_FAILURE_CAPTURE_BYTES)
-        "... (#{s.bytesize} bytes total; showing last #{MAX_FAILURE_CAPTURE_BYTES} bytes)\n" + tail
+          capture.seek(size - MAX_FAILURE_CAPTURE_BYTES)
+          "... (#{size} bytes total; showing last #{MAX_FAILURE_CAPTURE_BYTES} bytes)\n" + capture.read(MAX_FAILURE_CAPTURE_BYTES).to_s
+        end
       end
     end
   end

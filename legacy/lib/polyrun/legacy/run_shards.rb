@@ -21,8 +21,8 @@ module Polyrun
           environment = worker_env(shard_index, workers, settings)
           log = logs && File.join(logs, "shard-#{shard_index}.log")
           started = WorkerWait.now if timeout
-          pid = fork { run_worker(command, shard, environment, log) }
-          children << [pid, shard_index, started]
+          pid, failure = ProcessLaunch.start(environment, command + shard, :log => log) # rubocop:disable Style/HashSyntax
+          children << [pid, shard_index, started, failure]
         end
         WorkerWait.wait(children, timeout)
       ensure
@@ -39,18 +39,6 @@ module Polyrun
         environment
       end
 
-      def run_worker(command, paths, environment, log)
-        Process.setpgid(0, 0)
-        environment.each { |name, value| ENV[name] = value }
-        redirect_worker(log) if log
-
-        executable = command.first
-        exec([executable, executable], *(command.drop(1) + paths))
-      rescue SystemCallError => error
-        warn "polyrun run-shards: #{error.message}"
-        exit!(error.is_a?(Errno::ENOENT) ? 127 : 126)
-      end
-
       def worker_timeout(value)
         timeout = Float(value || Options.env_value("POLYRUN_WORKER_TIMEOUT_SEC", 0))
         raise ArgumentError, "worker timeout must be finite and nonnegative" unless timeout.finite? && timeout >= 0
@@ -65,13 +53,6 @@ module Polyrun
         end
         FileUtils.mkdir_p(directory) if directory
         directory
-      end
-
-      def redirect_worker(path)
-        File.open(path, "w") do |file|
-          $stdout.reopen(file)
-          $stderr.reopen(file)
-        end
       end
     end
   end

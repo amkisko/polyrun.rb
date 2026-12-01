@@ -8,7 +8,7 @@
 
 ## Summary
 
-Package experimental test sharding, preparation, and reporting as `polyrun-legacy` for POSIX hosts running MRI Ruby 1.8.7 or newer.
+Package experimental test sharding, preparation, and reporting as `polyrun-legacy` for POSIX hosts running MRI Ruby 1.8.7 or newer. Include JRuby and TruffleRuby Native in smoke checks.
 
 ## Motivation
 
@@ -64,6 +64,8 @@ Before each legacy release, run `make smoke-legacy` with these MRI releases on o
 - Ruby 1.8.7 and 1.9.3 cover the minimum supported Ruby and the 1.9 transition to encoding-aware strings. [Ruby 1.9 release notes](https://docs.ruby-lang.org/en/3.1/NEWS-1_9_1.html)
 - Ruby 2.0 introduced keyword arguments, and Ruby 2.7 warns on argument conversions that change in Ruby 3.0. Use both as Ruby 2 endpoints. [Ruby 2.0 release notes](https://docs.ruby-lang.org/en/2.0.0/NEWS.html) and [Ruby 2.7 and 3.0 argument changes](https://www.ruby-lang.org/en/news/2019/12/12/separation-of-positional-and-keyword-arguments-in-ruby-3-0/)
 - Ruby 3.0 and 3.3 cover the separation of keyword and positional arguments and the last Ruby minor below the main gem's 3.4 floor. [Ruby 3.0 release notes](https://docs.ruby-lang.org/en/3.2/NEWS_3_0_0_md.html)
+
+Also run `make smoke-legacy` with the JRuby and TruffleRuby Native versions in the [alternative-Rubies workflow](../.github/workflows/alternative-rubies.yml). Legacy uses `Process.spawn` when the interpreter provides it and falls back to `fork` on MRI 1.8.7.
 
 Use macOS for targeted smoke runs when process management or filesystem behavior changes. The recurring matrix varies the Ruby interpreter. The focused specs use a fixture executable to verify that the CLI hands test paths to `bin/rails`. Rails is outside the runtime matrix.
 

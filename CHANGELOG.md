@@ -1,8 +1,9 @@
 # CHANGELOG
 
-## Unreleased
+## 3.2.0 (2026-12-01)
 
-- Add the experimental `polyrun-legacy` gem under `legacy/` for local and CI sharding, suite configuration, preparation, and test reports on MRI Ruby 1.8.7 and newer.
+- Add the experimental `polyrun-legacy` gem for local and CI sharding, suite configuration, preparation, and test reports on MRI Ruby 1.8.7 and newer on POSIX. The Legacy smoke check also runs on JRuby and TruffleRuby Native.
+- Give the mutation baseline at least five seconds and use the configured timeout for each mutation.
 - Build an extension-free `java` gem for JRuby and exercise installed sharding and artifact reporting on JRuby and TruffleRuby Native (RFC 0012).
 - Handle `SIGINT` and `SIGTERM` while waiting for shard workers on JRuby and TruffleRuby so worker groups stop before Polyrun exits.
 - Accept TruffleRuby's line coverage format for per-example deltas and report unavailable branch coverage before starting collection.
