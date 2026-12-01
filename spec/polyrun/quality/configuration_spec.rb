@@ -50,7 +50,10 @@ RSpec.describe "optional quality tool configuration" do
     expect(JSON.parse(output)).to include("mutations" => 3, "killed" => 3)
     output, status = run_tool("mutate", "--timeout", "0.001")
     expect(status.exitstatus).to eq(1)
-    expect(JSON.parse(output)["code"]).to eq("BASELINE_FAILED")
+    report = JSON.parse(output)
+    # CLI timeout overrides the feature timeout for mutations; the baseline keeps a five-second floor.
+    expect(report["code"]).not_to eq("BASELINE_FAILED"), report.inspect
+    expect(report["results"].map { |row| row["code"] }).to include("TIMEOUT")
   end
 
   it "uses a configured graph state directory, source roots, and resource bounds" do

@@ -47,14 +47,14 @@ python3 tmp/shard-audit/sample.py failure_capture 33554432 3 5 tmp/shard-audit-b
 - `POLYRUN_LEGACY_RUBY=<interpreter> make smoke-legacy` passed on MRI 1.8.7, 3.4.13, and 4.0.2, JRuby 10.0.8.0, and TruffleRuby Native 40.1.0. `bundle exec make smoke-legacy` also passed with MRI 1.8.7 as the target interpreter.
 - `ruby usr/bin/release.rb --build-only --output <artifacts>` built the main Ruby and Java gems. `gem build --strict polyrun-legacy.gemspec --output <artifact>` built the Legacy gem from `legacy/`. `POLYRUN_ENGINE_RUBY=<interpreter> ruby usr/scripts/smoke_polyrun_engine.rb <artifacts>` passed with MRI 3.4.13 and 4.0.2, TruffleRuby Native 40.1.0, and JRuby 10.0.8.0. On MRI 1.8.7, the installed Legacy executable returned paths `a` and `c` for `plan --total 2 a b c`.
 - `make native-extension` succeeded with the Xcode 26.2 SDK. `bundle exec rbs -I sig validate` and `git diff --check` passed. `bundle exec rubocop` checked 413 files without offenses.
-- The full `bundle exec rspec` run of the working tree failed at `spec/polyrun/quality/configuration_spec.rb:53`. The example expects `BASELINE_FAILED` with a 1 ms timeout, while the concurrent mutation runner change gives the baseline at least five seconds. The targeted example passed with the previous runner.
+- The full `bundle exec rspec` run of the working tree failed at `spec/polyrun/quality/configuration_spec.rb:53`. The example expected `BASELINE_FAILED` with a 1 ms timeout, while the concurrent mutation runner gives the baseline at least five seconds. The configuration example now asserts CLI timeout override as mutation `TIMEOUT` without `BASELINE_FAILED`, matching `native_mutation_spec` and the 3.2.0 changelog.
 - In an isolated checkout with the audit changes and the previous mutation runner and spec, `bundle exec rspec --seed 17409 --format json --out ../isolated-rspec-final.json` reported 944 examples, zero failures, and seven pending. A full run with a different seed failed in the measurement CLI. That example passed when rerun individually in both checkouts.
 
 The terminal check covered sparse output, launch and timeout errors, and a final line without a newline. The diagnostic identifies the failed shard, and its log contains the final output before teardown. With `COLUMNS=80 TERM=dumb`, the main CLI returned 1 and reported worker status 124. Its rerun command exceeded 80 columns. Legacy returned 124.
 
 ## Next
 
-Resolve the mutation baseline timeout contract alongside the concurrent mutation work. Verify the advisory compatibility workflow on hosted Linux and rerun the directory-change probe when updating JRuby.
+Verify the advisory compatibility workflow on hosted Linux and rerun the directory-change probe when updating JRuby.
 
 ## Source
 
