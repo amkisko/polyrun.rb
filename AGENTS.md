@@ -324,3 +324,49 @@ Claim `rfcs/ids/NNNN` before writing `rfcs/NNNN-slug.md`. Copy `rfcs/0000-templa
 - use the lightest trace that preserves context; design-only work needs no branch unless implementation starts; put exploration under `docs/plans`;
 - follow docs-conventions for `docs/` and `usr/`; use infer-conventions when encoding how this tree writes.
 <!-- pray:48e8a6b3 -->
+
+<!-- pray:c3a7a60e -->
+## Delivery budgets
+
+Every product that ships a byte-bearing artifact keeps a named size budget and a sibling build-timing signal for the same ship path. Size is delivery burden. Timing is delivery-path cost. Do not mix them in one metric series.
+
+- name each shipped artifact (store upload, container image, path inside an image, gem, wasm, static bundle);
+- fail CI when size exceeds an absolute ceiling, or (when a baseline exists) grows beyond the allowed growth over that baseline;
+- gate the metric the recipient pays for (installed or on-disk bytes versus transfer or compressed bytes); keep those as distinct series;
+- measure wall-clock build or push time for that same ship path; keep timings in a separate report kind;
+- every size or timing sample records when and where so samples compare across runners: start and finish timestamps, repository, run identity or URL, workflow, job, step, and runner class;
+- name the metric and tool explicitly (file bytes, local image size, registry or manifest compressed size, path disk usage, wall seconds);
+- update the baseline in the same change when growth is intentional; a missing baseline may skip the growth check until the first real sample, but the absolute ceiling still applies;
+- prefer one gate tool and one budget file shape across artifacts in a repository;
+- ingest (dashboard or webhook) is optional infrastructure; the local CI gate is not optional when the product ships.
+
+Skip only for trees that never become shipped bytes (pure specification or prose), and state that reason.
+
+Related: `engineering-audit` resource and budget mode audits utilization during a review; this fragment requires continuous CI budgets on the ship path. `dependency-policy` upgrade resource compare produces before/after deltas on dependency upgrades and may cite the same artifact series. `pressure-benchmarking` owns load ladders, ceiling ratchet, and pressure-cooker optimize/prove episodes. `ci-review` studies run health after the fact. `publish-checks` covers review hygiene, not byte ceilings.
+<!-- pray:c3a7a60e -->
+
+<!-- pray:b0255184 -->
+## Efficiency priorities
+
+After correctness, security, and required tests:
+1. hot-path performance budgets (measure before claiming faster);
+2. lowest resource use that still meets the requirement;
+3. less code when it does not worsen (1) or (2).
+
+Unmeasured faster, cheaper, or smaller claims stay inference.
+<!-- pray:b0255184 -->
+
+<!-- pray:5523d080 -->
+## Planned release
+
+A planned release is the team's agreement to ship a named collection of work together. Compose this fragment only when the project collects that work under a shared period label and a forge milestone.
+
+- Commitment: one release id names one intended payload; membership stays explicit and queryable on the milestone.
+- Collection period: work changes are assigned into that milestone from open until prepare (cut), or until close when there is no cut.
+- Period label: default release id is `YYYYwNN` (ISO week-year, lowercase `w`, ISO week). A two-week sprint uses the last ISO week of the sprint as the milestone title.
+- Calendar event: the binding names the agreed prepare (cut) and deliver (publish) moments; they stay distinct observations unless the binding makes them the same event.
+
+The `planned-release` skill owns defaults, vocabulary, invariants, binding, lifecycle, and process signals.
+
+Related: `branch-naming` owns branch prefixes; `finite-state-machines` owns lifecycle modeling; `changelog-update` and `writing-prose` own release notes voice; `delivery-budgets` owns ship-path size and timing gates; `publish-checks` owns review hygiene before publish; `collaboration-workflow` owns where durable process notes live; `engineering-audit` reviews process integrity when auditing a release path.
+<!-- pray:5523d080 -->
