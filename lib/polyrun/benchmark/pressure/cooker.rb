@@ -88,11 +88,12 @@ module Polyrun
         def gate(series_or_metrics, ceilings)
           metrics = series_or_metrics["metrics"] || series_or_metrics
           failures = []
+          failures << "insufficient_samples" if series_or_metrics["gateable"] == false
           ceilings.each do |key, limit|
             next if limit.nil?
-            next unless metrics.key?(key)
 
-            failures << key if metrics[key].to_f > limit.to_f
+            value = metrics[key]
+            failures << key unless value.is_a?(Numeric) && value.finite? && value <= limit
           end
           {"pass" => failures.empty?, "failures" => failures, "metrics" => metrics, "ceilings" => ceilings}
         end

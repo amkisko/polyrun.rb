@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 3.2.1 (2026-12-03)
+
+- Finish installation and use the Ruby coverage merger when native coverage acceleration cannot be built.
+- Reduce the time and memory allocations needed to merge coverage with the Ruby implementation.
+
 ## 3.2.0 (2026-12-01)
 
 - Add the experimental `polyrun-legacy` gem for local and CI sharding, suite configuration, preparation, and test reports on MRI Ruby 1.8.7 and newer on POSIX. The Legacy smoke check also runs on JRuby and TruffleRuby Native.

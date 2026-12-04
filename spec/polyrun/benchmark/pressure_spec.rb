@@ -16,6 +16,23 @@ RSpec.describe Polyrun::Benchmark::Pressure do
     expect(result["report"]).to include("alloc")
   end
 
+  it "excludes resource sampling work from measured CPU and allocations" do
+    meter = described_class::ProcessSample
+    allow(meter).to receive(:heap_bytes) do
+      deadline = Process.clock_gettime(Process::CLOCK_PROCESS_CPUTIME_ID) + 0.02
+      loop do
+        1_000.times { Object.new }
+        break if Process.clock_gettime(Process::CLOCK_PROCESS_CPUTIME_ID) >= deadline
+      end
+      0
+    end
+
+    metrics = described_class.measure(label: "idle") {}.fetch("metrics")
+
+    expect(metrics.fetch("cpu_s")).to be < 0.01
+    expect(metrics.dig("gc", "allocated_objects")).to be < 1_000
+  end
+
   it "builds stricter targets from a baseline" do
     metrics = {
       "wall_s" => 10.0,

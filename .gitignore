@@ -30,6 +30,8 @@
 
 # Native extensions (mkmf build output; sources under ext/**/{extconf.rb,*.c,*.h} stay tracked)
 /ext/**/Makefile
+/ext/**/Makefile.native
+/ext/**/.native-build-skipped
 /ext/**/mkmf.log
 /ext/**/*.o
 /ext/**/*.so

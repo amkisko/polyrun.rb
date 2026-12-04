@@ -14,6 +14,8 @@ Design changes go through `rfcs/` (RFC 0001).
 
 To check the main gem on another Ruby implementation, set `POLYRUN_ENGINE_RUBY` to the target executable and run `make smoke-engine`. The target builds the Ruby and Java variants of `polyrun` and checks the installed CLI and Bundler's package selection using those local artifacts.
 
+Coverage merging works without native acceleration. If the optional accelerator fails to compile or link, installation continues and the extension build log records that Polyrun will use Ruby to merge coverage. You can see this log during installation with `gem install --verbose polyrun`. Maintainers can run `make native-extension` to require a working accelerator.
+
 JRuby 10.0.8.0 and TruffleRuby Native 40.1.0 collect line coverage. Leave `POLYRUN_COVERAGE_BRANCHES` unset for collection on these releases. You can merge existing branch coverage fragments on either engine.
 
 Polyrun can run a Spinel-compiled executable as a shard worker. Set `POLYRUN_SPINEL` to the compiler executable and run `make smoke-spinel` to compile and run a worker that uses the legacy partition library. For full CLI compatibility, see the [Spinel probe](docs/issues/20261201172900_alternative-ruby-implementations.md).

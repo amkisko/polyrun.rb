@@ -71,6 +71,27 @@ RSpec.describe Polyrun::Coverage::Merge do
     end
   end
 
+  describe ".merge_line_arrays_ruby" do
+    it "preserves exact integer sums, conversions, and missing hits in one row" do
+      large = 10**80
+      left = [large, -2, "0x10", "ignored", nil, 1]
+      right = [large, 2, 1, 2, 3]
+
+      expect(described_class.merge_line_arrays_ruby(left, right)).to eq([large * 2, 0, 17, "ignored", 3, 1])
+    end
+  end
+
+  describe ".merge_branch_arrays" do
+    it "orders a union of branch keys and combines matching symbol and string keys" do
+      then_branch = {type: "then", start_line: 3, end_line: 3, coverage: 1}
+      else_branch = {"type" => "else", "start_line" => 3, "end_line" => 3, "coverage" => 2}
+      repeated = then_branch.transform_keys(&:to_s).merge("coverage" => 3)
+
+      expect(described_class.merge_branch_arrays([then_branch], [repeated, else_branch]))
+        .to eq([else_branch, then_branch.merge("coverage" => 4)])
+    end
+  end
+
   describe ".extract_coverage_blob" do
     it "reads top-level export format" do
       j = {"coverage" => {"/a.rb" => {"lines" => [1]}}}

@@ -22,13 +22,6 @@ module ReleaseVersionCheck
     puts "#{YELLOW}Warning: version #{version} may already be released (#{warnings.join("; ")}).#{NC}"
   end
 
-  # Fail unless CHANGELOG.md has a release heading for this version.
-  # Accepts Keep a Changelog and plain forms:
-  #   ## 1.2.3
-  #   ## 1.2.3 (2026-10-27)
-  #   ## [1.2.3]
-  #   ## [1.2.3] - 2026-10-27
-  # Rejects Unreleased headings, including "## 1.2.3 (Unreleased)".
   def require_changelog_version!(version:, path: "CHANGELOG.md")
     unless File.file?(path)
       abort "#{RED}release requires #{path} with a ## #{version} heading#{NC}"
@@ -39,7 +32,6 @@ module ReleaseVersionCheck
     end
   end
 
-  # Body under the version heading until the next ## heading (heading line omitted).
   def changelog_notes_for(version, path: "CHANGELOG.md")
     return nil unless File.file?(path)
 

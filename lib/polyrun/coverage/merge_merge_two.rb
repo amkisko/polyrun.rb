@@ -95,6 +95,8 @@ module Polyrun
       end
 
       def merge_line_hits(left, right)
+        return left + right if Integer === left && Integer === right
+
         return right if left.nil?
         return left if right.nil?
         return "ignored" if left == "ignored" || right == "ignored"
@@ -137,7 +139,7 @@ module Polyrun
               end
           end
         end
-        index.values.sort_by { |branch| branch_key(branch) }
+        index.keys.sort.map { |key| index.fetch(key) }
       end
 
       def branch_key(branch)

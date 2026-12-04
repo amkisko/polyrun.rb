@@ -10,20 +10,28 @@ module Polyrun
       module ProcessSample
         module_function
 
-        def sample
+        def sample(before_workload: false)
+          counters = workload_counters unless before_workload
+          resources = {
+            "rss_bytes" => rss_bytes,
+            "heap_bytes" => heap_bytes,
+            "storage_bytes" => 0,
+            "network_in_bytes" => 0,
+            "network_out_bytes" => 0
+          }
+          resources.merge!(counters || workload_counters)
+        end
+
+        def workload_counters
           times = Process.times
           {
             "wall_s" => monotonic_s,
             "cpu_user_s" => times.utime,
             "cpu_system_s" => times.stime,
-            "rss_bytes" => rss_bytes,
-            "heap_bytes" => heap_bytes,
-            "gc" => gc_sample,
-            "storage_bytes" => 0,
-            "network_in_bytes" => 0,
-            "network_out_bytes" => 0
+            "gc" => gc_sample
           }
         end
+        private_class_method :workload_counters
 
         def diff(before, after_sample, extras: {})
           wall_s = after_sample["wall_s"] - before["wall_s"]

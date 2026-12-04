@@ -170,7 +170,7 @@ module Polyrun
           paths = Array.new(fragments) do |i|
             blob = build_blob(rng, files, lines, i)
             path = File.join(dir, "part#{i}.json")
-            payload = JSON.fast_generate({"coverage" => blob})
+            payload = JSON.generate({"coverage" => blob})
             yield payload.bytesize if block_given?
             File.write(path, payload)
             path

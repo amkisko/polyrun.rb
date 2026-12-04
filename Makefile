@@ -11,7 +11,7 @@ lint:
 	bundle exec rbs -I sig validate
 
 native-extension:
-	cd ext/polyrun_coverage_merge && ruby extconf.rb && make
+	cd ext/polyrun_coverage_merge && ruby extconf.rb --enable-required-native && $(MAKE) clean && $(MAKE)
 	bundle exec ruby -r polyrun/coverage/merge -e 'abort("native extension failed to load") unless Polyrun::Coverage::Merge.native_acceleration?'
 
 release:

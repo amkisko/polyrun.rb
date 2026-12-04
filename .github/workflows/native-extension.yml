@@ -31,10 +31,12 @@ jobs:
           bundler-cache: true
 
       - name: Compile polyrun_coverage_merge
-        working-directory: ext/polyrun_coverage_merge
-        run: |
-          ruby extconf.rb
-          make
+        run: make native-extension
 
       - name: Native merge specs
         run: bundle exec rspec spec/polyrun/coverage/merge_native_spec.rb spec/polyrun/coverage/merge_native_html_spec.rb
+
+      - name: Installed coverage merger specs
+        env:
+          POLYRUN_TEST_NATIVE_INSTALL: "1"
+        run: bundle exec rspec spec/polyrun/coverage/native_install_spec.rb

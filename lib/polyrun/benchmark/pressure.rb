@@ -33,7 +33,7 @@ module Polyrun
 
       def measure(label:, ops: nil, gc_start: true, extras: {})
         GC.start if gc_start
-        before = sample
+        before = ProcessSample.sample(before_workload: true)
         started = ProcessSample.monotonic_s
         yield
         wall_s = ProcessSample.monotonic_s - started

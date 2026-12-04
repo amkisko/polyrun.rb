@@ -1,8 +1,11 @@
 spec/benchmark_profile_spec.rb
+spec/legacy_ruby_executable_spec.rb
 spec/performance/benchmark_config_resolve_spec.rb
 spec/performance/benchmark_merge_spec.rb
 spec/performance/benchmark_spec.rb
 spec/performance/profiling_spec.rb
+spec/polyrun/benchmark/coverage_cooker_spec.rb
+spec/polyrun/benchmark/pressure_cooker_spec.rb
 spec/polyrun/benchmark/pressure_spec.rb
 spec/polyrun/benchmark/report_spec.rb
 spec/polyrun/cli/run_shards_worker_interrupt_spec.rb
@@ -65,6 +68,7 @@ spec/polyrun/coverage/merge_native_html_spec.rb
 spec/polyrun/coverage/merge_native_spec.rb
 spec/polyrun/coverage/merge_scale_spec.rb
 spec/polyrun/coverage/merge_spec.rb
+spec/polyrun/coverage/native_install_spec.rb
 spec/polyrun/coverage/native_integer_contract_spec.rb
 spec/polyrun/coverage/rails_spec.rb
 spec/polyrun/coverage/reporting_spec.rb
@@ -163,4 +167,6 @@ spec/polyrun/timing/summary_spec.rb
 spec/polyrun/timing/variance_report_spec.rb
 spec/polyrun/worker_output_spec.rb
 spec/polyrun/worker_ping_spec.rb
+spec/release_legacy_spec.rb
 spec/release_spec.rb
+spec/release_version_check_spec.rb
