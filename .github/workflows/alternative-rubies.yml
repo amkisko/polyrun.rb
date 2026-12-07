@@ -30,7 +30,7 @@ jobs:
             sha256: 0211fdc9b057d26aa4ca50c84628d8aff47fe142f17fc0399a2b09329e4d84e6
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
-      - uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b  # v1
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7  # v1
         with:
           ruby-version: "4.0"
       - name: Build both artifacts
