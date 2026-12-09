@@ -61,28 +61,32 @@ module Polyrun
 
       # One matrix shard, one OS process: same hook phases as +run-shards+ with +--workers 1+ (no +exec+ when hooks exist).
       # rubocop:disable Metrics/AbcSize -- suite / shard / worker lifecycle
-      def ci_shard_run_single!(cmd, paths, cfg, pc, _config_path)
+      def ci_shard_run_single!(cmd, manifest, cfg)
         hook_cfg = Polyrun::Hooks.from_config(cfg)
+        paths = manifest.fetch("paths")
+        shard_env = {
+          "POLYRUN_SHARD_INDEX" => manifest.fetch("shard_index").to_s,
+          "POLYRUN_SHARD_TOTAL" => manifest.fetch("shard_total").to_s
+        }
+        matrix_shards = manifest.fetch("shard_total") > 1
         if hook_cfg.empty? || Polyrun::Hooks.disabled?
-          exec(*cmd, *paths)
+          child_env = shard_child_env(cfg: cfg, workers: 1, shard: 0).merge(shard_env)
+          # An unset shard total keeps RSpec's normal summary in standalone jobs.
+          if !matrix_shards && ENV["POLYRUN_SHARD_TOTAL"].to_s.empty?
+            shard_env.each_key { |name| child_env[name] = ENV[name] }
+          end
+          exec(child_env, *cmd, *paths)
         end
 
-        si = Polyrun::Config::Resolver.resolve_shard_index(pc)
-        st = Polyrun::Config::Resolver.resolve_shard_total(pc)
         suite_started = false
         exit_code = 1
         # Distributed CI matrix (N > 1 global shards): each job is one shard; suite hooks are pipeline-wide.
         # Run them once via +polyrun hook run before_suite+ / +after_suite+ (e.g. dedicated job), or set
         # +POLYRUN_HOOKS_SUITE_PER_MATRIX_JOB=1+ to run suite hooks on every matrix job.
-        matrix_shards = st > 1
         run_suite_hooks = !matrix_shards || Polyrun::Hooks.suite_per_matrix_job?
 
         begin
-          env_orch = ENV.to_h.merge(
-            "POLYRUN_HOOK_ORCHESTRATOR" => "1",
-            "POLYRUN_SHARD_INDEX" => si.to_s,
-            "POLYRUN_SHARD_TOTAL" => st.to_s
-          )
+          env_orch = ENV.to_h.merge(shard_env, "POLYRUN_HOOK_ORCHESTRATOR" => "1")
           if run_suite_hooks
             code = hook_cfg.run_phase_if_enabled(:before_suite, env_orch)
             return code if code != 0
@@ -93,9 +97,7 @@ module Polyrun
           code = hook_cfg.run_phase_if_enabled(:before_shard, env_orch)
           return code if code != 0
 
-          mx, mt = ci_shard_matrix_context(pc, 1)
-          child_env = shard_child_env(cfg: cfg, workers: 1, shard: 0, matrix_index: mx, matrix_total: mt)
-          child_env = child_env.merge("POLYRUN_HOOK_ORCHESTRATOR" => "0")
+          child_env = shard_child_env(cfg: cfg, workers: 1, shard: 0).merge(shard_env, "POLYRUN_HOOK_ORCHESTRATOR" => "0")
           child_env = hook_cfg.merge_worker_ruby_env(child_env)
 
           if hook_cfg.worker_hooks? && !Polyrun::Hooks.disabled?
@@ -103,7 +105,8 @@ module Polyrun
           else
             system(child_env, *cmd, *paths)
           end
-          exit_code = $?.exitstatus
+          status = $?
+          exit_code = status.exitstatus || (128 + status.termsig)
 
           rc = hook_cfg.run_phase_if_enabled(:after_shard, env_orch.merge(
             "POLYRUN_WORKER_EXIT_STATUS" => exit_code.to_s

@@ -156,36 +156,37 @@ RSpec.describe "Polyrun::CLI ci-shard-run" do
     end
   end
 
-  it "skips suite hooks when shard_total > 1 (matrix); shard hooks still run" do
+  it "uses the planned matrix shard for shard hooks and skips suite hooks" do
     Dir.mktmpdir do |dir|
       with_chdir(dir) do
         list = File.join(dir, "spec_paths.txt")
-        File.write(list, "a.rb\n")
-        File.write(File.join(dir, "a.rb"), "")
+        File.write(list, "a.rb\nb.rb\n")
+        File.write(File.join(dir, "b.rb"), "")
         cfg = File.join(dir, "polyrun.yml")
         File.write(cfg, <<~YAML)
           hooks:
             before_suite: 'printf suite > suite_before.txt'
             after_suite: 'printf suite > suite_after.txt'
-            before_shard: 'printf shard > shard_before.txt'
-            after_shard: 'printf shard > shard_after.txt'
+            before_shard: 'printf "%s/%s" "$POLYRUN_SHARD_INDEX" "$POLYRUN_SHARD_TOTAL" > shard_before.txt'
+            after_shard: 'printf "%s/%s" "$POLYRUN_SHARD_INDEX" "$POLYRUN_SHARD_TOTAL" > shard_after.txt'
           partition:
             paths_file: #{list}
-            shard_total: 2
+            shard_total: 1
             shard_index: 0
         YAML
         stub = File.join(dir, "_child.rb")
-        File.write(stub, "exit 0\n")
-        _, status = polyrun(
+        File.write(stub, 'puts ENV.values_at("POLYRUN_SHARD_INDEX", "POLYRUN_SHARD_TOTAL").join("/"), ARGV')
+        out, status = polyrun(
           "-c", cfg,
-          "ci-shard-run", "--shard", "0", "--total", "2", "--",
+          "ci-shard-run", "--shard", "1", "--total", "2", "--",
           RbConfig.ruby, stub
         )
         expect(status.success?).to be true
         expect(File.file?(File.join(dir, "suite_before.txt"))).to be false
         expect(File.file?(File.join(dir, "suite_after.txt"))).to be false
-        expect(File.read(File.join(dir, "shard_before.txt"))).to eq("shard")
-        expect(File.read(File.join(dir, "shard_after.txt"))).to eq("shard")
+        expect(File.read(File.join(dir, "shard_before.txt"))).to eq("1/2")
+        expect(File.read(File.join(dir, "shard_after.txt"))).to eq("1/2")
+        expect(out.lines.map(&:chomp)).to include("1/2", "b.rb")
       end
     end
   end
@@ -301,7 +302,7 @@ RSpec.describe "Polyrun::CLI ci-shard-run" do
     end
   end
 
-  it "sets POLYRUN_SHARD_MATRIX_* in children when matrix has N>1 and M>1" do
+  it "sets worker matrix identity from the same command-line shard flags that select the paths" do
     Dir.mktmpdir do |dir|
       with_chdir(dir) do
         list = File.join(dir, "spec_paths.txt")
@@ -312,23 +313,23 @@ RSpec.describe "Polyrun::CLI ci-shard-run" do
         File.write(cfg, <<~YAML)
           partition:
             paths_file: #{list}
-            shard_total: 2
-            shard_index: 1
+            shard_total: 1
+            shard_index: 0
         YAML
         stub = File.join(dir, "_child.rb")
         File.write(stub, <<~'RUBY')
           idx = ENV["POLYRUN_SHARD_INDEX"]
-          File.write("seen-#{idx}.txt", [ENV["POLYRUN_SHARD_MATRIX_INDEX"], ENV["POLYRUN_SHARD_MATRIX_TOTAL"]].join(","))
-          exit 0
+          matrix = ENV.values_at("POLYRUN_SHARD_MATRIX_INDEX", "POLYRUN_SHARD_MATRIX_TOTAL").join("/")
+          File.write("seen-#{idx}.txt", [matrix, *ARGV].join(" "))
         RUBY
         _, status = polyrun(
           "-c", cfg,
-          "ci-shard-run", "--shard-processes", "2", "--",
+          "ci-shard-run", "--shard-processes", "2", "--shard=1", "--total=2", "--",
           RbConfig.ruby, stub
         )
         expect(status.success?).to be true
-        expect(File.read(File.join(dir, "seen-0.txt")).strip).to eq("1,2")
-        expect(File.read(File.join(dir, "seen-1.txt")).strip).to eq("1,2")
+        expect(File.read(File.join(dir, "seen-0.txt"))).to eq("1/2 b.rb")
+        expect(File.read(File.join(dir, "seen-1.txt"))).to eq("1/2 d.rb")
       end
     end
   end

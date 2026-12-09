@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 3.2.2 (2026-12-09)
+
+- Pass database URLs from `polyrun.yml` to single-process `ci-shard-run`, `ci-shard-rspec`, and `ci-shard-sus` jobs when hooks are absent or disabled.
+- Keep matrix shard identifiers consistent between path selection, hooks, and worker coverage fragments.
+- Report single-process test runs terminated by a signal as failures to CI and teardown hooks.
+
 ## 3.2.1 (2026-12-03)
 
 - Finish installation and use the Ruby coverage merger when native coverage acceleration cannot be built.

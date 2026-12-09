@@ -20,8 +20,8 @@ module Polyrun
 
       private
 
-      # @return [Array(Array<String>, Integer)] [paths, 0] on success, or [nil, exit_code] on failure
-      def ci_shard_planned_paths!(plan_argv, config_path, command_label:)
+      # @return [Array(Hash, Integer)] [manifest, 0] on success, or [nil, exit_code] on failure
+      def ci_shard_plan!(plan_argv, config_path, command_label:)
         manifest, code = plan_command_compute_manifest(plan_argv, config_path)
         return [nil, code] if code != 0
 
@@ -31,7 +31,7 @@ module Polyrun
           return [nil, 2]
         end
 
-        [paths, 0]
+        [manifest, 0]
       end
 
       def ci_shard_local_plan!(paths, workers)
@@ -43,17 +43,8 @@ module Polyrun
         )
       end
 
-      # When +N+ > 1 and +M+ > 1, pass matrix index/total for coverage fragment names; else nil (see +shard_child_env+).
-      def ci_shard_matrix_context(pc, shard_processes)
-        n = resolve_shard_total(pc)
-        return [nil, nil] if n <= 1 || shard_processes <= 1
-
-        [resolve_shard_index(pc), n]
-      end
-
-      def ci_shard_fanout_context(cfg:, pc:, paths:, shard_processes:, cmd:, config_path:)
-        plan = ci_shard_local_plan!(paths, shard_processes)
-        mx, mt = ci_shard_matrix_context(pc, shard_processes)
+      def ci_shard_fanout_context(cfg:, manifest:, shard_processes:, cmd:, config_path:)
+        plan = ci_shard_local_plan!(manifest.fetch("paths"), shard_processes)
         {
           workers: shard_processes,
           cmd: cmd,
@@ -65,11 +56,30 @@ module Polyrun
           merge_output: nil,
           merge_format: nil,
           config_path: config_path,
-          matrix_shard_index: mx,
-          matrix_shard_total: mt,
+          matrix_shard_index: manifest.fetch("shard_index"),
+          matrix_shard_total: manifest.fetch("shard_total"),
           worker_timeout_sec: env_worker_timeout_sec(cfg),
           worker_idle_timeout_sec: env_worker_idle_timeout_sec
         }
+      end
+
+      def ci_shard_run!(plan_argv, config_path, cmd:, command_label:)
+        cfg = Polyrun::Config.load(path: config_path || ENV["POLYRUN_CONFIG"])
+        shard_processes, err = ci_shard_parse_shard_processes!(plan_argv, cfg.partition)
+        return err if err
+
+        shard_processes, err = ci_shard_normalize_shard_processes(shard_processes)
+        return err if err
+
+        manifest, code = ci_shard_plan!(plan_argv, config_path, command_label: command_label)
+        return code if code != 0
+        return ci_shard_run_single!(cmd, manifest, cfg) if shard_processes == 1
+
+        ctx = ci_shard_fanout_context(
+          cfg: cfg, manifest: manifest, shard_processes: shard_processes, cmd: cmd, config_path: config_path
+        )
+        Polyrun::Log.warn "polyrun #{command_label}: #{manifest.fetch("paths").size} path(s) → #{shard_processes} process(es) on this host (NxM: matrix jobs × local processes)"
+        ci_shard_run_fanout!(ctx)
       end
 
       # Runner-agnostic matrix shard: +polyrun ci-shard-run [plan options] -- <command> [args...]+
@@ -89,26 +99,7 @@ module Polyrun
         end
         cmd = Shellwords.split(cmd.first) if cmd.size == 1 && cmd.first.include?(" ")
 
-        cfg = Polyrun::Config.load(path: config_path || ENV["POLYRUN_CONFIG"])
-        pc = cfg.partition
-        shard_processes, perr = ci_shard_parse_shard_processes!(plan_argv, pc)
-        return perr if perr
-
-        shard_processes, err = ci_shard_normalize_shard_processes(shard_processes)
-        return err if err
-
-        paths, code = ci_shard_planned_paths!(plan_argv, config_path, command_label: "ci-shard-run")
-        return code if code != 0
-
-        if shard_processes <= 1
-          return ci_shard_run_single!(cmd, paths, cfg, pc, config_path)
-        end
-
-        ctx = ci_shard_fanout_context(
-          cfg: cfg, pc: pc, paths: paths, shard_processes: shard_processes, cmd: cmd, config_path: config_path
-        )
-        Polyrun::Log.warn "polyrun ci-shard-run: #{paths.size} path(s) → #{shard_processes} process(es) on this host (NxM: matrix jobs × local processes)"
-        ci_shard_run_fanout!(ctx)
+        ci_shard_run!(plan_argv, config_path, cmd: cmd, command_label: "ci-shard-run")
       end
 
       # Same as +ci-shard-run -- bundle exec rspec+ with an optional second segment for RSpec-only flags:
@@ -118,28 +109,7 @@ module Polyrun
         plan_argv = sep ? argv[0...sep] : argv
         rspec_argv = sep ? argv[(sep + 1)..] : []
 
-        cfg = Polyrun::Config.load(path: config_path || ENV["POLYRUN_CONFIG"])
-        pc = cfg.partition
-        shard_processes, perr = ci_shard_parse_shard_processes!(plan_argv, pc)
-        return perr if perr
-
-        shard_processes, err = ci_shard_normalize_shard_processes(shard_processes)
-        return err if err
-
-        paths, code = ci_shard_planned_paths!(plan_argv, config_path, command_label: "ci-shard-rspec")
-        return code if code != 0
-
-        cmd = ["bundle", "exec", "rspec", *rspec_argv]
-
-        if shard_processes <= 1
-          return ci_shard_run_single!(cmd, paths, cfg, pc, config_path)
-        end
-
-        ctx = ci_shard_fanout_context(
-          cfg: cfg, pc: pc, paths: paths, shard_processes: shard_processes, cmd: cmd, config_path: config_path
-        )
-        Polyrun::Log.warn "polyrun ci-shard-rspec: #{paths.size} path(s) → #{shard_processes} process(es) on this host (NxM: matrix jobs × local processes)"
-        ci_shard_run_fanout!(ctx)
+        ci_shard_run!(plan_argv, config_path, cmd: ["bundle", "exec", "rspec", *rspec_argv], command_label: "ci-shard-rspec")
       end
 
       # Same as +ci-shard-run -- bundle exec sus+ with an optional second segment for Sus-only flags:
@@ -149,28 +119,7 @@ module Polyrun
         plan_argv = sep ? argv[0...sep] : argv
         sus_argv = sep ? argv[(sep + 1)..] : []
 
-        cfg = Polyrun::Config.load(path: config_path || ENV["POLYRUN_CONFIG"])
-        pc = cfg.partition
-        shard_processes, perr = ci_shard_parse_shard_processes!(plan_argv, pc)
-        return perr if perr
-
-        shard_processes, err = ci_shard_normalize_shard_processes(shard_processes)
-        return err if err
-
-        paths, code = ci_shard_planned_paths!(plan_argv, config_path, command_label: "ci-shard-sus")
-        return code if code != 0
-
-        cmd = ["bundle", "exec", "sus", *sus_argv]
-
-        if shard_processes <= 1
-          return ci_shard_run_single!(cmd, paths, cfg, pc, config_path)
-        end
-
-        ctx = ci_shard_fanout_context(
-          cfg: cfg, pc: pc, paths: paths, shard_processes: shard_processes, cmd: cmd, config_path: config_path
-        )
-        Polyrun::Log.warn "polyrun ci-shard-sus: #{paths.size} path(s) → #{shard_processes} process(es) on this host (NxM: matrix jobs × local processes)"
-        ci_shard_run_fanout!(ctx)
+        ci_shard_run!(plan_argv, config_path, cmd: ["bundle", "exec", "sus", *sus_argv], command_label: "ci-shard-sus")
       end
     end
   end

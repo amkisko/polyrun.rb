@@ -14,6 +14,7 @@ spec/polyrun/cli_ci_shard_hooks_spec.rb
 spec/polyrun/cli_ci_shard_in_process_spec.rb
 spec/polyrun/cli_ci_shard_rspec_spec.rb
 spec/polyrun/cli_ci_shard_run_spec.rb
+spec/polyrun/cli_ci_shard_sus_spec.rb
 spec/polyrun/cli_config_spec.rb
 spec/polyrun/cli_coverage_config_spec.rb
 spec/polyrun/cli_database_spec.rb

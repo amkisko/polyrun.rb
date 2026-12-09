@@ -62,6 +62,33 @@ RSpec.describe "Polyrun::CLI ci-shard-rspec" do
     end
   end
 
+  it "keeps the normal RSpec summary when a single job uses a configured database" do
+    Dir.mktmpdir do |dir|
+      with_chdir(dir) do
+        File.write("polyrun.yml", <<~YAML)
+          databases:
+            shard_db_pattern: "app_test_%{shard}"
+          partition:
+            paths_file: paths.txt
+        YAML
+        File.write("paths.txt", "database_spec.rb\n")
+        File.write("database_spec.rb", <<~RUBY)
+          require "polyrun/rspec_support"
+          Polyrun::RSpecSupport.install_sharded_formatter_compat!
+          RSpec.describe "Shard database" do
+            it "uses worker zero's database" do
+              expect(ENV["TEST_DB_NAME"]).to eq("app_test_0")
+            end
+          end
+        RUBY
+        out, status = polyrun("ci-shard-rspec", env: {"DATABASE_URL" => nil, "TEST_DB_NAME" => nil})
+
+        expect(status.success?).to be true
+        expect(out).to include("1 example, 0 failures")
+      end
+    end
+  end
+
   it "fans out when --shard-processes > 1" do
     Dir.mktmpdir do |dir|
       with_chdir(dir) do
