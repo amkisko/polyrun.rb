@@ -1,0 +1,1277 @@
+{
+  "started_at": "2026-12-19T14:23:41.971596+00:00",
+  "revision": "85f03750f377fd0b5fe9fff949f862a99cefecc4",
+  "machine": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [arm64-darwin24]",
+  "memory_probe_class": "process_lifetime",
+  "network": "not_in_scope",
+  "primary": "allocated_objects",
+  "headroom": 1.15,
+  "basis": "max, gate on medians",
+  "load": [
+    512,
+    2048
+  ],
+  "iterations": [
+    {
+      "started_at": "2026-12-19T14:24:07.475943+00:00",
+      "hypothesis": "Avoid opening nonexistent execution locks by listing guard names once under the queue lock",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "status_us": 3113,
+          "reclaim_us": 20004,
+          "claim_us": 1093,
+          "wall_us": 74326,
+          "cpu_us": 73359,
+          "allocated_objects": 244674,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35864576
+        },
+        {
+          "status_us": 2986,
+          "reclaim_us": 21552,
+          "claim_us": 1066,
+          "wall_us": 75508,
+          "cpu_us": 72995,
+          "allocated_objects": 244589,
+          "storage_bytes": 1679656,
+          "rss_bytes": 36569088
+        },
+        {
+          "status_us": 3173,
+          "reclaim_us": 21728,
+          "claim_us": 1136,
+          "wall_us": 76717,
+          "cpu_us": 75512,
+          "allocated_objects": 244592,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35504128
+        }
+      ],
+      "candidate": [
+        {
+          "status_us": 2972,
+          "reclaim_us": 8910,
+          "claim_us": 1191,
+          "wall_us": 39398,
+          "cpu_us": 38424,
+          "allocated_objects": 193772,
+          "storage_bytes": 1679656,
+          "rss_bytes": 34816000
+        },
+        {
+          "status_us": 3013,
+          "reclaim_us": 8617,
+          "claim_us": 1137,
+          "wall_us": 38691,
+          "cpu_us": 37985,
+          "allocated_objects": 193772,
+          "storage_bytes": 1679656,
+          "rss_bytes": 33931264
+        },
+        {
+          "status_us": 3707,
+          "reclaim_us": 8426,
+          "claim_us": 2873,
+          "wall_us": 45055,
+          "cpu_us": 41309,
+          "allocated_objects": 193772,
+          "storage_bytes": 1679656,
+          "rss_bytes": 36143104
+        }
+      ],
+      "source": "b6aedb4b7d38b8ce50e4b3551da0893f171c7c8169b60cbf2c9de28b14381a39",
+      "limit": 244347,
+      "failures": [],
+      "finished_at": "2026-12-19T14:24:09.088305+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:24:09.170112+00:00",
+      "hypothesis": "Use one ledger timestamp for the whole atomic commit",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "status_us": 3036,
+          "reclaim_us": 8861,
+          "claim_us": 1649,
+          "wall_us": 42815,
+          "cpu_us": 41918,
+          "allocated_objects": 193772,
+          "storage_bytes": 1679656,
+          "rss_bytes": 36061184
+        },
+        {
+          "status_us": 3095,
+          "reclaim_us": 8570,
+          "claim_us": 1294,
+          "wall_us": 41095,
+          "cpu_us": 40258,
+          "allocated_objects": 193772,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35684352
+        },
+        {
+          "status_us": 3352,
+          "reclaim_us": 9190,
+          "claim_us": 1205,
+          "wall_us": 42001,
+          "cpu_us": 40852,
+          "allocated_objects": 193772,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35454976
+        }
+      ],
+      "candidate": [
+        {
+          "status_us": 3607,
+          "reclaim_us": 7961,
+          "claim_us": 1356,
+          "wall_us": 39773,
+          "cpu_us": 38530,
+          "allocated_objects": 185022,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35356672
+        },
+        {
+          "status_us": 3607,
+          "reclaim_us": 8095,
+          "claim_us": 1370,
+          "wall_us": 40195,
+          "cpu_us": 39364,
+          "allocated_objects": 185022,
+          "storage_bytes": 1679656,
+          "rss_bytes": 34308096
+        },
+        {
+          "status_us": 3822,
+          "reclaim_us": 8445,
+          "claim_us": 1189,
+          "wall_us": 40490,
+          "cpu_us": 39316,
+          "allocated_objects": 185020,
+          "storage_bytes": 1679656,
+          "rss_bytes": 33996800
+        }
+      ],
+      "source": "d4f22dc7c5104915b69ef0ed11598d7c64286b81c4fec0e243cb8affab247d6a",
+      "limit": 193578,
+      "failures": [],
+      "finished_at": "2026-12-19T14:24:10.503575+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:24:10.579917+00:00",
+      "hypothesis": "Read the attempt limit once per reclaim transaction",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "status_us": 3910,
+          "reclaim_us": 8348,
+          "claim_us": 1208,
+          "wall_us": 41081,
+          "cpu_us": 39833,
+          "allocated_objects": 184313,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35684352
+        },
+        {
+          "status_us": 3309,
+          "reclaim_us": 7897,
+          "claim_us": 1230,
+          "wall_us": 39371,
+          "cpu_us": 38282,
+          "allocated_objects": 184316,
+          "storage_bytes": 1679656,
+          "rss_bytes": 37650432
+        },
+        {
+          "status_us": 3455,
+          "reclaim_us": 8365,
+          "claim_us": 1208,
+          "wall_us": 39810,
+          "cpu_us": 37520,
+          "allocated_objects": 184313,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35225600
+        }
+      ],
+      "candidate": [
+        {
+          "status_us": 3504,
+          "reclaim_us": 6934,
+          "claim_us": 1365,
+          "wall_us": 37208,
+          "cpu_us": 36098,
+          "allocated_objects": 185022,
+          "storage_bytes": 1679656,
+          "rss_bytes": 34881536
+        },
+        {
+          "status_us": 3579,
+          "reclaim_us": 7638,
+          "claim_us": 1193,
+          "wall_us": 38660,
+          "cpu_us": 37829,
+          "allocated_objects": 185021,
+          "storage_bytes": 1679656,
+          "rss_bytes": 34930688
+        },
+        {
+          "status_us": 4203,
+          "reclaim_us": 11157,
+          "claim_us": 1748,
+          "wall_us": 45890,
+          "cpu_us": 41616,
+          "allocated_objects": 185019,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35160064
+        }
+      ],
+      "source": "6df890f63484c57c1df7c0cecb922b17ddee66f685abb3753f0070b6d89ec864",
+      "limit": 184128,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T14:24:11.867375+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:24:11.905274+00:00",
+      "hypothesis": "Use immutable JSON for status requests only",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "status_us": 3779,
+          "reclaim_us": 8082,
+          "claim_us": 1450,
+          "wall_us": 40539,
+          "cpu_us": 39313,
+          "allocated_objects": 184311,
+          "storage_bytes": 1679656,
+          "rss_bytes": 36552704
+        },
+        {
+          "status_us": 3627,
+          "reclaim_us": 7835,
+          "claim_us": 1299,
+          "wall_us": 39596,
+          "cpu_us": 38553,
+          "allocated_objects": 184158,
+          "storage_bytes": 1679656,
+          "rss_bytes": 37617664
+        },
+        {
+          "status_us": 3231,
+          "reclaim_us": 7249,
+          "claim_us": 1359,
+          "wall_us": 37125,
+          "cpu_us": 36128,
+          "allocated_objects": 184160,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35225600
+        }
+      ],
+      "candidate": [
+        {
+          "status_us": 3518,
+          "reclaim_us": 7974,
+          "claim_us": 1598,
+          "wall_us": 39293,
+          "cpu_us": 38510,
+          "allocated_objects": 155561,
+          "storage_bytes": 1679656,
+          "rss_bytes": 33488896
+        },
+        {
+          "status_us": 3546,
+          "reclaim_us": 8111,
+          "claim_us": 1755,
+          "wall_us": 41073,
+          "cpu_us": 40010,
+          "allocated_objects": 155564,
+          "storage_bytes": 1679656,
+          "rss_bytes": 33259520
+        },
+        {
+          "status_us": 3265,
+          "reclaim_us": 8037,
+          "claim_us": 1671,
+          "wall_us": 40438,
+          "cpu_us": 39301,
+          "allocated_objects": 155573,
+          "storage_bytes": 1679656,
+          "rss_bytes": 33079296
+        }
+      ],
+      "source": "a9a090f4ccce7928675508b66fbedcd1d2ef7cdb794b65d4bdca66d1003219fc",
+      "limit": 183975,
+      "failures": [],
+      "finished_at": "2026-12-19T14:24:13.206054+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:24:13.283237+00:00",
+      "hypothesis": "Read each lease collection through JSON.load_file",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "status_us": 3594,
+          "reclaim_us": 7321,
+          "claim_us": 1427,
+          "wall_us": 39144,
+          "cpu_us": 37993,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 34439168
+        },
+        {
+          "status_us": 3401,
+          "reclaim_us": 7661,
+          "claim_us": 1082,
+          "wall_us": 37964,
+          "cpu_us": 36954,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35405824
+        },
+        {
+          "status_us": 3578,
+          "reclaim_us": 8049,
+          "claim_us": 1194,
+          "wall_us": 40324,
+          "cpu_us": 39102,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35389440
+        }
+      ],
+      "candidate": [
+        {
+          "status_us": 3126,
+          "reclaim_us": 7667,
+          "claim_us": 1615,
+          "wall_us": 39620,
+          "cpu_us": 38531,
+          "allocated_objects": 155636,
+          "storage_bytes": 1679656,
+          "rss_bytes": 32571392
+        },
+        {
+          "status_us": 3540,
+          "reclaim_us": 7806,
+          "claim_us": 1647,
+          "wall_us": 39574,
+          "cpu_us": 38390,
+          "allocated_objects": 155633,
+          "storage_bytes": 1679656,
+          "rss_bytes": 31309824
+        },
+        {
+          "status_us": 3255,
+          "reclaim_us": 8026,
+          "claim_us": 1531,
+          "wall_us": 39617,
+          "cpu_us": 38737,
+          "allocated_objects": 155615,
+          "storage_bytes": 1679656,
+          "rss_bytes": 32374784
+        }
+      ],
+      "source": "9d42d5e151fc2090623efb0d589487cda6caa94ca73be7f70ed3f2354edeb8c4",
+      "limit": 148575,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T14:24:14.538420+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:24:14.574953+00:00",
+      "hypothesis": "Avoid converting a lease hash to an array of pairs for reversed selection",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "status_us": 3358,
+          "reclaim_us": 7608,
+          "claim_us": 1120,
+          "wall_us": 37863,
+          "cpu_us": 36830,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 34471936
+        },
+        {
+          "status_us": 3406,
+          "reclaim_us": 7647,
+          "claim_us": 1353,
+          "wall_us": 38596,
+          "cpu_us": 37435,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 34865152
+        },
+        {
+          "status_us": 3567,
+          "reclaim_us": 8214,
+          "claim_us": 1393,
+          "wall_us": 41245,
+          "cpu_us": 40181,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 36257792
+        }
+      ],
+      "candidate": [
+        {
+          "status_us": 3196,
+          "reclaim_us": 7394,
+          "claim_us": 1462,
+          "wall_us": 38788,
+          "cpu_us": 37657,
+          "allocated_objects": 142577,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35438592
+        },
+        {
+          "status_us": 3436,
+          "reclaim_us": 8339,
+          "claim_us": 2011,
+          "wall_us": 41636,
+          "cpu_us": 40637,
+          "allocated_objects": 149423,
+          "storage_bytes": 1679656,
+          "rss_bytes": 31932416
+        },
+        {
+          "status_us": 3727,
+          "reclaim_us": 8084,
+          "claim_us": 1823,
+          "wall_us": 41809,
+          "cpu_us": 41012,
+          "allocated_objects": 149408,
+          "storage_bytes": 1679656,
+          "rss_bytes": 34226176
+        }
+      ],
+      "source": "1cc3b68018e959d211ed404ffca7b124adf2225782769cde24c9e2783d35fbb2",
+      "limit": 148575,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T14:24:15.891109+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:24:15.932159+00:00",
+      "hypothesis": "Avoid per-entry array allocation for detailed status with each_pair",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "status_us": 3554,
+          "reclaim_us": 10796,
+          "claim_us": 4925,
+          "wall_us": 50500,
+          "cpu_us": 43951,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35405824
+        },
+        {
+          "status_us": 3907,
+          "reclaim_us": 9749,
+          "claim_us": 1334,
+          "wall_us": 44870,
+          "cpu_us": 43310,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35192832
+        },
+        {
+          "status_us": 3922,
+          "reclaim_us": 7979,
+          "claim_us": 1317,
+          "wall_us": 42365,
+          "cpu_us": 41381,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 34996224
+        }
+      ],
+      "candidate": [
+        {
+          "status_us": 3611,
+          "reclaim_us": 9295,
+          "claim_us": 1952,
+          "wall_us": 43892,
+          "cpu_us": 42447,
+          "allocated_objects": 155564,
+          "storage_bytes": 1679656,
+          "rss_bytes": 32784384
+        },
+        {
+          "status_us": 3352,
+          "reclaim_us": 8345,
+          "claim_us": 1971,
+          "wall_us": 41493,
+          "cpu_us": 40566,
+          "allocated_objects": 155573,
+          "storage_bytes": 1679656,
+          "rss_bytes": 33341440
+        },
+        {
+          "status_us": 3302,
+          "reclaim_us": 9606,
+          "claim_us": 2150,
+          "wall_us": 46876,
+          "cpu_us": 43887,
+          "allocated_objects": 155561,
+          "storage_bytes": 1679656,
+          "rss_bytes": 32833536
+        }
+      ],
+      "source": "26e0620432eb00c53e9be16de3d3abe8e7a0bdff23ebf63a73b87a3da843bd03",
+      "limit": 148575,
+      "failures": [
+        "claim_us",
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T14:24:17.406322+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:24:17.447925+00:00",
+      "hypothesis": "Use one reusable JSON generator state per log append",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "status_us": 3872,
+          "reclaim_us": 8064,
+          "claim_us": 1270,
+          "wall_us": 42086,
+          "cpu_us": 41264,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35241984
+        },
+        {
+          "status_us": 3613,
+          "reclaim_us": 8058,
+          "claim_us": 1512,
+          "wall_us": 42083,
+          "cpu_us": 41154,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 34930688
+        },
+        {
+          "status_us": 4000,
+          "reclaim_us": 16726,
+          "claim_us": 1715,
+          "wall_us": 56733,
+          "cpu_us": 44508,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35831808
+        }
+      ],
+      "candidate": [
+        {
+          "status_us": 3391,
+          "reclaim_us": 10713,
+          "claim_us": 2284,
+          "wall_us": 46856,
+          "cpu_us": 43916,
+          "allocated_objects": 155576,
+          "storage_bytes": 1679656,
+          "rss_bytes": 33980416
+        },
+        {
+          "status_us": 3619,
+          "reclaim_us": 8600,
+          "claim_us": 2156,
+          "wall_us": 44314,
+          "cpu_us": 43130,
+          "allocated_objects": 155573,
+          "storage_bytes": 1679656,
+          "rss_bytes": 34095104
+        },
+        {
+          "status_us": 3332,
+          "reclaim_us": 12287,
+          "claim_us": 2152,
+          "wall_us": 47916,
+          "cpu_us": 42409,
+          "allocated_objects": 155576,
+          "storage_bytes": 1679656,
+          "rss_bytes": 33521664
+        }
+      ],
+      "source": "22217c5967b3af85b196ec170745db073c805d51e6bb5df371906ba8ffebc786",
+      "limit": 148575,
+      "failures": [
+        "claim_us",
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T14:24:18.941827+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:24:18.988894+00:00",
+      "hypothesis": "Avoid an intermediate paths array on full successful reclaims",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "status_us": 3394,
+          "reclaim_us": 8364,
+          "claim_us": 1581,
+          "wall_us": 43140,
+          "cpu_us": 41802,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35061760
+        },
+        {
+          "status_us": 3366,
+          "reclaim_us": 7928,
+          "claim_us": 1201,
+          "wall_us": 40300,
+          "cpu_us": 39539,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 36388864
+        },
+        {
+          "status_us": 5025,
+          "reclaim_us": 11143,
+          "claim_us": 2145,
+          "wall_us": 58718,
+          "cpu_us": 50003,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 34635776
+        }
+      ],
+      "candidate": [
+        {
+          "status_us": 3566,
+          "reclaim_us": 8197,
+          "claim_us": 1883,
+          "wall_us": 43093,
+          "cpu_us": 42294,
+          "allocated_objects": 155564,
+          "storage_bytes": 1679656,
+          "rss_bytes": 33144832
+        },
+        {
+          "status_us": 3457,
+          "reclaim_us": 8752,
+          "claim_us": 1550,
+          "wall_us": 42224,
+          "cpu_us": 41410,
+          "allocated_objects": 155573,
+          "storage_bytes": 1679656,
+          "rss_bytes": 32620544
+        },
+        {
+          "status_us": 5093,
+          "reclaim_us": 12085,
+          "claim_us": 2947,
+          "wall_us": 62154,
+          "cpu_us": 53309,
+          "allocated_objects": 155564,
+          "storage_bytes": 1679656,
+          "rss_bytes": 33439744
+        }
+      ],
+      "source": "3ff330fdaf120e4a593f63ff998a5129ee4783d5dad180c773629709e0c59ca1",
+      "limit": 148575,
+      "failures": [
+        "claim_us",
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T14:24:20.555564+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:24:20.615311+00:00",
+      "hypothesis": "Build detailed status directly using a single output array",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "status_us": 4841,
+          "reclaim_us": 10735,
+          "claim_us": 1817,
+          "wall_us": 56075,
+          "cpu_us": 49423,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35897344
+        },
+        {
+          "status_us": 4987,
+          "reclaim_us": 14420,
+          "claim_us": 2141,
+          "wall_us": 64945,
+          "cpu_us": 53747,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 36126720
+        },
+        {
+          "status_us": 4347,
+          "reclaim_us": 11918,
+          "claim_us": 1730,
+          "wall_us": 55522,
+          "cpu_us": 49362,
+          "allocated_objects": 152772,
+          "storage_bytes": 1679656,
+          "rss_bytes": 33947648
+        }
+      ],
+      "candidate": [
+        {
+          "status_us": 4736,
+          "reclaim_us": 12358,
+          "claim_us": 2837,
+          "wall_us": 61828,
+          "cpu_us": 52236,
+          "allocated_objects": 155558,
+          "storage_bytes": 1679656,
+          "rss_bytes": 33259520
+        },
+        {
+          "status_us": 4746,
+          "reclaim_us": 12997,
+          "claim_us": 2536,
+          "wall_us": 61009,
+          "cpu_us": 52103,
+          "allocated_objects": 155558,
+          "storage_bytes": 1679656,
+          "rss_bytes": 32636928
+        },
+        {
+          "status_us": 4739,
+          "reclaim_us": 11660,
+          "claim_us": 2560,
+          "wall_us": 58249,
+          "cpu_us": 51290,
+          "allocated_objects": 155555,
+          "storage_bytes": 1679656,
+          "rss_bytes": 32342016
+        }
+      ],
+      "source": "bd311e834d8102dada9d8452880ce8a2fa9b652b1a35ed90abdc6790d0b6b83e",
+      "limit": 148575,
+      "failures": [
+        "status_us",
+        "claim_us",
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T14:24:22.705631+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:24:22.759813+00:00",
+      "hypothesis": "Avoid an extra string conversion for numeric batch sizes",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "status_us": 5105,
+          "reclaim_us": 11124,
+          "claim_us": 1857,
+          "wall_us": 57168,
+          "cpu_us": 50572,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 34652160
+        },
+        {
+          "status_us": 4728,
+          "reclaim_us": 10611,
+          "claim_us": 1779,
+          "wall_us": 54177,
+          "cpu_us": 48115,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35291136
+        },
+        {
+          "status_us": 5313,
+          "reclaim_us": 12544,
+          "claim_us": 2932,
+          "wall_us": 61854,
+          "cpu_us": 51900,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 36044800
+        }
+      ],
+      "candidate": [
+        {
+          "status_us": 4536,
+          "reclaim_us": 11340,
+          "claim_us": 2189,
+          "wall_us": 55720,
+          "cpu_us": 49832,
+          "allocated_objects": 155555,
+          "storage_bytes": 1679656,
+          "rss_bytes": 31965184
+        },
+        {
+          "status_us": 4951,
+          "reclaim_us": 11945,
+          "claim_us": 2667,
+          "wall_us": 57161,
+          "cpu_us": 50807,
+          "allocated_objects": 155555,
+          "storage_bytes": 1679656,
+          "rss_bytes": 33030144
+        },
+        {
+          "status_us": 5181,
+          "reclaim_us": 12059,
+          "claim_us": 2520,
+          "wall_us": 60134,
+          "cpu_us": 52774,
+          "allocated_objects": 155564,
+          "storage_bytes": 1679656,
+          "rss_bytes": 32276480
+        }
+      ],
+      "source": "af19700544baf525353cd29082351756042945d97bd907972916e40d068fbdb5",
+      "limit": 148575,
+      "failures": [
+        "status_us",
+        "claim_us",
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T14:24:24.864503+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:25:28.675556+00:00",
+      "hypothesis": "Freeze nested values on reclaim and copy only the mutable lease index to reduce garbage before claim",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "status_us": 3543,
+          "reclaim_us": 8396,
+          "claim_us": 1325,
+          "wall_us": 42651,
+          "cpu_us": 41748,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35143680
+        },
+        {
+          "status_us": 3855,
+          "reclaim_us": 8865,
+          "claim_us": 1358,
+          "wall_us": 43778,
+          "cpu_us": 42863,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35356672
+        },
+        {
+          "status_us": 3599,
+          "reclaim_us": 8393,
+          "claim_us": 1425,
+          "wall_us": 42656,
+          "cpu_us": 41819,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 35913728
+        },
+        {
+          "status_us": 3781,
+          "reclaim_us": 8103,
+          "claim_us": 1443,
+          "wall_us": 42622,
+          "cpu_us": 41830,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 36110336
+        },
+        {
+          "status_us": 4496,
+          "reclaim_us": 10677,
+          "claim_us": 3205,
+          "wall_us": 49761,
+          "cpu_us": 47531,
+          "allocated_objects": 148724,
+          "storage_bytes": 1679656,
+          "rss_bytes": 36569088
+        }
+      ],
+      "candidate": [
+        {
+          "status_us": 3901,
+          "reclaim_us": 8540,
+          "claim_us": 1483,
+          "wall_us": 43958,
+          "cpu_us": 42058,
+          "allocated_objects": 126197,
+          "storage_bytes": 1679656,
+          "rss_bytes": 32702464
+        },
+        {
+          "status_us": 3417,
+          "reclaim_us": 8280,
+          "claim_us": 1421,
+          "wall_us": 42532,
+          "cpu_us": 41541,
+          "allocated_objects": 126197,
+          "storage_bytes": 1679656,
+          "rss_bytes": 32391168
+        },
+        {
+          "status_us": 3411,
+          "reclaim_us": 8770,
+          "claim_us": 1712,
+          "wall_us": 43882,
+          "cpu_us": 43046,
+          "allocated_objects": 126197,
+          "storage_bytes": 1679656,
+          "rss_bytes": 32833536
+        },
+        {
+          "status_us": 3300,
+          "reclaim_us": 8238,
+          "claim_us": 1268,
+          "wall_us": 41546,
+          "cpu_us": 40693,
+          "allocated_objects": 126197,
+          "storage_bytes": 1679656,
+          "rss_bytes": 33521664
+        },
+        {
+          "status_us": 3531,
+          "reclaim_us": 8171,
+          "claim_us": 1426,
+          "wall_us": 42210,
+          "cpu_us": 41450,
+          "allocated_objects": 126197,
+          "storage_bytes": 1679656,
+          "rss_bytes": 33062912
+        }
+      ],
+      "source": "8f9ff489dfcd04f2d16a4d941a95d0108321d97db77d64946a3ab86643bb6bdf",
+      "limit": 148575,
+      "failures": [],
+      "finished_at": "2026-12-19T14:25:31.196689+00:00"
+    }
+  ],
+  "source": "187e08d21b3e224049917ab6498885b4cc18b08fba81e84d0eeeb8c3c8d96584",
+  "calibration": {
+    "calibration": {
+      "status_us": 19,
+      "reclaim_us": 119,
+      "claim_us": 219
+    },
+    "direct": {
+      "status_us": 980,
+      "reclaim_us": 6912,
+      "claim_us": 1134,
+      "wall_us": 23797,
+      "cpu_us": 23176,
+      "allocated_objects": 61803,
+      "storage_bytes": 415656,
+      "digest": "3506d2f9f3106892992ddeb2fccbf18cd43872860e80d1ef568df8ec953d01fb"
+    },
+    "rss_bytes": 25542656
+  },
+  "baseline": [
+    {
+      "status_us": 1205,
+      "reclaim_us": 5583,
+      "claim_us": 1017,
+      "wall_us": 23244,
+      "cpu_us": 22759,
+      "allocated_objects": 61961,
+      "storage_bytes": 415656,
+      "digest": "3506d2f9f3106892992ddeb2fccbf18cd43872860e80d1ef568df8ec953d01fb",
+      "rss_bytes": 26034176
+    },
+    {
+      "status_us": 1011,
+      "reclaim_us": 6328,
+      "claim_us": 981,
+      "wall_us": 23912,
+      "cpu_us": 23274,
+      "allocated_objects": 61962,
+      "storage_bytes": 415656,
+      "digest": "3506d2f9f3106892992ddeb2fccbf18cd43872860e80d1ef568df8ec953d01fb",
+      "rss_bytes": 26066944
+    },
+    {
+      "status_us": 684,
+      "reclaim_us": 5795,
+      "claim_us": 1212,
+      "wall_us": 23830,
+      "cpu_us": 23371,
+      "allocated_objects": 61634,
+      "storage_bytes": 415656,
+      "digest": "3506d2f9f3106892992ddeb2fccbf18cd43872860e80d1ef568df8ec953d01fb",
+      "rss_bytes": 25870336
+    }
+  ],
+  "stress": [
+    {
+      "status_us": 3648,
+      "reclaim_us": 26051,
+      "claim_us": 1613,
+      "wall_us": 88977,
+      "cpu_us": 85457,
+      "allocated_objects": 245562,
+      "storage_bytes": 1679656,
+      "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+      "rss_bytes": 35651584
+    },
+    {
+      "status_us": 3422,
+      "reclaim_us": 23815,
+      "claim_us": 1188,
+      "wall_us": 80186,
+      "cpu_us": 79291,
+      "allocated_objects": 245564,
+      "storage_bytes": 1679656,
+      "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+      "rss_bytes": 36438016
+    },
+    {
+      "status_us": 3083,
+      "reclaim_us": 19663,
+      "claim_us": 1299,
+      "wall_us": 71213,
+      "cpu_us": 69881,
+      "allocated_objects": 245558,
+      "storage_bytes": 1679656,
+      "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+      "rss_bytes": 35373056
+    },
+    {
+      "status_us": 3132,
+      "reclaim_us": 21014,
+      "claim_us": 1135,
+      "wall_us": 74077,
+      "cpu_us": 73084,
+      "allocated_objects": 245562,
+      "storage_bytes": 1679656,
+      "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+      "rss_bytes": 34783232
+    },
+    {
+      "status_us": 3578,
+      "reclaim_us": 22872,
+      "claim_us": 1185,
+      "wall_us": 82171,
+      "cpu_us": 81179,
+      "allocated_objects": 245568,
+      "storage_bytes": 1679656,
+      "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+      "rss_bytes": 38060032
+    }
+  ],
+  "ceilings": {
+    "status_us": 4195,
+    "reclaim_us": 29959,
+    "claim_us": 1855,
+    "wall_us": 102324,
+    "cpu_us": 98276,
+    "allocated_objects": 148575,
+    "storage_bytes": 1931604,
+    "rss_bytes": 43769037
+  },
+  "finished_at": "2026-12-19T14:25:39.637481+00:00",
+  "integrated": [
+    {
+      "status_us": 3357,
+      "reclaim_us": 8444,
+      "claim_us": 1392,
+      "wall_us": 42529,
+      "cpu_us": 41729,
+      "allocated_objects": 126197,
+      "storage_bytes": 1679656,
+      "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+      "rss_bytes": 34455552
+    },
+    {
+      "status_us": 3842,
+      "reclaim_us": 16352,
+      "claim_us": 1763,
+      "wall_us": 51820,
+      "cpu_us": 42662,
+      "allocated_objects": 125258,
+      "storage_bytes": 1679656,
+      "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+      "rss_bytes": 34308096
+    },
+    {
+      "status_us": 3669,
+      "reclaim_us": 8558,
+      "claim_us": 1294,
+      "wall_us": 43596,
+      "cpu_us": 42583,
+      "allocated_objects": 126197,
+      "storage_bytes": 1679656,
+      "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+      "rss_bytes": 32997376
+    },
+    {
+      "status_us": 3573,
+      "reclaim_us": 28482,
+      "claim_us": 5488,
+      "wall_us": 68265,
+      "cpu_us": 43807,
+      "allocated_objects": 126197,
+      "storage_bytes": 1679656,
+      "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+      "rss_bytes": 33177600
+    },
+    {
+      "status_us": 3421,
+      "reclaim_us": 20514,
+      "claim_us": 11811,
+      "wall_us": 64818,
+      "cpu_us": 42309,
+      "allocated_objects": 126197,
+      "storage_bytes": 1679656,
+      "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+      "rss_bytes": 32833536
+    }
+  ],
+  "production": "8f9ff489dfcd04f2d16a4d941a95d0108321d97db77d64946a3ab86643bb6bdf",
+  "failures": [],
+  "gate": {
+    "size": 2048,
+    "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+    "allocated_objects": 148575
+  },
+  "first_integrated": [
+    {
+      "status_us": 3324,
+      "reclaim_us": 8161,
+      "claim_us": 2212,
+      "wall_us": 41539,
+      "cpu_us": 40600,
+      "allocated_objects": 155561,
+      "storage_bytes": 1679656,
+      "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+      "rss_bytes": 31424512
+    },
+    {
+      "status_us": 3657,
+      "reclaim_us": 8328,
+      "claim_us": 2168,
+      "wall_us": 42991,
+      "cpu_us": 42060,
+      "allocated_objects": 155561,
+      "storage_bytes": 1679656,
+      "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+      "rss_bytes": 32899072
+    },
+    {
+      "status_us": 3567,
+      "reclaim_us": 8193,
+      "claim_us": 1705,
+      "wall_us": 41490,
+      "cpu_us": 40658,
+      "allocated_objects": 155561,
+      "storage_bytes": 1679656,
+      "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+      "rss_bytes": 32849920
+    },
+    {
+      "status_us": 3688,
+      "reclaim_us": 8463,
+      "claim_us": 1776,
+      "wall_us": 41815,
+      "cpu_us": 41041,
+      "allocated_objects": 155561,
+      "storage_bytes": 1679656,
+      "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+      "rss_bytes": 32243712
+    },
+    {
+      "status_us": 4105,
+      "reclaim_us": 8013,
+      "claim_us": 1672,
+      "wall_us": 41863,
+      "cpu_us": 40976,
+      "allocated_objects": 155210,
+      "storage_bytes": 1679656,
+      "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+      "rss_bytes": 34095104
+    }
+  ],
+  "first_resource_check": {
+    "calibration": {
+      "calibration": {
+        "status_us": 19,
+        "reclaim_us": 119,
+        "claim_us": 219
+      },
+      "direct": {
+        "status_us": 3939,
+        "reclaim_us": 10568,
+        "claim_us": 1680,
+        "wall_us": 47076,
+        "cpu_us": 45279,
+        "allocated_objects": 152662,
+        "storage_bytes": 1679656,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+      }
+    },
+    "samples": [
+      {
+        "status_us": 3350,
+        "reclaim_us": 8390,
+        "claim_us": 1972,
+        "wall_us": 42231,
+        "cpu_us": 41175,
+        "allocated_objects": 155564,
+        "storage_bytes": 1679656,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+        "rss_bytes": 33112064
+      },
+      {
+        "status_us": 3419,
+        "reclaim_us": 13368,
+        "claim_us": 1973,
+        "wall_us": 48908,
+        "cpu_us": 41300,
+        "allocated_objects": 155567,
+        "storage_bytes": 1679656,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+        "rss_bytes": 33275904
+      },
+      {
+        "status_us": 3514,
+        "reclaim_us": 8150,
+        "claim_us": 1964,
+        "wall_us": 42075,
+        "cpu_us": 41267,
+        "allocated_objects": 155567,
+        "storage_bytes": 1679656,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+        "rss_bytes": 32129024
+      }
+    ],
+    "medians": {
+      "status_us": 3419,
+      "reclaim_us": 8390,
+      "claim_us": 1972,
+      "wall_us": 42231,
+      "cpu_us": 41267,
+      "allocated_objects": 155567,
+      "storage_bytes": 1679656,
+      "rss_bytes": 33112064
+    },
+    "failures": [
+      "claim_us"
+    ]
+  }
+}

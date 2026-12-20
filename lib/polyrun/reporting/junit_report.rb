@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "json"
 
 require_relative "../export/csv"
@@ -27,15 +29,14 @@ module Polyrun
       end
 
       def csv_row(testcase)
-        testcase = testcase.transform_keys(&:to_s)
-        failure = testcase["failure"] || {}
-        failure = failure.transform_keys(&:to_s) if failure.is_a?(Hash)
+        testcase = string_keys(testcase)
+        failure = testcase["failure"]
         [
           testcase["classname"],
           testcase["name"],
           status_of(testcase),
           format_float(testcase["time"] || 0),
-          failure["message"]
+          failure && (failure["message"] || failure[:message])
         ]
       end
 
@@ -52,11 +53,12 @@ module Polyrun
 
       def markdown_summary_section(doc, cases)
         total_time = cases.sum { |testcase| (testcase["time"] || testcase[:time] || 0).to_f }
+        counts = status_counts(cases)
         summary_rows = [
           ["tests", cases.size],
-          ["failures", cases.count { |testcase| status_of(testcase) == "failed" }],
-          ["errors", cases.count { |testcase| status_of(testcase) == "error" }],
-          ["skipped", cases.count { |testcase| %w[pending skipped].include?(status_of(testcase)) }],
+          ["failures", counts["failed"]],
+          ["errors", counts["error"]],
+          ["skipped", counts["skipped"]],
           ["time_seconds", format_float(total_time)],
           ["hostname", doc["hostname"]]
         ]
@@ -65,19 +67,22 @@ module Polyrun
 
       def markdown_testcases_section(cases)
         testcase_rows = cases.map do |testcase|
-          testcase = testcase.transform_keys(&:to_s)
+          testcase = string_keys(testcase)
           [testcase["classname"], testcase["name"], status_of(testcase), format_float(testcase["time"] || 0)]
         end
         {heading: "Test cases", headers: MARKDOWN_HEADERS, rows: testcase_rows}
       end
 
       def markdown_failures_section(cases)
-        failed = cases.select { |testcase| %w[failed error].include?(status_of(testcase)) }
+        failed = cases.select do |testcase|
+          status = status_of(testcase)
+          status == "failed" || status == "error"
+        end
         return if failed.empty?
 
         failure_rows = failed.map do |testcase|
-          testcase = testcase.transform_keys(&:to_s)
-          failure = (testcase["failure"] || {}).transform_keys(&:to_s)
+          testcase = string_keys(testcase)
+          failure = string_keys(testcase["failure"] || {})
           [testcase["name"], status_of(testcase), failure["message"], failure["body"]]
         end
         {heading: "Failures", headers: %w[name status message body], rows: failure_rows}

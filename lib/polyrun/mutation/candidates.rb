@@ -1,4 +1,5 @@
 require "prism"
+require "set"
 require "digest"
 require_relative "../graph/syntax"
 require_relative "../graph/workspace"
@@ -9,6 +10,8 @@ module Polyrun
     class Candidates
       def initialize(root, operators: nil, limit: nil, settings: {})
         settings = Config::Tools.runtime("mutation", settings)
+        @settings = settings
+        @root = root
         graph = settings.slice(*Config::ToolDefaults.for("graph").keys)
         @workspace = Graph::Workspace.new(root, settings: graph)
         @operators = operators || Operators.select(settings["operators"])
@@ -17,8 +20,33 @@ module Polyrun
         @seen = {}
       end
 
+      def observed_subjects
+        require_relative "subjects"
+        require_relative "module_functions"
+        resolve_observed(observation_names)
+      end
+
+      private def observation_names
+        names = @settings.fetch("observed").flat_map do |path|
+          Subjects.from_observation(File.expand_path(path, @root), max_bytes: @settings.fetch("max_artifact_bytes"))
+        end
+        raise ArgumentError, "too many mutation subjects" if names.size > @settings.fetch("max_subjects")
+
+        names.uniq
+      end
+
+      private def resolve_observed(names)
+        @directives = Hash.new { |hash, owner| hash[owner] = [] }
+        @inventory = source_inventory
+        methods = @inventory.flat_map { |_, _, entries| entries }.group_by { |entry| entry["subject"] }
+        sources = @inventory.to_h { |path, source, _| [path, source] }
+        exports = Hash.new { |hash, path| hash[path] = ModuleFunctions.new(sources.fetch(path)) }
+        @observed = names.map { |name| observed_method(name, methods, exports) }.to_set
+        @observed.to_a
+      end
+
       def call(subjects)
-        inventory = source_inventory
+        inventory = @inventory || source_inventory
         subjects.flat_map do |subject|
           matches = select_methods(inventory, subject)
           matches.flat_map { |path, source, method| generate(path, source, method) }
@@ -27,11 +55,71 @@ module Polyrun
 
       private
 
+      def observed_method(name, methods, exports)
+        exact = methods.fetch(name, [])
+        raise ArgumentError, "ambiguous mutation subject: #{name}" if exact.size > 1
+
+        copy = name.sub(".", "#")
+        bodies = (name == copy) ? [] : methods.fetch(copy, [])
+        if exact.one? && name != copy
+          reject_uncertain_export!(exact.first, bodies, exports)
+        end
+        return exported_subject(name, exact.first, bodies.first, exports) if bodies.one?
+        return name if exact.one?
+        raise ArgumentError, "ambiguous mutation subject: #{name}" if bodies.size > 1
+
+        raise ArgumentError, "unknown mutation subject: #{name}"
+      end
+
+      def reject_uncertain_export!(singleton, bodies, exports)
+        reject_multiple_exports!(singleton, bodies, exports)
+        @directives[singleton["owner"]].each do |call|
+          same_file = call["path"] == singleton["path"]
+          next if same_file && call["byte_start"] < singleton["byte_start"]
+
+          source = exports[call["path"]]
+          names = source.directives[call["byte_start"]]
+          next if names && !names.include?(singleton["name"])
+          next if names && bodies.one? && bodies.first["path"] == call["path"] && source.offsets[bodies.first["byte_start"]]
+
+          raise ArgumentError, "ambiguous mutation subject: #{singleton["subject"]}"
+        end
+      end
+
+      def reject_multiple_exports!(singleton, bodies, exports)
+        return unless bodies.size > 1
+
+        bodies.each do |body|
+          offset = exports[body["path"]].offsets[body["byte_start"]]
+          next unless offset
+          next if body["path"] == singleton["path"] && offset < singleton["byte_start"]
+
+          raise ArgumentError, "ambiguous mutation subject: #{singleton["subject"]}"
+        end
+      end
+
+      def exported_subject(name, singleton, body, exports)
+        offset = exports[body["path"]].offsets[body["byte_start"]]
+        if singleton
+          return name unless offset
+          raise ArgumentError, "ambiguous mutation subject: #{name}" unless body["path"] == singleton["path"]
+          return name if singleton["byte_start"] > offset
+        end
+        raise ArgumentError, "unknown mutation subject: #{name}" unless offset
+
+        body.fetch("subject")
+      end
+
       def source_inventory
         nodes = 0
         @workspace.hashes.keys.map do |relative|
           source = File.binread(@workspace.path(relative))
           syntax = Graph::Syntax.new(relative, source, max_nodes: @workspace.settings["max_nodes"]).parse
+          if @directives
+            syntax.calls.each do |call|
+              @directives[call["owner"]] << call if call["name"] == "module_function" && !call["method_id"]
+            end
+          end
           nodes += syntax.methods.size + syntax.calls.size
           raise ArgumentError, "mutation source exceeds configured node limit" if nodes > @workspace.settings["max_nodes"]
 
@@ -49,7 +137,7 @@ module Polyrun
       end
 
       def match?(selector, subject)
-        subject && (selector == subject || (selector.include?("*") && File.fnmatch?(selector, subject)))
+        subject && (selector == subject || (selector.include?("*") && !@observed&.include?(selector) && File.fnmatch?(selector, subject)))
       end
 
       def generate(path, source, method)

@@ -4,6 +4,61 @@ Graph, mutation, observation, and measurement are disabled by default. Enable a 
 
 All graph and mutation implementation ships in the Polyrun gem. No other graph or mutation package, executable, database, or source checkout is needed. Test commands still use the consuming project's ordinary dependencies.
 
+## Property settings
+
+Enable [property checks](QUALITY.md#property-checks) independently of `quality.enabled`. Use `--enable` for one configured invocation. `--no-enable` wins. Configuration inspection does not load property files.
+
+```yaml
+suites:
+  checks:
+    quality:
+      property:
+        enabled: true
+        files: [test/stack_properties.rb]
+        cases: 100
+        max_discards: 100
+        max_nodes: 4096
+        max_value_bytes: 65536
+        max_words: 16384
+        timeout: 60
+        max_output_bytes: 1048576
+        shrink: {enabled: false, max_attempts: 200, timeout_ms: 5000}
+```
+
+The example shows the defaults except for activation and files. List 1 to 128 distinct relative Ruby files up to 16 MiB each. Symlinks and traversal are invalid. Each property receives 1 to 100000 accepted generated cases plus explicit examples. Allow 0 to 100000 discards. Override those counts with `--cases` and `--max-discards`. Node, encoded byte and random word limits apply per input. The child timeout in seconds and combined output limit cover the whole operation. All five limits can be lowered to a positive integer. Stricter root, quality, `POLYRUN_TIMEOUT` and `POLYRUN_MAX_OUTPUT_BYTES` bounds apply. Shrinking accepts 1 to 10000 proposals and 1 to 5000 milliseconds per failure. The child deadline still applies.
+
+### Verification and disposable fixtures
+
+Use these optional settings only for public, synthetic generator definitions, constants, examples and fixtures. Setting `revisions` declares that their fingerprints can appear in the report. Change each public label when its corresponding contract changes. The worker also records the Ruby engine and version, external encoding, current UTC offset, draw limits and tool compatibility revision. Declare other locale, clock or external state changes in the fixture revision. Polyrun cannot restore external state.
+
+```yaml
+quality:
+  property:
+    enabled: true
+    files: [checks.rb]
+    revisions: {workload: first, fixture: seed_data, assertion: stable}
+    public_fixtures: [fixture.json]
+    retain_cases: true
+    case_dir: private
+```
+
+Omit `public_fixtures` for label-only fixture declarations. Otherwise supply up to 16 relative files. Evidence files are bounded at 16 MiB each. Verification supports up to 4096 generator nodes after expanding shared branches. Use only lowercase public labels starting with a letter, followed by letters, digits or underscores, up to 64 characters.
+
+Retention defaults to off. Before enabling it, create a private directory within the working root with mode `0700`. Keep it out of version control and CI uploads. The worker creates owner-only files with the original failing input and any smaller retained input. Existing names are never replaced. Project staging skips the reserved suffix `.polyrun-case.json`. Keep that suffix when moving files. Restrict access to the working tree and remove private inputs when no longer needed. Seed replay and report verification work with retention off.
+
+Configure fault injection separately in a suite containing a trusted disposable adapter. Register each exception by name in Ruby. No plan can load a class by name. Use up to 32 ordered `raise_error` events with positive occurrence numbers increasing at each site. Enable a named plan with `--enable-faults` or `quality.faults.enabled`. The `--no-faults` switch vetoes a request.
+
+```yaml
+quality:
+  property: {enabled: true, files: [fault_checks.rb], cases: 1}
+  faults:
+    enabled: false
+    sites: [after_write]
+    plans:
+      lost_ack:
+        - {site: after_write, occurrence: 1, action: raise_error, error: transient}
+```
+
 ## Root defaults and feature settings
 
 ```yaml

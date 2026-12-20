@@ -30,6 +30,12 @@ jobs:
       - name: Graph, mutation, observe, and measure against self
         run: make quality-self
 
+      - name: Check coverage, partition, queue and timing mutations
+        run: bundle exec polyrun --suite contracts mutate
+
+      - name: Check worker and report outcomes
+        run: bundle exec polyrun --suite outcomes mutate
+
   test:
     runs-on: ubuntu-latest
     strategy:
@@ -77,6 +83,8 @@ jobs:
 
   coverage:
     runs-on: ubuntu-latest
+    env:
+      REPORT_WORKERS: "5"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -85,7 +93,12 @@ jobs:
         with:
           ruby-version: "3.4"
           bundler-cache: true
-      - run: POLYRUN_COVERAGE=1 bundle exec polyrun parallel-rspec --workers 5 --merge-failures
+      - name: Create a fresh RSpec report directory
+        id: report_directory
+        run: |
+          directory=$(mktemp -d "$RUNNER_TEMP/polyrun-rspec.XXXXXXXX")
+          echo "POLYRUN_RSPEC_REPORT_DIR=$directory" >> "$GITHUB_ENV"
+      - run: POLYRUN_COVERAGE=1 bundle exec polyrun parallel-rspec --workers "$REPORT_WORKERS" --merge-failures
       - name: Report coverage for Sonar/Codecov
         run: >
           bundle exec polyrun report-coverage
@@ -94,7 +107,15 @@ jobs:
           --basename coverage
           --format json,cobertura
       - name: Merge JUnit for Codecov
-        run: bundle exec polyrun report-junit -i "tmp/rspec-*.json" -o coverage/junit-coverage.xml
+        id: junit
+        if: ${{ !cancelled() && steps.report_directory.outcome == 'success' }}
+        shell: bash
+        run: |
+          inputs=()
+          for ((index = 0; index < REPORT_WORKERS; index++)); do
+            inputs+=(-i "${POLYRUN_RSPEC_REPORT_DIR:?}/rspec-$index.json")
+          done
+          bundle exec polyrun report-junit "${inputs[@]}" -o coverage/junit-coverage.xml
       - uses: SonarSource/sonarqube-scan-action@22918119ff8e1ca75a623e15c8296b6ea4fbe28f # v8.2.1
         continue-on-error: true
         env:
@@ -104,7 +125,7 @@ jobs:
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
       - uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.junit.outcome == 'success' }}
         continue-on-error: true
         with:
           report_type: test_results

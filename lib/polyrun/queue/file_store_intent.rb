@@ -1,4 +1,8 @@
-# rubocop:disable Metrics/ModuleLength -- claim/ack/reclaim intent recovery beside FileStore
+# frozen_string_literal: true
+
+require_relative "file_store_logs"
+require_relative "file_store_attempts"
+
 module Polyrun
   module Queue
     class FileStore
@@ -7,182 +11,171 @@ module Polyrun
       private
 
       def intent_path
-        File.join(@root, INTENT_BASENAME)
+        @intent_path ||= File.join(@root, INTENT_BASENAME).freeze
       end
 
       def write_intent!(payload)
-        atomic_write(intent_path, JSON.generate(payload), fsync: true)
+        atomic_write(intent_path, JSON.generate(payload))
       end
 
       def clear_intent!
         File.unlink(intent_path)
-      rescue Errno::ENOENT
-        nil
+        sync_directory(@root)
       end
 
       def recover_intent!
         return unless File.file?(intent_path)
 
         intent = JSON.parse(File.read(intent_path))
-        case intent["op"].to_s
+        raise Polyrun::Error, "invalid queue intent: #{intent_path}" unless valid_intent?(intent)
+
+        # A previous directory sync may have failed after publishing the intent or lease.
+        sync_directory(@root)
+        case intent.fetch("op")
         when "claim"
-          recover_claim_intent!(intent)
-        when "ack", "ack_paths"
-          recover_ack_intent!(intent)
-        when "reclaim", "reclaim_lease"
-          recover_reclaim_intent!(intent)
-        else
-          Polyrun::Log.warn "polyrun queue: dropping unknown intent op=#{intent["op"].inspect}"
-        end
-        clear_intent!
-      rescue JSON::ParserError, TypeError
-        Polyrun::Log.warn "polyrun queue: dropping corrupt intent at #{intent_path}"
-        clear_intent!
-      end
-
-      def recover_claim_intent!(intent)
-        lease_id = intent["lease_id"].to_s
-        leases = read_leases
-        return if leases.key?(lease_id)
-
-        paths = Array(intent["paths"])
-        meta = load_meta!
-        return_paths_to_pending!(meta, paths)
-        write_meta!(meta)
-        append_ledger(
-          "RECOVER_CLAIM" => lease_id,
-          "worker_id" => intent["worker_id"],
-          "paths" => paths
-        )
-      end
-
-      def recover_ack_intent!(intent)
-        lease_id = intent["lease_id"].to_s
-        leases = read_leases
-        lease = leases[lease_id]
-        return unless lease
-
-        paths = Array(intent["paths"])
-        paths = Array(lease["paths"]) if paths.empty?
-        apply_ack_side_effects!(leases, lease_id, lease, paths, intent["worker_id"])
-      end
-
-      def recover_reclaim_intent!(intent)
-        lease_id = intent["lease_id"].to_s
-        leases = read_leases
-        lease = leases[lease_id]
-        return unless lease
-
-        paths = Array(intent["paths"])
-        paths = Array(lease["paths"]) if paths.empty?
-        bumped = lease.merge("attempts" => intent["attempts"] || lease["attempts"])
-        leases.delete(lease_id)
-        write_leases!(leases)
-        meta = load_meta!
-        quarantine_or_return_paths!(meta, paths, bumped)
-        write_meta!(meta)
-        append_ledger(
-          "RECOVER_RECLAIM" => lease_id,
-          "worker_id" => lease["worker_id"],
-          "paths" => paths,
-          "attempts" => bumped["attempts"]
-        )
-      end
-
-      def apply_ack_side_effects!(leases, lease_id, lease, paths, worker_id)
-        append_done_lines!(paths)
-        clear_path_attempts!(paths)
-        meta = load_meta!
-        meta["done_count"] = Integer(meta["done_count"]) + paths.size
-        write_meta!(meta)
-        remaining = Array(lease["paths"]).map(&:to_s) - paths.map(&:to_s)
-        if remaining.empty?
-          leases.delete(lease_id)
-        else
-          lease["paths"] = remaining
-          leases[lease_id] = lease
-        end
-        write_leases!(leases)
-        append_ledger("ACK" => lease_id, "worker_id" => worker_id.to_s, "paths" => paths)
-      end
-
-      def quarantine_or_return_paths!(meta, paths, lease)
-        attempts_h = read_path_attempts
-        to_pending = []
-        poisoned = []
-        max_attempts = queue_max_attempts
-        Array(paths).each do |path|
-          key = path.to_s
-          n = Integer(attempts_h[key] || 0) + 1
-          attempts_h[key] = n
-          if max_attempts.positive? && n >= max_attempts
-            poisoned << [key, n]
+          if read_leases.key?(intent.fetch("lease_id"))
+            write_log!(ledger_path, intent["ledger"]) if intent["ledger"]
           else
-            to_pending << key
+            restore_claim!(intent)
           end
+        when "commit"
+          # A conflicting ledger must stop replay before any completion becomes visible.
+          verify_ledger!(*intent.fetch("ledger"))
+          apply_commit!(intent)
+        else
+          raise Polyrun::Error, "cannot safely recover queue intent: #{intent_path}"
         end
-        write_path_attempts!(attempts_h)
-        poisoned.each do |key, n|
-          append_failed_lines!(
-            [key],
-            "worker_id" => lease["worker_id"],
-            "attempts" => n
-          )
-          append_ledger("POISON" => lease["worker_id"], "attempts" => n, "paths" => [key])
+        clear_intent!
+      rescue JSON::ParserError, TypeError, KeyError
+        raise Polyrun::Error, "invalid queue intent: #{intent_path}"
+      end
+
+      def valid_intent?(intent)
+        return false unless intent.is_a?(Hash)
+        return intent["paths"].is_a?(Array) if intent["op"] == "claim" && intent.key?("paths")
+        return false unless meta_ok?(intent["meta"]) && intent["chunks"].is_a?(Hash)
+        return false unless intent.slice("ledger", "done", "failed").values.all? { |update| valid_log_update?(update) }
+        return false unless intent["chunks"].all? { |name, paths| name.match?(/\A\d{6}\.json\z/) && paths.is_a?(Array) }
+
+        intent["op"] != "commit" || valid_commit?(intent)
+      end
+
+      def valid_commit?(intent)
+        return false unless intent["leases"].is_a?(Hash) && intent.key?("ledger")
+        return false unless valid_attempt_update?(intent)
+
+        entries = intent.fetch("ledger").last
+        return false if entries.empty? || entries.any? { |entry| !entry.is_a?(Hash) || !entry["paths"].is_a?(Array) }
+
+        if entries.first.key?("ACK")
+          return false unless entries.one? && intent["chunks"].empty? && !intent.key?("failed")
+
+          return valid_acknowledgement?(intent, entries.first)
         end
-        return_paths_to_pending!(meta, to_pending)
+        valid_reclaim?(entries, intent)
       end
 
-      def clear_path_attempts!(paths)
-        attempts_h = read_path_attempts
-        Array(paths).each { |p| attempts_h.delete(p.to_s) }
-        write_path_attempts!(attempts_h)
+      def valid_acknowledgement?(intent, entry)
+        paths = entry.fetch("paths")
+        return false if paths.empty? || intent.dig("done", 1) != paths
+
+        current = read_leases
+        expected = intent.fetch("leases")
+        id = entry.fetch("ACK")
+        if current == expected
+          # Lease publication follows both the completion append and the metadata replacement.
+          return load_meta!.except("attempts_check") == intent.fetch("meta") &&
+              File.size?(done_path) == intent.fetch("done").first + completion_bytes(paths).bytesize
+        end
+
+        lease = current.fetch(id)
+        return false unless lease["worker_id"] == entry.fetch("worker_id")
+
+        remaining = remaining_paths(lease.fetch("paths"), paths)
+        remaining.empty? ? current.delete(id) : lease["paths"] = remaining
+        current == expected
+      rescue Polyrun::Error
+        false
       end
 
-      def queue_max_attempts
-        raw = ENV["POLYRUN_QUEUE_MAX_ATTEMPTS"].to_s.strip
-        return 3 if raw.empty?
+      def valid_reclaim?(entries, intent)
+        return false if intent.key?("done") || !intent.key?("attempts")
 
-        n = Integer(raw, exception: false)
-        (n && n >= 1) ? n : 3
+        poisoned = entries.select { |entry| entry.key?("POISON") }
+        failures = intent.dig("failed", 1) || []
+        return false unless matching_failures?(failures, poisoned, intent.fetch("attempts"))
+
+        retries = ordered_retries(entries, failures)
+        retries && conserved_reclaim?(intent, retries)
       end
 
-      def path_attempts_path
-        File.join(@root, "path_attempts.json")
+      def conserved_reclaim?(intent, retries)
+        chunks = intent.fetch("chunks")
+        count = retries.size
+        return false if chunks.empty? != count.zero?
+        return false if chunks.size > 1 && !contiguous_chunks?(chunks, meta_chunk_size(intent.fetch("meta")))
+
+        pending = chunks.keys.sort.flat_map { |name| chunks.fetch(name) }
+        return false unless pending.take(count) == retries
+
+        chunks.empty? || replayable_chunks?(chunks, pending.drop(count))
       end
 
-      def read_path_attempts
-        return {} unless File.file?(path_attempts_path)
-
-        data = JSON.parse(File.read(path_attempts_path))
-        data.is_a?(Hash) ? data : {}
-      rescue JSON::ParserError
-        {}
+      # A lease is the claim's commit point. Earlier interruptions restore only the touched chunks.
+      def restore_claim!(intent)
+        if intent.key?("paths")
+          # Older queues recorded paths after draining the pending chunks.
+          meta = load_meta!
+          chunks = prepended_chunks(meta, intent.delete("paths"))
+          intent["meta"] = meta
+          intent["chunks"] = chunks
+          write_intent!(intent)
+        end
+        write_chunks!(intent.fetch("chunks"))
+        write_meta!(intent.fetch("meta"))
       end
 
-      def write_path_attempts!(hash)
-        atomic_write(path_attempts_path, JSON.generate(hash))
+      # Replay fixed outcomes, including byte offsets for any interrupted JSONL writes.
+      def commit!(meta, leases, attempts, entries, done: [], failed: [], chunks: {})
+        timestamp = Time.now.utc.iso8601
+        entries.each { |entry| entry["at"] = timestamp }
+        intent = {
+          "op" => "commit", "meta" => meta, "leases" => leases, "chunks" => chunks,
+          "ledger" => log_update(ledger_path, entries)
+        }
+        intent["done"] = log_update(done_path, done) unless done.empty?
+        intent["failed"] = log_update(failed_path, failed) unless failed.empty?
+        if attempts
+          intent["attempts"] = attempts
+          snapshot = JSON.generate(attempts)
+          meta["attempts_crc32"] = Zlib.crc32(snapshot)
+        end
+        if meta.key?("attempts_since")
+          payload = completion_bytes(done)
+          meta["attempts_crc32"] = Zlib.crc32(payload, meta.fetch("attempts_crc32"))
+        end
+        write_intent!(intent)
+        apply_commit!(intent, snapshot, payload)
+        clear_intent!
+      end
+
+      def apply_commit!(intent, snapshot = nil, payload = nil)
+        write_log!(done_path, intent["done"], payload) if intent["done"]
+        write_log!(failed_path, intent["failed"]) if intent["failed"]
+        write_chunks!(intent.fetch("chunks"))
+        if intent["attempts"]
+          snapshot ||= JSON.generate(intent["attempts"])
+          atomic_write(path_attempts_path, snapshot)
+          @attempt_cache = [snapshot, intent["attempts"].freeze]
+        end
+        write_meta!(intent.fetch("meta"), checkpoint: !payload.nil?)
+        write_leases!(intent.fetch("leases"))
+        write_log!(ledger_path, intent.fetch("ledger"))
       end
 
       def failed_path
-        File.join(@root, "failed.jsonl")
-      end
-
-      def append_failed_lines!(paths, lease)
-        return if paths.empty?
-
-        File.open(failed_path, "a") do |io|
-          paths.each do |p|
-            io.puts(JSON.generate(
-              "path" => p.to_s,
-              "worker_id" => lease["worker_id"],
-              "attempts" => Integer(lease["attempts"] || 0),
-              "at" => Time.now.utc.iso8601
-            ))
-          end
-        end
+        @failed_path ||= File.join(@root, "failed.jsonl").freeze
       end
     end
   end
 end
-# rubocop:enable Metrics/ModuleLength

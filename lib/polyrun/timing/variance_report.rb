@@ -11,9 +11,9 @@ module Polyrun
           h = Stats.normalize_entry(entry)
           next if h["runs"] < 2
 
-          median = h["mean"]
-          if median.positive? && (h["p95"] / median) > 2.0
-            flags << {path: path, kind: "high_variance", detail: "p95/mean=#{format("%.2f", h["p95"] / median)}"}
+          mean = h["mean"]
+          if mean.positive? && (h["p95"] / mean) > 2.0
+            flags << {path: path, kind: "high_variance", detail: "p95/mean=#{format("%.2f", h["p95"] / mean)}"}
           end
 
           if h["runs"] >= 3 && (h["failures"].to_f / h["runs"]) > 0.3

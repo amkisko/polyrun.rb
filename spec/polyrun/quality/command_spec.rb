@@ -28,6 +28,31 @@ RSpec.describe Polyrun::Quality::Command do
     expect(result["stdout"].bytesize + result["stderr"].bytesize).to be <= 1000
   end
 
+  it "keeps the output limit when an exited writer cannot be signalled before reaping" do
+    allow(Process).to receive(:kill).and_wrap_original do |signal, name, group|
+      if name == "KILL" && group.negative?
+        begin
+          Process.waitpid(-group)
+        rescue Errno::ECHILD
+          # The reader may already have collected the exit status.
+        end
+        raise Errno::EPERM
+      end
+      signal.call(name, group)
+    end
+    expect(run_command('STDOUT.write("x" * 2048)', max_output: 256)["exitstatus"]).to eq(122)
+  end
+
+  it "surfaces a denied termination when the process group still exists" do
+    allow(Process).to receive(:kill).and_wrap_original do |signal, name, group|
+      raise Errno::EPERM if name == "KILL"
+      next 1 if name == 0
+
+      signal.call(name, group)
+    end
+    expect { run_command('STDOUT.write("x" * 2048)', max_output: 256) }.to raise_error(Errno::EPERM)
+  end
+
   it "times out a child and its descendant even when the leader exits first" do
     started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     result = described_class.call([Gem.ruby, "-e", "fork { sleep 20 }; exit!"], root: Dir.pwd, timeout: 0.2)

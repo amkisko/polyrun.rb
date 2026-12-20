@@ -42,6 +42,71 @@ quality:
     output: tmp/measurement-self.json
 
 suites:
+  properties:
+    command: [ruby, -Ilib, bin/polyrun, --suite, properties, property, run, --seed, "42"]
+    mutation:
+      enabled: true
+      operators: [operator]
+      output: tmp/mutation-properties.json
+      staging:
+        exclude: [vendor, node_modules, tmp, log, pkg, examples, docs, usr, gemfiles, "*.gem"]
+      subjects:
+        - Polyrun::Benchmark::Pressure::Cooker#percentile
+        - Polyrun::Queue::FileStore#reclaim_paths
+    quality:
+      property:
+        enabled: true
+        files: [benchmarks/property_checks.rb]
+        cases: 100
+  outcomes:
+    source_exclude: [spec, test, features, examples, benchmarks, vendor, node_modules, tmp, log, pkg]
+    command:
+      - bundle
+      - exec
+      - rspec
+      - spec/polyrun/queue/worker_loop_spec.rb
+      - spec/polyrun/reporting/junit_outcomes_spec.rb
+    mutation:
+      enabled: true
+      operators: [operator]
+      output: tmp/mutation-outcomes.json
+      subjects:
+        - Polyrun::Queue::WorkerLoop#run
+        - Polyrun::Queue::WorkerLoop#isolate_failed_batch!
+        - Polyrun::Reporting::Junit#validate_summary!
+        - Polyrun::Reporting::Junit#junit_rspec_example_to_case
+  contracts:
+    source_exclude: [spec, test, features, examples, benchmarks, vendor, node_modules, tmp, log, pkg]
+    command:
+      - bundle
+      - exec
+      - rspec
+      - spec/polyrun/coverage/branch_contract_spec.rb
+      - spec/polyrun/partition/placement_contract_spec.rb
+      - spec/polyrun/queue/history_contract_spec.rb
+      - spec/polyrun/queue/lease_deadline_spec.rb
+      - spec/polyrun/queue/retry_accounting_spec.rb
+      - spec/polyrun/queue/retry_drain_spec.rb
+      - spec/polyrun/queue/checkpoint_reads_spec.rb
+      - spec/polyrun/queue/mixed_retry_spec.rb
+      - spec/polyrun/timing/stats_spec.rb
+    mutation:
+      enabled: true
+      operators: [operator]
+      output: tmp/mutation-contracts.json
+      subjects:
+        - Polyrun::Coverage::Merge#merge_branch_maps
+        - Polyrun::Partition::Hrw#weighted_shard_for
+        - Polyrun::Partition::PlanLptBuckets#build
+        - Polyrun::Queue::FileStore#reclaim_paths
+        - Polyrun::Queue::FileStore#reclaim_lease?
+        - Polyrun::Queue::FileStore#parse_attempts
+        - Polyrun::Queue::FileStore#remember_checkpoint
+        - Polyrun::Queue::FileStore#matching_failures?
+        - Polyrun::Queue::FileStore#ordered_retries
+        - Polyrun::Queue::FileStore#valid_attempts?
+        - Polyrun::Timing::Stats#merge_normalized
+        - Polyrun::Timing::Stats#weighted_mean
   self:
     command:
       - bundle

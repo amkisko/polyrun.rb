@@ -35,7 +35,10 @@ module Polyrun
         OptionParser.new do |opts|
           opts.banner = "usage: polyrun report-junit -i FILE [-i FILE]... [-o PATH] [--format xml|csv|markdown]"
           opts.on("-i", "--input PATH", "RSpec JSON (repeatable; globs ok; multiple files merge examples)") do |v|
-            expand_merge_input_pattern(v).each { |x| inputs << x }
+            matches = expand_merge_input_pattern(v)
+            raise Polyrun::Error, "report-junit: no files match #{v}" if matches.empty?
+
+            inputs.concat(matches)
           end
           opts.on("-o", "--output PATH", "Default: <dir of first input>/junit.<ext>") { |v| output = v }
           opts.on("--format VAL", "xml (default), csv, or markdown") { |v| report_format = v }

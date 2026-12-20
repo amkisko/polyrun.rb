@@ -26,10 +26,8 @@ module Polyrun
         buckets = Array.new(@plan.total_shards) { [] }
         map = @plan.stable_assignment_map
         @plan.items.each do |item|
-          key = @plan.send(:cost_lookup_key, item)
-          j = map[key]
-          j = Integer(j) if j
-          j = fallback_shard_for(item) unless j && j >= 0 && j < @plan.total_shards
+          j = forced_shard(item) || map[@plan.send(:cost_lookup_key, item)]
+          j = fallback_shard_for(item) unless j&.between?(0, @plan.total_shards - 1)
           buckets[j] << item
         end
         buckets
@@ -51,12 +49,19 @@ module Polyrun
 
       private
 
+      def forced_shard(item)
+        shard = @plan.constraints&.forced_shard_for(item)
+        return shard if !shard || shard.between?(0, @plan.total_shards - 1)
+
+        raise Polyrun::Error, "constraint shard #{shard} out of range"
+      end
+
       def partition_forced_and_free
         forced_pairs = []
         free = []
         @plan.items.each do |item|
-          if @plan.constraints && (j = @plan.constraints.forced_shard_for(item))
-            forced_pairs << [item, Integer(j)]
+          if (j = forced_shard(item))
+            forced_pairs << [item, j]
           else
             free << item
           end
@@ -66,24 +71,19 @@ module Polyrun
 
       def lpt_apply_forced!(buckets, totals, forced_pairs)
         forced_pairs.each do |item, j|
-          raise Polyrun::Error, "constraint shard #{j} out of range" if j < 0 || j >= @plan.total_shards
-
           buckets[j] << item
           totals[j] += @plan.send(:weight_for, item)
         end
       end
 
       def lpt_balance_free!(buckets, totals, free)
-        pairs = free.map { |p| [p, @plan.send(:weight_for, p)] }
-        pairs.sort_by! { |(p, w)| [-w, p] }
+        pairs = free.map { |path| [-@plan.send(:weight_for, path), path] }.sort!
 
         heap = MinHeap.new
         @plan.total_shards.times { |j| heap.push(totals[j], j) }
 
-        pairs.each do |path, w|
-          load, j = heap.pop_min
-          buckets[j] << path
-          heap.push(load + w, j)
+        pairs.each do |negative_weight, path|
+          buckets[heap.add_to_min(-negative_weight)] << path
         end
       end
     end

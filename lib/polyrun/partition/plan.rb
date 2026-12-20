@@ -30,11 +30,12 @@ module Polyrun
       def initialize(items:, total_shards:, strategy: "round_robin", seed: nil, costs: nil, constraints: nil, root: nil, timing_granularity: :file, stable_assignment: nil, stable_imbalance_threshold: 1.30, shard_weights: nil)
         @timing_granularity = TimingKeys.normalize_granularity(timing_granularity)
         @root = root ? File.expand_path(root) : Dir.pwd
+        @directories = {}
         @stable_assignment = normalize_stable_assignment(stable_assignment)
         @stable_imbalance_threshold = stable_imbalance_threshold.to_f
         @items = items.map do |x|
           if @timing_granularity == :example
-            TimingKeys.normalize_locator(x, @root, :example)
+            TimingKeys.normalize_locator(x, @root, :example, directories: @directories)
           else
             x.to_s.strip
           end
@@ -67,9 +68,7 @@ module Polyrun
           items.dup
         when "random_round_robin"
           StableShuffle.call(items.sort, random_seed)
-        when "cost", "cost_binpack", "binpack", "timing"
-          items.sort
-        when "hrw", "rendezvous", "weighted_hrw"
+        when *COST_STRATEGIES, *HRW_STRATEGIES
           items.sort
         else
           raise Polyrun::Error, "unknown partition strategy: #{strategy}"
@@ -105,8 +104,10 @@ module Polyrun
         (lazy_robin_strategy? || cost_strategy?) ? weight_for(path) : weight_for_optional(path)
       end
 
-      def shard_file_weights(shard_index)
-        shard(shard_index).map { |p| [p, file_weight(p)] }.sort_by { |(_, w)| [-w, p] }
+      def shard_file_weights(shard_index, limit: nil)
+        paths = shard(shard_index)
+        top = paths.min_by(limit || paths.size) { |path| [-file_weight(path), path] }
+        top.map { |path| [path, file_weight(path)] }
       end
 
       def default_weight
@@ -191,7 +192,7 @@ module Polyrun
 
         out = {}
         map.each do |k, v|
-          out[TimingKeys.normalize_locator(k.to_s, @root, @timing_granularity)] = Integer(v)
+          out[cost_lookup_key(k.to_s)] = Integer(v)
         end
         out
       end
@@ -201,7 +202,7 @@ module Polyrun
 
         c = {}
         costs.each do |k, v|
-          c[TimingKeys.normalize_locator(k.to_s, @root, @timing_granularity)] = v.to_f
+          c[cost_lookup_key(k.to_s)] = v.to_f
         end
         c
       end
@@ -229,7 +230,7 @@ module Polyrun
       end
 
       def cost_lookup_key(path)
-        TimingKeys.normalize_locator(path, @root, @timing_granularity)
+        (@lookup_keys ||= {})[path] ||= TimingKeys.normalize_locator(path, @root, @timing_granularity, directories: @directories)
       end
 
       def cost_shards

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require_relative "timing_keys"
 
 module Polyrun
@@ -23,10 +25,13 @@ module Polyrun
 
         pins = h["pin"] || h["pins"] || {}
         serial = h["serial_glob"] || h["serial_globs"] || []
+        raise Polyrun::Error, "partition pins must map paths to shards" unless pins.is_a?(Hash)
+        raise Polyrun::Error, "serial_glob must be a list of patterns" unless serial.is_a?(Array) || serial.is_a?(String)
+
         serial_shard = h["serial_shard"] || 0
         new(
-          pin_map: pins.is_a?(Hash) ? pins : {},
-          serial_globs: serial.is_a?(Array) ? serial : [],
+          pin_map: pins,
+          serial_globs: serial,
           serial_shard: serial_shard,
           root: root
         )
@@ -35,31 +40,26 @@ module Polyrun
       # Returns Integer shard index if constrained, or nil if free to place by LPT/HRW.
       # For +path:line+ items (example granularity), also matches pins/globs against the file path only.
       def forced_shard_for(path)
-        rel = path.to_s
-        abs = File.expand_path(rel, @root)
-        variants = [rel, abs]
-        if (fp = TimingKeys.file_part_for_constraint(rel))
-          variants << fp
-          variants << File.expand_path(fp, @root)
+        raw = path.to_s
+        absolute = File.expand_path(raw, @root)
+        variants = [raw.start_with?("./") ? raw.delete_prefix("./") : raw]
+        if raw == absolute
+          variants << absolute.delete_prefix(root_prefix) if absolute.start_with?(root_prefix)
+        else
+          variants << absolute
         end
-        variants.uniq!
+        if raw.include?(":")
+          variants.concat(variants.filter_map { |item| TimingKeys.file_part_for_constraint(item) })
+        end
 
         @pin_map.each do |pattern, shard|
           next if pattern.to_s.empty?
 
-          variants.each do |rel_i|
-            abs_i = File.expand_path(rel_i, @root)
-            return shard if match_pattern?(pattern.to_s, rel_i, abs_i)
-          end
+          return shard if variants.any? { |candidate| match_pattern?(pattern, candidate) }
         end
-
-        @serial_globs.each do |g|
-          variants.each do |rel_i|
-            abs_i = File.expand_path(rel_i, @root)
-            return @serial_shard if match_pattern?(g, rel_i, abs_i)
-          end
+        @serial_globs.each do |pattern|
+          return @serial_shard if variants.any? { |candidate| match_pattern?(pattern, candidate) }
         end
-
         nil
       end
 
@@ -69,11 +69,18 @@ module Polyrun
 
       private
 
-      def match_pattern?(pattern, rel, abs)
-        p = pattern.to_s
-        File.fnmatch?(p, rel, File::FNM_PATHNAME | File::FNM_EXTGLOB) ||
-          File.fnmatch?(p, abs, File::FNM_PATHNAME | File::FNM_EXTGLOB) ||
-          p == rel || p == abs
+      def root_prefix
+        @root_prefix ||= File.join(File.realpath(@root), "")
+      rescue SystemCallError
+        @root_prefix = File.join(@root, "")
+      end
+
+      def match_pattern?(pattern, candidate)
+        pattern = pattern.delete_prefix("./") if pattern.start_with?("./")
+        return true if pattern == candidate
+        return false unless pattern.match?(/[?*\[{\x5c]/)
+
+        File.fnmatch?(pattern, candidate, File::FNM_PATHNAME | File::FNM_EXTGLOB)
       end
     end
   end

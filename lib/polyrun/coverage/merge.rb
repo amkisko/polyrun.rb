@@ -5,18 +5,10 @@ require "json"
 module Polyrun
   module Coverage
     # Merges SimpleCov-compatible coverage blobs (line arrays and optional branches).
-    # Intended to be replaced or accelerated by a native extension for large suites.
-    #
-    # Complexity: +merge_two+ is linear in the number of file keys in its operands. Shards are combined with
-    # +merge_blob_tree+ (pairwise rounds), so total work stays linear in the sum of blob sizes across shards
-    # (same asymptotic cost as a left fold; shallower call depth). Group recomputation after merge is
-    # O(files x groups) with one pass over files (+TrackFiles.group_summaries+).
     module Merge
       module_function
 
       # Merged coverage blob only (same as +merge_fragments(paths)[:blob]+).
-      # Uses a balanced binary tree of +merge_two+ calls (depth O(log k) for k shards) so work stays
-      # linear in total key count across merges; +merge_two+ is associative.
       def merge_files(paths)
         merge_fragments(paths)[:blob]
       end
@@ -28,7 +20,8 @@ module Polyrun
       def merge_fragments(paths)
         return {blob: {}, meta: {}, groups: nil} if paths.empty?
 
-        # Fold one fragment at a time so peak RSS does not retain every blob concurrently.
+        # Stream one fragment at a time. Disjoint files can cause quadratic key copying
+        # across fragments. Consider a mutable accumulator if that cost dominates.
         metas = []
         merged_blob = nil
         paths.each do |path|
@@ -54,7 +47,7 @@ module Polyrun
         TrackFiles.merge_untracked_into_blob(blob, root, tf)
       end
 
-      # Balanced reduction: same total +merge_two+ work as a left fold, shallower call stack.
+      # Pairwise reduction for blobs already in memory.
       def merge_blob_tree(blobs)
         return {} if blobs.empty?
         return blobs.first if blobs.size == 1

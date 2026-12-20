@@ -123,6 +123,10 @@ module Polyrun
       def merge_branch_arrays(left, right)
         return nil if left.nil? && right.nil?
         return (left || right).dup if left.nil? || right.nil?
+        if left.is_a?(Hash) || right.is_a?(Hash)
+          return merge_branch_maps(left, right)
+        end
+        raise TypeError, "branches must be an Array or a Hash" unless left.is_a?(Array) && right.is_a?(Array)
 
         index = {}
         [left, right].each do |array|
@@ -147,8 +151,20 @@ module Polyrun
         [hash["type"] || hash[:type], hash["start_line"] || hash[:start_line], hash["end_line"] || hash[:end_line]]
       end
 
-      def merge_branch_arrays_for_native(left, right)
-        merge_branch_arrays(left, right)
+      def merge_branch_maps(left, right)
+        [left, right].each do |map|
+          raise TypeError, "cannot mix branch records and decision maps" unless map.is_a?(Hash)
+
+          map.each_value do |arms|
+            raise TypeError, "expected branch counts by arm" unless arms.is_a?(Hash)
+            arms.each_value do |count|
+              raise TypeError, "invalid branch count" unless count.is_a?(Integer) && count >= 0
+            end
+          end
+        end
+        left.merge(right) do |_, first, second|
+          first.merge(second) { |_, a, b| a + b }
+        end
       end
 
       def sort_branches_for_native(branches)

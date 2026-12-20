@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Polyrun
   module Export
     # RFC-style CSV field escaping for report exports.

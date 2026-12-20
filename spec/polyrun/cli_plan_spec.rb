@@ -6,6 +6,24 @@ require "tmpdir"
 require "rbconfig"
 
 RSpec.describe Polyrun::CLI do
+  it "refuses to emit a plan if a required constraints file is missing or malformed" do
+    Dir.mktmpdir do |dir|
+      with_chdir(dir) do
+        File.write("polyrun.yml", "partition:\n  constraints_file: pins.yml\n")
+        output, status = polyrun("plan", "--strategy", "hrw", "a.rb")
+        expect(status.exitstatus).to eq(2)
+        expect(output).to include("pins.yml")
+        File.write("bad.yml", "pin: [")
+        output, status = polyrun("plan", "--strategy", "hrw", "--constraints", "bad.yml", "a.rb")
+        expect(status.exitstatus).to eq(2)
+        expect(output).to include("bad.yml")
+        File.write("bad.yml", "pin: 7")
+        _output, status = polyrun("plan", "--strategy", "hrw", "--constraints", "bad.yml", "a.rb")
+        expect(status.exitstatus).to eq(2)
+      end
+    end
+  end
+
   it "emits plan manifest" do
     Dir.mktmpdir do |dir|
       with_chdir(dir) do

@@ -2,6 +2,7 @@ require "tmpdir"
 require_relative "../quality/command"
 require_relative "../quality/sandbox"
 require_relative "candidates"
+require_relative "rspec_evidence"
 
 module Polyrun
   module Mutation
@@ -18,34 +19,52 @@ module Polyrun
       end
 
       def call(subjects, shard: 1, total: 1)
+        run_mutations(*prepare(subjects, shard, total))
+      end
+
+      def inventory(subjects, total:)
+        require_relative "inventory"
+        raise ArgumentError unless RSpecEvidence.direct?(@arguments) && subjects.all? { |name| !name.include?("*") } && @settings["observed"].empty?
+
+        Inventory.new(total, -> { prepare(subjects, 1, 1) }, &method(:run_mutations))
+      end
+
+      private
+
+      def prepare(subjects, shard, total)
+        candidates = Candidates.new(@root, operators: @operators, limit: @max_mutations, settings: @settings)
+        subjects += candidates.observed_subjects if @settings["observed"].any?
         subjects = select_subjects(subjects, shard, total)
-        return aggregate(subjects, [], nil) if subjects.empty?
+        return [subjects, []] if subjects.empty?
         raise ArgumentError, "a test command is required after --" if @arguments.empty?
 
-        mutations = Candidates.new(@root, operators: @operators, limit: @max_mutations, settings: @settings).call(subjects)
+        mutations = candidates.call(subjects)
         raise ArgumentError, "no supported mutations for selected subjects" if mutations.empty?
+        [subjects, mutations]
+      end
+
+      def run_mutations(subjects, mutations)
+        return aggregate(subjects, [], nil) if subjects.empty?
         budget = {remaining: @max_report_bytes, mutex: Mutex.new}
         Dir.mktmpdir("polyrun-mutations") do |template|
           project = Quality::Sandbox.new(@root, settings: @settings["staging"])
           enforce_copy_budget!(project.bytes, mutations.size)
 
           project.copy_to(template)
-          baseline = retain_result(execute(template, nil), budget)
-          unless baseline["exitstatus"].zero? && baseline["code"] != "REPORT_LIMIT"
+          baseline = retain_result(execute(template, nil, nil), budget)
+          unless baseline["code"] == "BASELINE_OK"
             return aggregate(subjects, [], baseline).merge("ok" => false, "code" => "BASELINE_FAILED", "killed" => nil, "survived" => nil)
           end
-          results = parallel(mutations, template, budget)
+          results = parallel(mutations, template, budget, baseline["selection"])
           aggregate(subjects, results, baseline)
         end
       end
-
-      private
 
       def enforce_copy_budget!(bytes, mutations)
         raise ArgumentError, "mutation copy budget exceeded; narrow subjects or raise max_copy_bytes" if bytes * (mutations + 2) > @settings["max_copy_bytes"]
       end
 
-      def parallel(mutations, template, budget)
+      def parallel(mutations, template, budget, selection)
         pending = ::Queue.new
         results = Array.new(mutations.size)
         mutations.each_with_index { |mutation, index| pending << [mutation, index] }
@@ -53,7 +72,7 @@ module Polyrun
           Thread.new do # rubocop:disable ThreadSafety/NewThread -- bounded subprocess workers with isolated copies
             loop do
               mutation, index = pending.pop(true)
-              result = execute(template, mutation)
+              result = execute(template, mutation, selection)
               results[index] = retain_result(result, budget)
             rescue ThreadError
               break
@@ -67,7 +86,7 @@ module Polyrun
         threads&.each(&:join)
       end
 
-      def execute(template, mutation)
+      def execute(template, mutation, selection)
         Dir.mktmpdir("polyrun-mutation") do |directory|
           project = Quality::Sandbox.new(template, settings: @settings["staging"])
           project.copy_to(directory)
@@ -75,10 +94,13 @@ module Polyrun
           command = @arguments.map { |argument| argument.start_with?("#{@root}/") ? File.join(directory, argument.delete_prefix("#{@root}/")) : argument }
           # Baseline keeps a floor so short per-mutation timeouts do not fail the clean run under load.
           timeout = mutation ? @timeout : [@timeout, 5.0].max
-          result = Quality::Command.call(command, root: directory, timeout: timeout, max_output: @settings["max_output_bytes"], env: Quality::Sandbox.environment(directory))
+          run = lambda do |args|
+            Quality::Command.call(args, root: directory, timeout: timeout, max_output: @settings["max_output_bytes"], env: Quality::Sandbox.environment(directory))
+          end
+          result = RSpecEvidence.direct?(command) ? RSpecEvidence.run(command, selection, &run) : run.call(command)
           result.merge!(mutation) if mutation
-          result["code"] = {0 => mutation ? "SURVIVED" : "BASELINE_OK", 1 => mutation ? "KILLED" : "BASELINE_FAILED",
-                            122 => "OUTPUT_LIMIT", 124 => "TIMEOUT", 127 => "COMMAND_UNAVAILABLE"}.fetch(result["exitstatus"], "COMMAND_FAILED")
+          result["code"] ||= {0 => mutation ? "SURVIVED" : "BASELINE_OK", 1 => mutation ? "KILLED" : "BASELINE_FAILED",
+                              122 => "OUTPUT_LIMIT", 124 => "TIMEOUT", 127 => "COMMAND_UNAVAILABLE"}.fetch(result["exitstatus"], "COMMAND_FAILED")
           result
         end
       end

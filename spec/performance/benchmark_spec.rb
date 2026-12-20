@@ -26,7 +26,8 @@ RSpec.describe "Performance benchmarks", :benchmark do
         File.write(path, "def bench_method_#{index}\n#{body}\nend\n")
       end
 
-      Coverage.start(lines: true) unless Coverage.running?
+      owns_coverage = !Coverage.running?
+      Coverage.start(lines: true) if owns_coverage
       files.times do |index|
         load File.join(index.even? ? lib_dir : spec_dir, "file_#{index}.rb")
         send(:"bench_method_#{index}")
@@ -78,6 +79,7 @@ RSpec.describe "Performance benchmarks", :benchmark do
       BenchmarkProfile.log "    scoped snapshot + diff:    #{scoped_diff_time.round(4)}s"
       BenchmarkProfile.log "    per scoped example-pair:   #{(scoped_diff_time / peek_reps * 1000).round(3)}ms"
     ensure
+      Coverage.result if owns_coverage && Coverage.running?
       FileUtils.rm_rf(bench_dir) if bench_dir && File.directory?(bench_dir)
     end
 
@@ -97,7 +99,8 @@ RSpec.describe "Performance benchmarks", :benchmark do
         File.write(path, "def mem_bench_#{index}\n#{body}\nend\n")
       end
 
-      Coverage.start(lines: true) unless Coverage.running?
+      owns_coverage = !Coverage.running?
+      Coverage.start(lines: true) if owns_coverage
       sample_files.times do |index|
         load File.join(bench_dir, "file_#{index}.rb")
         send("mem_bench_#{index}")
@@ -117,6 +120,7 @@ RSpec.describe "Performance benchmarks", :benchmark do
       BenchmarkProfile.log "    Total retained:  #{report.total_retained_memsize / 1024}KB"
       BenchmarkProfile.log "    Avg per pair:    #{(report.total_allocated_memsize / iterations / 1024.0).round(2)}KB"
     ensure
+      Coverage.result if owns_coverage && Coverage.running?
       FileUtils.rm_rf(bench_dir) if bench_dir && File.directory?(bench_dir)
     end
   end

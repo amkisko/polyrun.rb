@@ -62,6 +62,7 @@ module Polyrun
         def apply_tools!(base, cfg, env)
           %w[graph mutation].each { |feature| base[feature] = Tools.resolve(cfg, feature, env: env) }
           base["quality"] = (base["quality"] || {}).merge(%w[observe measure].to_h { |feature| [feature, Tools.resolve(cfg, feature, env: env)] })
+          base["quality"]["property"] = Property.settings(cfg, {}, env: env) if base["quality"].key?("property")
         end
 
         def deep_stringify_keys(obj)

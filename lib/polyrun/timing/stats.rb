@@ -1,3 +1,7 @@
+# frozen_string_literal: true
+
+require_relative "../error"
+
 module Polyrun
   module Timing
     # Normalizes scalar or object timing entries for merge and binpack weight lookup.
@@ -36,41 +40,63 @@ module Polyrun
         out["max"] = (h["max"] || h[:max] || out["last_seconds"]).to_f
         out["mean"] = (mean || out["last_seconds"]).to_f
         out["p95"] = (h["p95"] || h[:p95] || out["max"]).to_f
-        out["runs"] = Integer(h["runs"] || h[:runs] || 1)
-        out["failures"] = Integer(h["failures"] || h[:failures] || 0)
-        out["timeouts"] = Integer(h["timeouts"] || h[:timeouts] || 0)
+        out["runs"] = count(h, "runs", 1)
+        out["failures"] = count(h, "failures", 0)
+        out["timeouts"] = count(h, "timeouts", 0)
+        if out["runs"].zero?
+          out["last_seconds"] = out["min"] = out["max"] = out["mean"] = out["p95"] = 0.0
+        end
         out
       end
       # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
 
+      def count(entry, field, default)
+        value = entry.fetch(field) { entry.fetch(field.to_sym, default) }
+        number = value.is_a?(String) ? Integer(value, 10, exception: false) : Integer(value, exception: false)
+        return number if number && !number.negative? && (value.is_a?(String) || value == number)
+
+        raise Polyrun::Error, "timing #{field} must be a non-negative integer"
+      end
+      private_class_method :count
+
       def binpack_weight(entry)
-        h = normalize_entry(entry)
+        normalized_weight(normalize_entry(entry))
+      end
+
+      def normalized_weight(h)
         h["last_seconds"].positive? ? h["last_seconds"] : h["mean"]
       end
 
-      # rubocop:disable Metrics/AbcSize -- weighted mean merge
+      def weighted_mean(a, b, runs)
+        total = a["mean"] * a["runs"] + b["mean"] * b["runs"]
+        return total / runs if total.finite?
+
+        ((a["mean"].to_r * a["runs"] + b["mean"].to_r * b["runs"]) / runs).to_f
+      end
+      private_class_method :weighted_mean
+
       def merge_entries(a, b)
-        ha = normalize_entry(a)
-        hb = normalize_entry(b)
+        merge_normalized(normalize_entry(a), normalize_entry(b))
+      end
+
+      def merge_normalized(ha, hb)
+        failures = ha["failures"] + hb["failures"]
+        timeouts = ha["timeouts"] + hb["timeouts"]
+        return hb.merge("failures" => failures, "timeouts" => timeouts) if ha["runs"].zero?
+        return ha.merge("failures" => failures, "timeouts" => timeouts) if hb["runs"].zero?
+
         runs = ha["runs"] + hb["runs"]
-        mean =
-          if runs.positive?
-            ((ha["mean"] * ha["runs"]) + (hb["mean"] * hb["runs"])) / runs.to_f
-          else
-            0.0
-          end
         {
           "last_seconds" => [ha["last_seconds"], hb["last_seconds"]].max,
           "min" => [ha["min"], hb["min"]].min,
           "max" => [ha["max"], hb["max"]].max,
-          "mean" => mean,
+          "mean" => weighted_mean(ha, hb, runs),
           "p95" => [ha["p95"], hb["p95"]].max,
           "runs" => runs,
-          "failures" => ha["failures"] + hb["failures"],
-          "timeouts" => ha["timeouts"] + hb["timeouts"]
+          "failures" => failures,
+          "timeouts" => timeouts
         }
       end
-      # rubocop:enable Metrics/AbcSize
     end
   end
 end

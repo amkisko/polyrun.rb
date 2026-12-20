@@ -15,7 +15,7 @@ module Polyrun
         return [] if merged.nil? || merged.empty?
 
         merged.map { |path, entry| [path, Stats.normalize_entry(entry)] }
-          .sort_by { |(_, entry)| -Stats.binpack_weight(entry) }
+          .sort_by { |(_, entry)| -Stats.normalized_weight(entry) }
           .first(Integer(top))
       end
 
@@ -25,7 +25,7 @@ module Polyrun
 
         lines = [title, ""]
         ranked_entries(merged, top: top).each_with_index do |(path, entry), index|
-          lines << format("  %2d. %s  %.4f", index + 1, path, Stats.binpack_weight(entry).to_f)
+          lines << format("  %2d. %s  %.4f", index + 1, path, Stats.normalized_weight(entry).to_f)
         end
         lines.join("\n") + "\n"
       end
@@ -50,7 +50,7 @@ module Polyrun
 
       def format_markdown(merged, top: 30, title: "Polyrun slowest files")
         rows = ranked_entries(merged, top: top).each_with_index.map do |(path, entry), index|
-          [index + 1, path, format("%.4f", Stats.binpack_weight(entry).to_f)]
+          [index + 1, path, format("%.4f", Stats.normalized_weight(entry).to_f)]
         end
         Export::Markdown.document(
           title,

@@ -22,7 +22,7 @@ RSpec.describe "root shared defaults" do
            "suites" => {"review" => {"timeout" => 5, "command" => ["review"], "staging" => {"max_files" => 2}, "graph" => {"timeout" => 1}}}}
     merged, = Polyrun::Config::Suite.merge(raw, "review")
     cfg = Polyrun::Config.new(path: nil, raw: merged)
-    graph = Polyrun::Config::Tools.resolve(cfg, "graph", env: {})
+    graph = expect_success { Polyrun::Config::Tools.resolve(cfg, "graph", env: {}) }
     expect(graph).to include("timeout" => 1, "command" => ["review"])
     expect(graph["staging"]).to include("max_bytes" => 1024, "max_files" => 2)
     measure = Polyrun::Config::Tools.resolve(cfg, "measure", env: {})

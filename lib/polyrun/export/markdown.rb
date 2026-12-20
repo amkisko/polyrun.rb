@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Polyrun
   module Export
     # GitHub-flavored markdown tables for report exports.
@@ -5,7 +7,12 @@ module Polyrun
       module_function
 
       def escape_cell(value)
-        value.nil? ? "" : value.to_s.gsub("|", "\\|").tr("\n", " ")
+        text = value.to_s
+        return text unless text.match?(/[|\n]/)
+
+        escaped = text.gsub("|", "\\|")
+        escaped.tr!("\n", " ")
+        escaped
       end
 
       def heading(level, text)
@@ -18,10 +25,16 @@ module Polyrun
 
         header_line = "| #{headers.map { |header| escape_cell(header) }.join(" | ")} |"
         separator_line = "| #{headers.map { "---" }.join(" | ")} |"
-        body_lines = rows.map do |row|
-          "| #{Array(row).map { |cell| escape_cell(cell) }.join(" | ")} |"
+        output = "#{header_line}\n#{separator_line}\n"
+        rows.each do |row|
+          output << "| "
+          Array(row).each_with_index do |cell, index|
+            output << " | " unless index.zero?
+            output << escape_cell(cell)
+          end
+          output << " |\n"
         end
-        ([header_line, separator_line] + body_lines).join("\n") + "\n"
+        output
       end
 
       def document(title, sections)

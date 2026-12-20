@@ -16,6 +16,7 @@ static ID id_coverage;
 static ID id_relevant;
 static ID id_covered;
 static ID id_sort_branches_for_native;
+static ID id_merge_branch_maps;
 static ID id_keys;
 static ID id_plus;
 static ID id_gt;
@@ -245,6 +246,10 @@ merge_branch_arrays(VALUE left, VALUE right)
         return duplicate_branch_side(left);
     }
 
+    if (RB_TYPE_P(left, T_HASH) || RB_TYPE_P(right, T_HASH)) {
+        return rb_funcall(merge_module_value(), id_merge_branch_maps, 2, left, right);
+    }
+
     left = coerce_branch_array(left);
     right = coerce_branch_array(right);
 
@@ -468,6 +473,7 @@ Init_polyrun_coverage_merge(void)
     id_relevant = rb_intern("relevant");
     id_covered = rb_intern("covered");
     id_sort_branches_for_native = rb_intern("sort_branches_for_native");
+    id_merge_branch_maps = rb_intern("merge_branch_maps");
     id_keys = rb_intern("keys");
     id_plus = rb_intern("+");
     id_gt = rb_intern(">");

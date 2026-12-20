@@ -14,73 +14,45 @@ module Polyrun
         extension = EXTENSIONS[settings[:format]]
         raise ArgumentError, "choose xml, csv, or markdown for --format" unless extension
 
-        documents = paths.map { |path| read(path) }
-        name, cases = documents.first
-        if documents.length > 1
+        output = settings[:output] || File.join(File.dirname(paths.first), "junit.#{extension}")
+        check_output(output, paths)
+        if paths.size == 1
+          name, cases = read(paths.first)
+        else
           name = "Polyrun"
           cases = []
-          documents.each { |document| cases.concat(document.last) }
+          paths.each_with_index { |path, index| cases.concat(read(path, index + 1).last) }
         end
-        output = settings[:output] || File.join(File.dirname(paths.first), "junit.#{extension}")
         ReportCommands.write(output, render(name, cases, extension))
       end
 
-      def read(path)
-        document = Compat.read_json(path)
-        raise ArgumentError, "#{path}: expected a test report object" unless document.is_a?(Hash)
-
-        if document["testcases"].is_a?(Array)
-          name = document["name"] || document["testsuite_name"] || "tests"
-          return [name, document["testcases"].select { |testcase| testcase.is_a?(Hash) }]
-        end
-        if document["examples"].is_a?(Array)
-          summary = document["summary"]
-          summary = {} unless summary.is_a?(Hash)
-          return [summary["summary_line"] || document["name"] || "RSpec", rspec_cases(document["examples"])]
-        end
-
-        raise ArgumentError, "#{path}: expected an examples or testcases array"
-      end
-
-      def rspec_cases(examples)
-        rows = []
-        examples.each do |example|
-          next unless example.is_a?(Hash)
-
-          file = example["file_path"].to_s.sub(%r{\A\./}, "")
-          exception = example["exception"]
-          exception = {} unless exception.is_a?(Hash)
-          rows << {
-            "classname" => file.empty? ? "rspec" : file, "file" => file, "line" => example["line_number"],
-            "name" => example["full_description"] || example["description"] || example["id"],
-            "status" => example["status"], "time" => example["run_time"] || example["time"],
-            "failure" => {"message" => exception["message"], "body" => Array(exception["backtrace"]).join("\n")}
-          }
-        end
-        rows
+      def check_output(output, paths)
+        return unless File.exist?(output) || File.symlink?(output)
+        raise ArgumentError, "expected a regular output file" unless File.file?(output)
+        raise ArgumentError, "output overlaps input" if paths.any? { |path| File.identical?(path, output) }
       end
 
       def render(name, cases, extension)
-        return xml(name, cases) if extension == "xml"
+        total_time = cases.inject(0.0) { |total, row| total + row["time"].to_f }
+        raise ArgumentError, "invalid suite duration" unless total_time.finite?
+        return xml(name, cases, total_time) if extension == "xml"
 
         rows = cases.map { |testcase| testcase.values_at(*HEADERS.take(6)) + [failure(testcase)["message"]] }
         (extension == "csv") ? Table.csv(HEADERS, rows) : Table.markdown(name, HEADERS, rows)
       end
 
-      def xml(name, cases)
+      def xml(name, cases, total_time)
         output = %(<?xml version="1.0" encoding="UTF-8"?>\n)
-        output << %(<testsuites name="#{Table.xml(name)}"><testsuite name="#{Table.xml(name)}" #{suite_stats(cases)}>\n)
+        output << %(<testsuites name="#{Table.xml(name)}"><testsuite name="#{Table.xml(name)}" #{suite_stats(cases, total_time)}>\n)
         cases.each { |testcase| output << testcase_xml(testcase) }
         output << "</testsuite></testsuites>\n"
       end
 
-      def suite_stats(cases)
+      def suite_stats(cases, total_time)
         counters = {"failed" => 0, "error" => 0, "skipped" => 0}
-        total_time = 0.0
         cases.each do |testcase|
           key = status(testcase)
           counters[key] += 1 if counters.key?(key)
-          total_time += testcase["time"].to_f
         end
         %(tests="#{cases.size}" failures="#{counters["failed"]}" errors="#{counters["error"]}" ) +
           %(skipped="#{counters["skipped"]}" time="#{format("%.6f", total_time)}")

@@ -29,6 +29,7 @@ require_relative "cli/tool_options"
 require_relative "cli/graph_command"
 require_relative "cli/mutation_command"
 require_relative "cli/quality_commands"
+require_relative "cli/property_command"
 
 module Polyrun
   class CLI
@@ -40,7 +41,7 @@ module Polyrun
 
     # Keep in sync with +dispatch_cli_command_subcommands+ (+when+ branches). Used for implicit path routing.
     DISPATCH_SUBCOMMAND_NAMES = %w[
-      graph mutate measure observe plan prepare merge-coverage merge-failures merge-spec-quality report-coverage report-junit report-timing report-spec-quality report-benchmark bench
+      graph mutate measure observe property plan prepare merge-coverage merge-failures merge-spec-quality report-coverage report-junit report-timing report-spec-quality report-benchmark bench
       env config merge-timing db:setup-template db:setup-shard db:clone-shards
       run-shards parallel-rspec parallel-minitest parallel-sus parallel-quick start build-paths init queue run-queue quick hook validate doctor
     ].freeze
@@ -78,6 +79,7 @@ module Polyrun
     include GraphCommand
     include MutationCommand
     include QualityCommands
+    include PropertyCommand
 
     def self.run(argv = ARGV)
       new.run(argv)
@@ -192,6 +194,8 @@ module Polyrun
         cmd_measure(argv)
       when "observe"
         cmd_observe(argv)
+      when "property"
+        cmd_property(argv)
       when "plan"
         cmd_plan(argv, config_path)
       when "prepare"

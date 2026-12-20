@@ -10,7 +10,7 @@ RSpec.describe Polyrun::Mutation::Subjects do
       path = File.join(root, "observed.json")
       trace = {"provenance" => "observed", "truncated" => false, "calls" => [{"subject" => "Account#save"}]}
       File.write(path, JSON.generate(trace))
-      expect(described_class.from_observation(path)).to eq(["Account#save"])
+      expect(expect_success { described_class.from_observation(path) }).to eq(["Account#save"])
       File.write(path, JSON.generate(trace.merge("truncated" => true)))
       expect { described_class.from_observation(path) }.to raise_error(ArgumentError, /truncated/)
       File.write(path, JSON.generate(trace.merge("calls" => [nil])))
@@ -37,7 +37,7 @@ RSpec.describe Polyrun::Mutation::Subjects do
       File.write(File.join(root, "lib/account.rb"), original)
       File.write(File.join(tree, "lib/account.rb"), original.gsub("old", "new"))
       File.write(File.join(root, ".polyrun/graph/plans/p123/meta.json"), JSON.generate("pre_hashes" => {"lib/account.rb" => Digest::SHA256.hexdigest(original)}))
-      expect(described_class.from_plan(root, "p123")).to eq(["Shop::Account#save", "Shop::Account.find"])
+      expect(expect_success { described_class.from_plan(root, "p123") }).to eq(["Shop::Account#save", "Shop::Account.find"])
     end
   end
 

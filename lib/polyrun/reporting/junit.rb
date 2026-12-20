@@ -1,5 +1,8 @@
+# frozen_string_literal: true
+
 require "cgi"
 require "json"
+require_relative "../error"
 
 module Polyrun
   module Reporting
@@ -14,64 +17,16 @@ module Polyrun
     module Junit
       module_function
 
-      def write_from_json_file(json_path, output_path:, format: "xml")
-        data = JSON.parse(File.read(json_path))
-        write_from_hash(data, output_path: output_path, format: format)
-      end
-
-      # Merge several RSpec JSON outputs (parallel shards) by concatenating +examples+.
-      def merge_rspec_json_files(paths, output_path:, format: "xml")
-        merged = {"examples" => []}
-        paths.each do |p|
-          data = JSON.parse(File.read(p))
-          merged["examples"].concat(data["examples"] || [])
-        end
-        merged["summary"] = {"summary_line" => "merged #{paths.size} RSpec JSON file(s)"}
-        write_from_hash(merged, output_path: output_path, format: format)
-      end
-
-      def write_from_hash(data, output_path:, format: "xml")
-        doc = parse_input(data)
-        body = render(doc, format: format)
-        File.write(output_path, body)
-        output_path
-      end
-
-      def parse_input(data)
-        raise Polyrun::Error, "JUnit input must be a Hash" unless data.is_a?(Hash)
-
-        if data["examples"].is_a?(Array)
-          from_rspec_json(data)
-        elsif data["testcases"].is_a?(Array)
-          from_polyrun_hash(data)
-        else
-          raise Polyrun::Error,
-            'JUnit input: expected top-level "examples" (RSpec JSON) or "testcases" (Polyrun schema)'
-        end
-      end
-
-      def from_rspec_json(data)
-        cases = []
-        data["examples"].each do |ex|
-          next unless ex.is_a?(Hash)
-
-          cases << junit_rspec_example_to_case(ex)
-        end
-
-        name = (data.dig("summary", "summary_line") || data["name"] || "RSpec").to_s
-        from_polyrun_hash("name" => name, "hostname" => hostname, "testcases" => cases)
-      end
-
       def junit_rspec_example_to_case(ex)
         status = (ex["status"] || "unknown").to_s
-        file = ex["file_path"].to_s.sub(%r{\A\./}, "")
+        file = ex["file_path"].to_s.delete_prefix("./")
         tc = {
           "classname" => file.empty? ? "rspec" : file,
           "name" => (ex["full_description"] || ex["description"] || ex["id"]).to_s,
-          "time" => (ex["run_time"] || ex["time"] || 0).to_f,
+          "time" => duration_seconds(ex.fetch("run_time", ex["time"])),
           "status" => status
         }
-        if status == "failed"
+        if status == "failed" || status == "error"
           tc["failure"] = junit_rspec_failure_hash(ex)
         end
         tc
@@ -80,20 +35,25 @@ module Polyrun
       def junit_rspec_failure_hash(ex)
         e = ex["exception"]
         if e.is_a?(Hash)
+          e = string_keys(e)
           {
             "message" => e["message"].to_s,
             "body" => Array(e["backtrace"]).join("\n")
           }
         else
-          {"message" => "failed", "body" => ex.inspect}
+          {"message" => ex["status"].to_s, "body" => ""}
         end
       end
 
       def from_polyrun_hash(data)
+        cases = Array(data["testcases"])
+        total = cases.sum { |row| (row["time"] || row[:time] || 0).to_f }
+        raise Polyrun::Error, "invalid suite duration" unless total.finite?
+
         {
           "name" => (data["name"] || data["testsuite_name"] || "tests").to_s,
           "hostname" => (data["hostname"] || hostname).to_s,
-          "testcases" => Array(data["testcases"])
+          "testcases" => cases
         }
       end
 
@@ -103,6 +63,23 @@ module Polyrun
       rescue
         "localhost"
       end
+
+      def string_keys(row)
+        return row unless row.any? { |key, _| !key.is_a?(String) }
+
+        normalized = row.transform_keys(&:to_s)
+        raise Polyrun::Error, "ambiguous JUnit fields" if normalized.size != row.size
+
+        normalized
+      end
+      private_class_method :string_keys
+
+      def status_counts(cases)
+        counts = Hash.new(0)
+        cases.each { |testcase| counts[status_of(testcase)] += 1 }
+        counts
+      end
+      private_class_method :status_counts
 
       def status_of(c)
         s = (c["status"] || c[:status] || "passed").to_s
@@ -116,11 +93,16 @@ module Polyrun
       end
 
       def esc(s)
-        CGI.escapeHTML(s.to_s)
+        value = s.to_s
+        invalid = /[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/
+        value = value.gsub(invalid, "�") if value.match?(invalid)
+        value.match?(/[<>&"']/) ? CGI.escapeHTML(value) : value
       end
     end
   end
 end
 
+require_relative "junit_input"
 require_relative "junit_emit"
 require_relative "junit_report"
+require_relative "junit_publication"

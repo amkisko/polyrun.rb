@@ -1,0 +1,4042 @@
+{
+  "started_at": "2026-12-19T20:48:02.848672+00:00",
+  "revision": "85f03750f377fd0b5fe9fff949f862a99cefecc4",
+  "machine": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [arm64-darwin24]",
+  "memory_probe_class": "process_lifetime",
+  "network": "not_in_scope",
+  "primary": "allocated_objects",
+  "headroom": 1.15,
+  "basis": "max, gate on medians",
+  "load": [
+    64,
+    256
+  ],
+  "iterations": [
+    {
+      "started_at": "2026-12-19T20:51:23.657567+00:00",
+      "hypothesis": "Reuse verified checkpoints after observing a distinct filesystem tick on the ledger",
+      "primary": "read_bytes",
+      "ratio": 0.1,
+      "control": [
+        {
+          "claim_us": 1370,
+          "ack_us": 1135,
+          "wall_us": 127249,
+          "cpu_us": 116831,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26836992,
+          "read_bytes": 570688
+        },
+        {
+          "claim_us": 1356,
+          "ack_us": 1170,
+          "wall_us": 129248,
+          "cpu_us": 121088,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26951680,
+          "read_bytes": 570688
+        },
+        {
+          "claim_us": 8619,
+          "ack_us": 4670,
+          "wall_us": 191564,
+          "cpu_us": 124550,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26673152,
+          "read_bytes": 570688
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1473,
+          "ack_us": 1298,
+          "wall_us": 150806,
+          "cpu_us": 125517,
+          "allocated_objects": 14208,
+          "storage_bytes": 44000,
+          "rss_bytes": 25853952,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1495,
+          "ack_us": 1274,
+          "wall_us": 145432,
+          "cpu_us": 117530,
+          "allocated_objects": 14208,
+          "storage_bytes": 44000,
+          "rss_bytes": 26050560,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1448,
+          "ack_us": 1167,
+          "wall_us": 135187,
+          "cpu_us": 119159,
+          "allocated_objects": 14208,
+          "storage_bytes": 44000,
+          "rss_bytes": 25919488,
+          "read_bytes": 17834
+        }
+      ],
+      "source": "d3fb1e6d2348196aae7d50a9fb9d4c1ba8440ad2822a4e084deaaf5d90a24440",
+      "limit": 57068,
+      "failures": [],
+      "finished_at": "2026-12-19T20:51:28.346931+00:00"
+    },
+    {
+      "started_at": "2026-12-19T20:51:54.092120+00:00",
+      "hypothesis": "Parse the verified JSON string lines together when applying resets",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1363,
+          "ack_us": 1109,
+          "wall_us": 119017,
+          "cpu_us": 110313,
+          "allocated_objects": 14208,
+          "storage_bytes": 44000,
+          "rss_bytes": 26017792,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1628,
+          "ack_us": 1233,
+          "wall_us": 132776,
+          "cpu_us": 122629,
+          "allocated_objects": 14208,
+          "storage_bytes": 44000,
+          "rss_bytes": 26148864,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1488,
+          "ack_us": 1223,
+          "wall_us": 131086,
+          "cpu_us": 119621,
+          "allocated_objects": 14208,
+          "storage_bytes": 44000,
+          "rss_bytes": 26476544,
+          "read_bytes": 17834
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1402,
+          "ack_us": 1206,
+          "wall_us": 134795,
+          "cpu_us": 115825,
+          "allocated_objects": 13207,
+          "storage_bytes": 44000,
+          "rss_bytes": 25952256,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1387,
+          "ack_us": 1153,
+          "wall_us": 128548,
+          "cpu_us": 120044,
+          "allocated_objects": 13207,
+          "storage_bytes": 44000,
+          "rss_bytes": 25853952,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1310,
+          "ack_us": 1082,
+          "wall_us": 119708,
+          "cpu_us": 111136,
+          "allocated_objects": 13207,
+          "storage_bytes": 44000,
+          "rss_bytes": 26165248,
+          "read_bytes": 17834
+        }
+      ],
+      "source": "c33a23bbbd0345e68584d9e409efff67e9c31d4e22a0f9a28984efaa4c14dbb6",
+      "limit": 14193,
+      "failures": [],
+      "finished_at": "2026-12-19T20:51:58.221539+00:00"
+    },
+    {
+      "started_at": "2026-12-19T20:51:58.305647+00:00",
+      "hypothesis": "Use immutable JSON strings for verified completion paths",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1532,
+          "ack_us": 1231,
+          "wall_us": 143208,
+          "cpu_us": 127545,
+          "allocated_objects": 13207,
+          "storage_bytes": 44000,
+          "rss_bytes": 26361856,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1594,
+          "ack_us": 1379,
+          "wall_us": 148773,
+          "cpu_us": 134192,
+          "allocated_objects": 13207,
+          "storage_bytes": 44000,
+          "rss_bytes": 25968640,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1372,
+          "ack_us": 1286,
+          "wall_us": 128570,
+          "cpu_us": 119121,
+          "allocated_objects": 13207,
+          "storage_bytes": 44000,
+          "rss_bytes": 26198016,
+          "read_bytes": 17834
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1446,
+          "ack_us": 1121,
+          "wall_us": 127056,
+          "cpu_us": 117252,
+          "allocated_objects": 12955,
+          "storage_bytes": 44000,
+          "rss_bytes": 25575424,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1713,
+          "ack_us": 1432,
+          "wall_us": 151943,
+          "cpu_us": 130699,
+          "allocated_objects": 12955,
+          "storage_bytes": 44000,
+          "rss_bytes": 25804800,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1446,
+          "ack_us": 1196,
+          "wall_us": 136564,
+          "cpu_us": 125646,
+          "allocated_objects": 12955,
+          "storage_bytes": 44000,
+          "rss_bytes": 26034176,
+          "read_bytes": 17834
+        }
+      ],
+      "source": "85a8789f0fa9ca243cada6080826549e8ce535e9b0b9cdc18d3df754e2f40595",
+      "limit": 13193,
+      "failures": [],
+      "finished_at": "2026-12-19T20:52:02.714967+00:00"
+    },
+    {
+      "started_at": "2026-12-19T20:52:02.824484+00:00",
+      "hypothesis": "Retain file status objects for identity comparison without stamp arrays",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1385,
+          "ack_us": 1111,
+          "wall_us": 130762,
+          "cpu_us": 122628,
+          "allocated_objects": 12955,
+          "storage_bytes": 44000,
+          "rss_bytes": 26214400,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1609,
+          "ack_us": 1302,
+          "wall_us": 135246,
+          "cpu_us": 125613,
+          "allocated_objects": 12955,
+          "storage_bytes": 44000,
+          "rss_bytes": 26230784,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1408,
+          "ack_us": 1143,
+          "wall_us": 127035,
+          "cpu_us": 119534,
+          "allocated_objects": 12955,
+          "storage_bytes": 44000,
+          "rss_bytes": 26296320,
+          "read_bytes": 17834
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1487,
+          "ack_us": 1178,
+          "wall_us": 132599,
+          "cpu_us": 122178,
+          "allocated_objects": 12827,
+          "storage_bytes": 44000,
+          "rss_bytes": 25853952,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1611,
+          "ack_us": 1300,
+          "wall_us": 149377,
+          "cpu_us": 140264,
+          "allocated_objects": 12827,
+          "storage_bytes": 44000,
+          "rss_bytes": 26083328,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1293,
+          "ack_us": 1083,
+          "wall_us": 125859,
+          "cpu_us": 116078,
+          "allocated_objects": 12827,
+          "storage_bytes": 44000,
+          "rss_bytes": 26198016,
+          "read_bytes": 17834
+        }
+      ],
+      "source": "eb51e1be7ccdb2f287826d0735f183a58e8b6bc569f920e12f623081a71624e9",
+      "limit": 12942,
+      "failures": [],
+      "finished_at": "2026-12-19T20:52:07.084288+00:00"
+    },
+    {
+      "started_at": "2026-12-19T20:52:07.164156+00:00",
+      "hypothesis": "Use one buffer for the checksum instead of an array of lines",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1355,
+          "ack_us": 1129,
+          "wall_us": 123170,
+          "cpu_us": 115360,
+          "allocated_objects": 12827,
+          "storage_bytes": 44000,
+          "rss_bytes": 26017792,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1401,
+          "ack_us": 1152,
+          "wall_us": 128097,
+          "cpu_us": 120384,
+          "allocated_objects": 12827,
+          "storage_bytes": 44000,
+          "rss_bytes": 26001408,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1466,
+          "ack_us": 1215,
+          "wall_us": 135210,
+          "cpu_us": 124660,
+          "allocated_objects": 12827,
+          "storage_bytes": 44000,
+          "rss_bytes": 26066944,
+          "read_bytes": 17834
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1292,
+          "ack_us": 1127,
+          "wall_us": 124291,
+          "cpu_us": 115715,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 25886720,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1424,
+          "ack_us": 1289,
+          "wall_us": 135849,
+          "cpu_us": 121896,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 25804800,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1478,
+          "ack_us": 1217,
+          "wall_us": 139965,
+          "cpu_us": 131680,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 26001408,
+          "read_bytes": 17834
+        }
+      ],
+      "source": "bb9c3943af37a1ecda569f9a8aaa00ee619ee8c7f4eccc7c05abcd400bb8a341",
+      "limit": 12814,
+      "failures": [],
+      "finished_at": "2026-12-19T20:52:11.418403+00:00"
+    },
+    {
+      "started_at": "2026-12-19T20:52:11.500894+00:00",
+      "hypothesis": "Use an explicit write per log line for the fresh append",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 2384,
+          "ack_us": 1504,
+          "wall_us": 149919,
+          "cpu_us": 132509,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 26132480,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1583,
+          "ack_us": 1179,
+          "wall_us": 138705,
+          "cpu_us": 124002,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 26017792,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1470,
+          "ack_us": 1178,
+          "wall_us": 131398,
+          "cpu_us": 122871,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 26017792,
+          "read_bytes": 17834
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1343,
+          "ack_us": 1157,
+          "wall_us": 128738,
+          "cpu_us": 121115,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 25870336,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1362,
+          "ack_us": 1211,
+          "wall_us": 131340,
+          "cpu_us": 122813,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 26099712,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1395,
+          "ack_us": 1174,
+          "wall_us": 125722,
+          "cpu_us": 117561,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 25772032,
+          "read_bytes": 17834
+        }
+      ],
+      "source": "aad60d642da907e20233aa3d26ea78ba34f4e4a2bd00c560f1f2235778d0d73e",
+      "limit": 12751,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T20:52:15.999431+00:00"
+    },
+    {
+      "started_at": "2026-12-19T20:52:16.040993+00:00",
+      "hypothesis": "Combine the chunk exhaustion check into one hash pass",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1438,
+          "ack_us": 1224,
+          "wall_us": 125898,
+          "cpu_us": 117020,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 26361856,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1839,
+          "ack_us": 1452,
+          "wall_us": 159294,
+          "cpu_us": 148314,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 26132480,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1870,
+          "ack_us": 1761,
+          "wall_us": 172324,
+          "cpu_us": 150517,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 26214400,
+          "read_bytes": 17834
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1457,
+          "ack_us": 1217,
+          "wall_us": 137460,
+          "cpu_us": 128237,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 26083328,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1675,
+          "ack_us": 1486,
+          "wall_us": 165655,
+          "cpu_us": 153412,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 25722880,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1315,
+          "ack_us": 1172,
+          "wall_us": 125163,
+          "cpu_us": 114654,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 25755648,
+          "read_bytes": 17834
+        }
+      ],
+      "source": "9913c5fc3c7d768e8a6086fc7bdc1f53f055df0fd67aee5215d36d086a2628db",
+      "limit": 12751,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T20:52:20.626109+00:00"
+    },
+    {
+      "started_at": "2026-12-19T20:52:20.667466+00:00",
+      "hypothesis": "Use a UTC clock for lease timestamps without local conversion",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1292,
+          "ack_us": 1127,
+          "wall_us": 124332,
+          "cpu_us": 116322,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 26492928,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1386,
+          "ack_us": 1136,
+          "wall_us": 127172,
+          "cpu_us": 119291,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 26411008,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1347,
+          "ack_us": 1148,
+          "wall_us": 122869,
+          "cpu_us": 114560,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 26394624,
+          "read_bytes": 17834
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1375,
+          "ack_us": 1272,
+          "wall_us": 130801,
+          "cpu_us": 121977,
+          "allocated_objects": 12828,
+          "storage_bytes": 44000,
+          "rss_bytes": 25821184,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1368,
+          "ack_us": 1172,
+          "wall_us": 128203,
+          "cpu_us": 118088,
+          "allocated_objects": 12828,
+          "storage_bytes": 44000,
+          "rss_bytes": 26083328,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1346,
+          "ack_us": 1100,
+          "wall_us": 120931,
+          "cpu_us": 113430,
+          "allocated_objects": 12828,
+          "storage_bytes": 44000,
+          "rss_bytes": 25755648,
+          "read_bytes": 17834
+        }
+      ],
+      "source": "84b550c9d7401b4d797e53db470e7dfdbb6d4541dd310bf9d87169e8346d93d0",
+      "limit": 12751,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T20:52:24.980095+00:00"
+    },
+    {
+      "started_at": "2026-12-19T20:52:25.019277+00:00",
+      "hypothesis": "Avoid allocating a temporary directory name per atomic replacement",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1396,
+          "ack_us": 1110,
+          "wall_us": 117884,
+          "cpu_us": 110382,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 26050560,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1502,
+          "ack_us": 1204,
+          "wall_us": 131567,
+          "cpu_us": 123007,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 26247168,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1414,
+          "ack_us": 1173,
+          "wall_us": 126882,
+          "cpu_us": 119105,
+          "allocated_objects": 12764,
+          "storage_bytes": 44000,
+          "rss_bytes": 26460160,
+          "read_bytes": 17834
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1273,
+          "ack_us": 1103,
+          "wall_us": 122547,
+          "cpu_us": 114148,
+          "allocated_objects": 12253,
+          "storage_bytes": 44000,
+          "rss_bytes": 25722880,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1282,
+          "ack_us": 1105,
+          "wall_us": 117644,
+          "cpu_us": 110022,
+          "allocated_objects": 12253,
+          "storage_bytes": 44000,
+          "rss_bytes": 25722880,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1306,
+          "ack_us": 1079,
+          "wall_us": 121395,
+          "cpu_us": 113793,
+          "allocated_objects": 12253,
+          "storage_bytes": 44000,
+          "rss_bytes": 25837568,
+          "read_bytes": 17834
+        }
+      ],
+      "source": "7ec3673a452e8b7952c099a424eff3acc716bb080703f015ef24169573d2b07d",
+      "limit": 12751,
+      "failures": [],
+      "finished_at": "2026-12-19T20:52:29.166468+00:00"
+    },
+    {
+      "started_at": "2026-12-19T20:52:29.257179+00:00",
+      "hypothesis": "Read immutable metadata values and duplicate only the top level",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1487,
+          "ack_us": 1277,
+          "wall_us": 135502,
+          "cpu_us": 125781,
+          "allocated_objects": 12253,
+          "storage_bytes": 44000,
+          "rss_bytes": 26198016,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1781,
+          "ack_us": 1446,
+          "wall_us": 176497,
+          "cpu_us": 163653,
+          "allocated_objects": 12253,
+          "storage_bytes": 44000,
+          "rss_bytes": 26148864,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1313,
+          "ack_us": 1223,
+          "wall_us": 127864,
+          "cpu_us": 119875,
+          "allocated_objects": 12253,
+          "storage_bytes": 44000,
+          "rss_bytes": 26066944,
+          "read_bytes": 17834
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1326,
+          "ack_us": 1108,
+          "wall_us": 123099,
+          "cpu_us": 115426,
+          "allocated_objects": 12254,
+          "storage_bytes": 44000,
+          "rss_bytes": 26017792,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1422,
+          "ack_us": 1211,
+          "wall_us": 138127,
+          "cpu_us": 129300,
+          "allocated_objects": 12254,
+          "storage_bytes": 44000,
+          "rss_bytes": 25853952,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1749,
+          "ack_us": 1326,
+          "wall_us": 149624,
+          "cpu_us": 139274,
+          "allocated_objects": 12254,
+          "storage_bytes": 44000,
+          "rss_bytes": 25886720,
+          "read_bytes": 17834
+        }
+      ],
+      "source": "e0bd6681e9e6d07fddee1867feaeb451bd5edb5ace4532572146132379273267",
+      "limit": 12240,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T20:52:33.788973+00:00"
+    },
+    {
+      "started_at": "2026-12-19T20:52:33.830015+00:00",
+      "hypothesis": "Use the file modification comparator to avoid materializing modification times",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1396,
+          "ack_us": 1091,
+          "wall_us": 122640,
+          "cpu_us": 114565,
+          "allocated_objects": 12253,
+          "storage_bytes": 44000,
+          "rss_bytes": 26116096,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1498,
+          "ack_us": 1131,
+          "wall_us": 124744,
+          "cpu_us": 116556,
+          "allocated_objects": 12253,
+          "storage_bytes": 44000,
+          "rss_bytes": 25870336,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1518,
+          "ack_us": 1247,
+          "wall_us": 129778,
+          "cpu_us": 121219,
+          "allocated_objects": 12253,
+          "storage_bytes": 44000,
+          "rss_bytes": 26279936,
+          "read_bytes": 17834
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1437,
+          "ack_us": 1141,
+          "wall_us": 131176,
+          "cpu_us": 122973,
+          "allocated_objects": 12005,
+          "storage_bytes": 44000,
+          "rss_bytes": 26050560,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1486,
+          "ack_us": 1476,
+          "wall_us": 137389,
+          "cpu_us": 124385,
+          "allocated_objects": 12005,
+          "storage_bytes": 44000,
+          "rss_bytes": 25919488,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1385,
+          "ack_us": 1176,
+          "wall_us": 126029,
+          "cpu_us": 118041,
+          "allocated_objects": 12005,
+          "storage_bytes": 44000,
+          "rss_bytes": 25870336,
+          "read_bytes": 17834
+        }
+      ],
+      "source": "56405e284d54e053dc5ae8834f84d76342b92193a9975953009fb6442550f7a1",
+      "limit": 12240,
+      "failures": [],
+      "finished_at": "2026-12-19T20:52:38.176363+00:00"
+    },
+    {
+      "started_at": "2026-12-19T20:52:49.631665+00:00",
+      "hypothesis": "Pass the actual parent of each chunk to the directory sync instead of prefix detection",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1433,
+          "ack_us": 1091,
+          "wall_us": 119739,
+          "cpu_us": 111402,
+          "allocated_objects": 12005,
+          "storage_bytes": 44000,
+          "rss_bytes": 25935872,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1563,
+          "ack_us": 1339,
+          "wall_us": 129390,
+          "cpu_us": 118797,
+          "allocated_objects": 12005,
+          "storage_bytes": 44000,
+          "rss_bytes": 26066944,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1320,
+          "ack_us": 1088,
+          "wall_us": 119758,
+          "cpu_us": 112309,
+          "allocated_objects": 12005,
+          "storage_bytes": 44000,
+          "rss_bytes": 25919488,
+          "read_bytes": 17834
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1301,
+          "ack_us": 1158,
+          "wall_us": 119892,
+          "cpu_us": 111868,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "rss_bytes": 25640960,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1639,
+          "ack_us": 1255,
+          "wall_us": 131447,
+          "cpu_us": 120963,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "rss_bytes": 25853952,
+          "read_bytes": 17834
+        },
+        {
+          "claim_us": 1443,
+          "ack_us": 1184,
+          "wall_us": 127757,
+          "cpu_us": 119462,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "rss_bytes": 25706496,
+          "read_bytes": 17834
+        }
+      ],
+      "source": "f1b72ae2602e451542b4db0fd5269890a511e6b7cb8db26dd1651d7557f3ebd5",
+      "limit": 11992,
+      "failures": [],
+      "finished_at": "2026-12-19T20:52:53.847772+00:00"
+    }
+  ],
+  "source": "01dea9ba4a7aedbaf5dac5f52880e0020d30118f49bdecb8cc62e20d45c50e15",
+  "stage_calibration": {
+    "calibration": [
+      19,
+      119,
+      219,
+      319
+    ],
+    "direct": {
+      "size": 64,
+      "batch": 4,
+      "reopen": false,
+      "stages": {
+        "read": {
+          "calls": 111,
+          "total_ns": 3013000,
+          "p95_ns": 58000
+        },
+        "decode": {
+          "calls": 140,
+          "total_ns": 311000,
+          "p95_ns": 8000
+        },
+        "encode": {
+          "calls": 268,
+          "total_ns": 311000,
+          "p95_ns": 4000
+        },
+        "sync": {
+          "calls": 305,
+          "total_ns": 10452000,
+          "p95_ns": 111000
+        }
+      },
+      "wall_ns": 47696000,
+      "files": {
+        "path_attempts.json": 24592,
+        "done.jsonl": 10560
+      },
+      "read_bytes": 35152,
+      "digest": "d2be70bbb705a25a8c3c86718c34c150ecaa0a1f75e48ed920685f08b9cab8d3"
+    }
+  },
+  "calibration": {
+    "calibration": {
+      "claim_us": 19,
+      "ack_us": 119
+    },
+    "direct": {
+      "claim_us": 2042,
+      "ack_us": 1451,
+      "wall_us": 40665,
+      "cpu_us": 37195,
+      "allocated_objects": 3314,
+      "storage_bytes": 11272,
+      "digest": "d2be70bbb705a25a8c3c86718c34c150ecaa0a1f75e48ed920685f08b9cab8d3"
+    },
+    "rss_bytes": 23330816
+  },
+  "baseline": [
+    {
+      "claim_us": 1660,
+      "ack_us": 1477,
+      "wall_us": 34782,
+      "cpu_us": 32492,
+      "allocated_objects": 3314,
+      "storage_bytes": 11272,
+      "digest": "d2be70bbb705a25a8c3c86718c34c150ecaa0a1f75e48ed920685f08b9cab8d3",
+      "rss_bytes": 23019520,
+      "read_bytes": 35152
+    },
+    {
+      "claim_us": 1424,
+      "ack_us": 1284,
+      "wall_us": 33285,
+      "cpu_us": 31170,
+      "allocated_objects": 3314,
+      "storage_bytes": 11272,
+      "digest": "d2be70bbb705a25a8c3c86718c34c150ecaa0a1f75e48ed920685f08b9cab8d3",
+      "rss_bytes": 23216128,
+      "read_bytes": 35152
+    },
+    {
+      "claim_us": 1985,
+      "ack_us": 1552,
+      "wall_us": 38840,
+      "cpu_us": 35786,
+      "allocated_objects": 3314,
+      "storage_bytes": 11272,
+      "digest": "d2be70bbb705a25a8c3c86718c34c150ecaa0a1f75e48ed920685f08b9cab8d3",
+      "rss_bytes": 23232512,
+      "read_bytes": 35152
+    }
+  ],
+  "stress": [
+    {
+      "claim_us": 1398,
+      "ack_us": 1170,
+      "wall_us": 135125,
+      "cpu_us": 126332,
+      "allocated_objects": 13330,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26787840,
+      "read_bytes": 570688
+    },
+    {
+      "claim_us": 2768,
+      "ack_us": 2170,
+      "wall_us": 184008,
+      "cpu_us": 135736,
+      "allocated_objects": 13330,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26804224,
+      "read_bytes": 570688
+    },
+    {
+      "claim_us": 1620,
+      "ack_us": 1311,
+      "wall_us": 143115,
+      "cpu_us": 128940,
+      "allocated_objects": 13330,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26722304,
+      "read_bytes": 570688
+    },
+    {
+      "claim_us": 1465,
+      "ack_us": 1214,
+      "wall_us": 138281,
+      "cpu_us": 129863,
+      "allocated_objects": 13330,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26476544,
+      "read_bytes": 570688
+    },
+    {
+      "claim_us": 1702,
+      "ack_us": 1617,
+      "wall_us": 148216,
+      "cpu_us": 129212,
+      "allocated_objects": 13330,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26460160,
+      "read_bytes": 570688
+    }
+  ],
+  "ceilings": {
+    "claim_us": 3183,
+    "ack_us": 2496,
+    "wall_us": 211609,
+    "cpu_us": 156096,
+    "allocated_objects": 11992,
+    "storage_bytes": 50600,
+    "rss_bytes": 30824858,
+    "read_bytes": 57068
+  },
+  "finished_at": "2026-12-19T20:55:33.684052+00:00",
+  "integrated": [
+    {
+      "claim_us": 1318,
+      "ack_us": 1117,
+      "wall_us": 118292,
+      "cpu_us": 110236,
+      "allocated_objects": 11557,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 25673728,
+      "read_bytes": 17834
+    },
+    {
+      "claim_us": 1411,
+      "ack_us": 1156,
+      "wall_us": 129524,
+      "cpu_us": 121280,
+      "allocated_objects": 11557,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 25706496,
+      "read_bytes": 17834
+    },
+    {
+      "claim_us": 1706,
+      "ack_us": 1474,
+      "wall_us": 150197,
+      "cpu_us": 137579,
+      "allocated_objects": 11557,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 25624576,
+      "read_bytes": 17834
+    },
+    {
+      "claim_us": 1342,
+      "ack_us": 1114,
+      "wall_us": 124588,
+      "cpu_us": 116994,
+      "allocated_objects": 11557,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 25903104,
+      "read_bytes": 17834
+    },
+    {
+      "claim_us": 1243,
+      "ack_us": 1065,
+      "wall_us": 117667,
+      "cpu_us": 110106,
+      "allocated_objects": 11557,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 25772032,
+      "read_bytes": 17834
+    }
+  ],
+  "production": "f4a4d9b93e6bea932800aaa35b812c637c5420da3935572c60ee19ef856fe43a",
+  "failures": [],
+  "gate": {
+    "size": 256,
+    "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+    "allocated_objects": 11992,
+    "read_bytes": 57068
+  },
+  "original": "2c397cd443d0f090aca6821d700bd4f73bdcd8b1f961883d409f06bb31e3dad4",
+  "comparisons": [
+    {
+      "size": 256,
+      "batch": 4,
+      "mode": "profile",
+      "before": [
+        {
+          "size": 256,
+          "batch": 4,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 447,
+              "total_ns": 8734000,
+              "p95_ns": 28000
+            },
+            "decode": {
+              "calls": 572,
+              "total_ns": 1118000,
+              "p95_ns": 10000
+            },
+            "encode": {
+              "calls": 1084,
+              "total_ns": 1114000,
+              "p95_ns": 4000
+            },
+            "sync": {
+              "calls": 1217,
+              "total_ns": 20514000,
+              "p95_ns": 40000
+            }
+          },
+          "wall_ns": 124870000,
+          "files": {
+            "path_attempts.json": 393280,
+            "done.jsonl": 177408
+          },
+          "read_bytes": 570688,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "size": 256,
+          "batch": 4,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 447,
+              "total_ns": 8673000,
+              "p95_ns": 29000
+            },
+            "decode": {
+              "calls": 572,
+              "total_ns": 1164000,
+              "p95_ns": 10000
+            },
+            "encode": {
+              "calls": 1084,
+              "total_ns": 1024000,
+              "p95_ns": 4000
+            },
+            "sync": {
+              "calls": 1217,
+              "total_ns": 20983000,
+              "p95_ns": 40000
+            }
+          },
+          "wall_ns": 125842000,
+          "files": {
+            "path_attempts.json": 393280,
+            "done.jsonl": 177408
+          },
+          "read_bytes": 570688,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "size": 256,
+          "batch": 4,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 447,
+              "total_ns": 8686000,
+              "p95_ns": 30000
+            },
+            "decode": {
+              "calls": 572,
+              "total_ns": 1159000,
+              "p95_ns": 10000
+            },
+            "encode": {
+              "calls": 1084,
+              "total_ns": 1067000,
+              "p95_ns": 4000
+            },
+            "sync": {
+              "calls": 1217,
+              "total_ns": 20917000,
+              "p95_ns": 41000
+            }
+          },
+          "wall_ns": 125280000,
+          "files": {
+            "path_attempts.json": 393280,
+            "done.jsonl": 177408
+          },
+          "read_bytes": 570688,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      ],
+      "after": [
+        {
+          "size": 256,
+          "batch": 4,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 323,
+              "total_ns": 6714000,
+              "p95_ns": 32000
+            },
+            "decode": {
+              "calls": 321,
+              "total_ns": 1015000,
+              "p95_ns": 13000
+            },
+            "encode": {
+              "calls": 1084,
+              "total_ns": 930000,
+              "p95_ns": 4000
+            },
+            "sync": {
+              "calls": 1217,
+              "total_ns": 20546000,
+              "p95_ns": 41000
+            }
+          },
+          "wall_ns": 125432000,
+          "files": {
+            "path_attempts.json": 12290,
+            "done.jsonl": 5544
+          },
+          "read_bytes": 17834,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "size": 256,
+          "batch": 4,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 323,
+              "total_ns": 6333000,
+              "p95_ns": 31000
+            },
+            "decode": {
+              "calls": 321,
+              "total_ns": 1149000,
+              "p95_ns": 16000
+            },
+            "encode": {
+              "calls": 1084,
+              "total_ns": 1031000,
+              "p95_ns": 4000
+            },
+            "sync": {
+              "calls": 1217,
+              "total_ns": 21399000,
+              "p95_ns": 41000
+            }
+          },
+          "wall_ns": 124759000,
+          "files": {
+            "path_attempts.json": 12290,
+            "done.jsonl": 5544
+          },
+          "read_bytes": 17834,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "size": 256,
+          "batch": 4,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 323,
+              "total_ns": 6647000,
+              "p95_ns": 32000
+            },
+            "decode": {
+              "calls": 321,
+              "total_ns": 1168000,
+              "p95_ns": 15000
+            },
+            "encode": {
+              "calls": 1084,
+              "total_ns": 1004000,
+              "p95_ns": 4000
+            },
+            "sync": {
+              "calls": 1217,
+              "total_ns": 21771000,
+              "p95_ns": 43000
+            }
+          },
+          "wall_ns": 128074000,
+          "files": {
+            "path_attempts.json": 12290,
+            "done.jsonl": 5544
+          },
+          "read_bytes": 17834,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      ]
+    },
+    {
+      "size": 512,
+      "batch": 16,
+      "mode": "profile",
+      "before": [
+        {
+          "size": 512,
+          "batch": 16,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 224,
+              "total_ns": 5606000,
+              "p95_ns": 40000
+            },
+            "decode": {
+              "calls": 657,
+              "total_ns": 1315000,
+              "p95_ns": 8000
+            },
+            "encode": {
+              "calls": 1296,
+              "total_ns": 1153000,
+              "p95_ns": 4000
+            },
+            "sync": {
+              "calls": 610,
+              "total_ns": 15201000,
+              "p95_ns": 69000
+            }
+          },
+          "wall_ns": 87096000,
+          "files": {
+            "path_attempts.json": 393248,
+            "done.jsonl": 174592
+          },
+          "read_bytes": 567840,
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+        },
+        {
+          "size": 512,
+          "batch": 16,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 224,
+              "total_ns": 4431000,
+              "p95_ns": 29000
+            },
+            "decode": {
+              "calls": 657,
+              "total_ns": 901000,
+              "p95_ns": 5000
+            },
+            "encode": {
+              "calls": 1296,
+              "total_ns": 823000,
+              "p95_ns": 3000
+            },
+            "sync": {
+              "calls": 610,
+              "total_ns": 9884000,
+              "p95_ns": 38000
+            }
+          },
+          "wall_ns": 62708000,
+          "files": {
+            "path_attempts.json": 393248,
+            "done.jsonl": 174592
+          },
+          "read_bytes": 567840,
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+        },
+        {
+          "size": 512,
+          "batch": 16,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 224,
+              "total_ns": 4253000,
+              "p95_ns": 27000
+            },
+            "decode": {
+              "calls": 657,
+              "total_ns": 876000,
+              "p95_ns": 4000
+            },
+            "encode": {
+              "calls": 1296,
+              "total_ns": 779000,
+              "p95_ns": 2000
+            },
+            "sync": {
+              "calls": 610,
+              "total_ns": 9856000,
+              "p95_ns": 38000
+            }
+          },
+          "wall_ns": 63152000,
+          "files": {
+            "path_attempts.json": 393248,
+            "done.jsonl": 174592
+          },
+          "read_bytes": 567840,
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+        }
+      ],
+      "after": [
+        {
+          "size": 512,
+          "batch": 16,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 164,
+              "total_ns": 3670000,
+              "p95_ns": 32000
+            },
+            "decode": {
+              "calls": 162,
+              "total_ns": 1152000,
+              "p95_ns": 36000
+            },
+            "encode": {
+              "calls": 1296,
+              "total_ns": 1072000,
+              "p95_ns": 4000
+            },
+            "sync": {
+              "calls": 610,
+              "total_ns": 12600000,
+              "p95_ns": 53000
+            }
+          },
+          "wall_ns": 118054000,
+          "files": {
+            "path_attempts.json": 24578,
+            "done.jsonl": 10912
+          },
+          "read_bytes": 35490,
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+        },
+        {
+          "size": 512,
+          "batch": 16,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 164,
+              "total_ns": 3591000,
+              "p95_ns": 32000
+            },
+            "decode": {
+              "calls": 162,
+              "total_ns": 1041000,
+              "p95_ns": 29000
+            },
+            "encode": {
+              "calls": 1296,
+              "total_ns": 873000,
+              "p95_ns": 3000
+            },
+            "sync": {
+              "calls": 610,
+              "total_ns": 17286000,
+              "p95_ns": 44000
+            }
+          },
+          "wall_ns": 77592000,
+          "files": {
+            "path_attempts.json": 24578,
+            "done.jsonl": 10912
+          },
+          "read_bytes": 35490,
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+        },
+        {
+          "size": 512,
+          "batch": 16,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 164,
+              "total_ns": 3301000,
+              "p95_ns": 30000
+            },
+            "decode": {
+              "calls": 162,
+              "total_ns": 826000,
+              "p95_ns": 26000
+            },
+            "encode": {
+              "calls": 1296,
+              "total_ns": 834000,
+              "p95_ns": 2000
+            },
+            "sync": {
+              "calls": 610,
+              "total_ns": 10727000,
+              "p95_ns": 44000
+            }
+          },
+          "wall_ns": 65379000,
+          "files": {
+            "path_attempts.json": 24578,
+            "done.jsonl": 10912
+          },
+          "read_bytes": 35490,
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+        }
+      ]
+    },
+    {
+      "size": 1024,
+      "batch": 16,
+      "mode": "profile",
+      "before": [
+        {
+          "size": 1024,
+          "batch": 16,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 449,
+              "total_ns": 9639000,
+              "p95_ns": 34000
+            },
+            "decode": {
+              "calls": 1330,
+              "total_ns": 3277000,
+              "p95_ns": 9000
+            },
+            "encode": {
+              "calls": 2608,
+              "total_ns": 2648000,
+              "p95_ns": 3000
+            },
+            "sync": {
+              "calls": 1219,
+              "total_ns": 21960000,
+              "p95_ns": 46000
+            }
+          },
+          "wall_ns": 138338000,
+          "files": {
+            "path_attempts.json": 1572928,
+            "done.jsonl": 709632
+          },
+          "read_bytes": 2282560,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        {
+          "size": 1024,
+          "batch": 16,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 449,
+              "total_ns": 9848000,
+              "p95_ns": 34000
+            },
+            "decode": {
+              "calls": 1330,
+              "total_ns": 3460000,
+              "p95_ns": 7000
+            },
+            "encode": {
+              "calls": 2608,
+              "total_ns": 1699000,
+              "p95_ns": 3000
+            },
+            "sync": {
+              "calls": 1219,
+              "total_ns": 22546000,
+              "p95_ns": 47000
+            }
+          },
+          "wall_ns": 137630000,
+          "files": {
+            "path_attempts.json": 1572928,
+            "done.jsonl": 709632
+          },
+          "read_bytes": 2282560,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        {
+          "size": 1024,
+          "batch": 16,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 449,
+              "total_ns": 9753000,
+              "p95_ns": 33000
+            },
+            "decode": {
+              "calls": 1330,
+              "total_ns": 2023000,
+              "p95_ns": 6000
+            },
+            "encode": {
+              "calls": 2608,
+              "total_ns": 1785000,
+              "p95_ns": 3000
+            },
+            "sync": {
+              "calls": 1219,
+              "total_ns": 21928000,
+              "p95_ns": 44000
+            }
+          },
+          "wall_ns": 134060000,
+          "files": {
+            "path_attempts.json": 1572928,
+            "done.jsonl": 709632
+          },
+          "read_bytes": 2282560,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        }
+      ],
+      "after": [
+        {
+          "size": 1024,
+          "batch": 16,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 325,
+              "total_ns": 7075000,
+              "p95_ns": 31000
+            },
+            "decode": {
+              "calls": 323,
+              "total_ns": 2841000,
+              "p95_ns": 26000
+            },
+            "encode": {
+              "calls": 2608,
+              "total_ns": 1624000,
+              "p95_ns": 2000
+            },
+            "sync": {
+              "calls": 1219,
+              "total_ns": 21959000,
+              "p95_ns": 44000
+            }
+          },
+          "wall_ns": 136792000,
+          "files": {
+            "path_attempts.json": 49154,
+            "done.jsonl": 22176
+          },
+          "read_bytes": 71330,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        {
+          "size": 1024,
+          "batch": 16,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 325,
+              "total_ns": 7340000,
+              "p95_ns": 33000
+            },
+            "decode": {
+              "calls": 323,
+              "total_ns": 2206000,
+              "p95_ns": 27000
+            },
+            "encode": {
+              "calls": 2608,
+              "total_ns": 3042000,
+              "p95_ns": 3000
+            },
+            "sync": {
+              "calls": 1219,
+              "total_ns": 31166000,
+              "p95_ns": 48000
+            }
+          },
+          "wall_ns": 151297000,
+          "files": {
+            "path_attempts.json": 49154,
+            "done.jsonl": 22176
+          },
+          "read_bytes": 71330,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        {
+          "size": 1024,
+          "batch": 16,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 325,
+              "total_ns": 7076000,
+              "p95_ns": 35000
+            },
+            "decode": {
+              "calls": 323,
+              "total_ns": 1803000,
+              "p95_ns": 28000
+            },
+            "encode": {
+              "calls": 2608,
+              "total_ns": 2889000,
+              "p95_ns": 3000
+            },
+            "sync": {
+              "calls": 1219,
+              "total_ns": 22754000,
+              "p95_ns": 47000
+            }
+          },
+          "wall_ns": 142327000,
+          "files": {
+            "path_attempts.json": 49154,
+            "done.jsonl": 22176
+          },
+          "read_bytes": 71330,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        }
+      ]
+    },
+    {
+      "size": 256,
+      "batch": 4,
+      "mode": "reopen",
+      "before": [
+        {
+          "size": 256,
+          "batch": 4,
+          "reopen": true,
+          "stages": {
+            "read": {
+              "calls": 447,
+              "total_ns": 8483000,
+              "p95_ns": 28000
+            },
+            "decode": {
+              "calls": 636,
+              "total_ns": 2444000,
+              "p95_ns": 21000
+            },
+            "encode": {
+              "calls": 1084,
+              "total_ns": 1116000,
+              "p95_ns": 4000
+            },
+            "sync": {
+              "calls": 1217,
+              "total_ns": 19830000,
+              "p95_ns": 39000
+            }
+          },
+          "wall_ns": 126849000,
+          "files": {
+            "path_attempts.json": 393280,
+            "done.jsonl": 177408
+          },
+          "read_bytes": 570688,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "size": 256,
+          "batch": 4,
+          "reopen": true,
+          "stages": {
+            "read": {
+              "calls": 447,
+              "total_ns": 8682000,
+              "p95_ns": 30000
+            },
+            "decode": {
+              "calls": 636,
+              "total_ns": 2485000,
+              "p95_ns": 20000
+            },
+            "encode": {
+              "calls": 1084,
+              "total_ns": 997000,
+              "p95_ns": 4000
+            },
+            "sync": {
+              "calls": 1217,
+              "total_ns": 19670000,
+              "p95_ns": 39000
+            }
+          },
+          "wall_ns": 126353000,
+          "files": {
+            "path_attempts.json": 393280,
+            "done.jsonl": 177408
+          },
+          "read_bytes": 570688,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "size": 256,
+          "batch": 4,
+          "reopen": true,
+          "stages": {
+            "read": {
+              "calls": 447,
+              "total_ns": 8937000,
+              "p95_ns": 29000
+            },
+            "decode": {
+              "calls": 636,
+              "total_ns": 2557000,
+              "p95_ns": 21000
+            },
+            "encode": {
+              "calls": 1084,
+              "total_ns": 1094000,
+              "p95_ns": 4000
+            },
+            "sync": {
+              "calls": 1217,
+              "total_ns": 20107000,
+              "p95_ns": 39000
+            }
+          },
+          "wall_ns": 126690000,
+          "files": {
+            "path_attempts.json": 393280,
+            "done.jsonl": 177408
+          },
+          "read_bytes": 570688,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      ],
+      "after": [
+        {
+          "size": 256,
+          "batch": 4,
+          "reopen": true,
+          "stages": {
+            "read": {
+              "calls": 447,
+              "total_ns": 8704000,
+              "p95_ns": 28000
+            },
+            "decode": {
+              "calls": 385,
+              "total_ns": 2472000,
+              "p95_ns": 23000
+            },
+            "encode": {
+              "calls": 1084,
+              "total_ns": 1227000,
+              "p95_ns": 5000
+            },
+            "sync": {
+              "calls": 1217,
+              "total_ns": 20599000,
+              "p95_ns": 40000
+            }
+          },
+          "wall_ns": 129044000,
+          "files": {
+            "path_attempts.json": 393280,
+            "done.jsonl": 177408
+          },
+          "read_bytes": 570688,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "size": 256,
+          "batch": 4,
+          "reopen": true,
+          "stages": {
+            "read": {
+              "calls": 447,
+              "total_ns": 9310000,
+              "p95_ns": 31000
+            },
+            "decode": {
+              "calls": 385,
+              "total_ns": 2483000,
+              "p95_ns": 23000
+            },
+            "encode": {
+              "calls": 1084,
+              "total_ns": 989000,
+              "p95_ns": 4000
+            },
+            "sync": {
+              "calls": 1217,
+              "total_ns": 21328000,
+              "p95_ns": 42000
+            }
+          },
+          "wall_ns": 135370000,
+          "files": {
+            "path_attempts.json": 393280,
+            "done.jsonl": 177408
+          },
+          "read_bytes": 570688,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "size": 256,
+          "batch": 4,
+          "reopen": true,
+          "stages": {
+            "read": {
+              "calls": 447,
+              "total_ns": 9495000,
+              "p95_ns": 31000
+            },
+            "decode": {
+              "calls": 385,
+              "total_ns": 2662000,
+              "p95_ns": 24000
+            },
+            "encode": {
+              "calls": 1084,
+              "total_ns": 1122000,
+              "p95_ns": 4000
+            },
+            "sync": {
+              "calls": 1217,
+              "total_ns": 21659000,
+              "p95_ns": 43000
+            }
+          },
+          "wall_ns": 137047000,
+          "files": {
+            "path_attempts.json": 393280,
+            "done.jsonl": 177408
+          },
+          "read_bytes": 570688,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      ]
+    },
+    {
+      "size": 1024,
+      "batch": 1,
+      "mode": "profile",
+      "before": [
+        {
+          "size": 1024,
+          "batch": 1,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 7167,
+              "total_ns": 151860000,
+              "p95_ns": 32000
+            },
+            "decode": {
+              "calls": 6143,
+              "total_ns": 24516000,
+              "p95_ns": 22000
+            },
+            "encode": {
+              "calls": 11261,
+              "total_ns": 16721000,
+              "p95_ns": 7000
+            },
+            "sync": {
+              "calls": 19455,
+              "total_ns": 331233000,
+              "p95_ns": 40000
+            }
+          },
+          "wall_ns": 2101753000,
+          "files": {
+            "path_attempts.json": 25166848,
+            "done.jsonl": 11523072
+          },
+          "read_bytes": 36689920,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        {
+          "size": 1024,
+          "batch": 1,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 7167,
+              "total_ns": 148142000,
+              "p95_ns": 31000
+            },
+            "decode": {
+              "calls": 6143,
+              "total_ns": 23396000,
+              "p95_ns": 20000
+            },
+            "encode": {
+              "calls": 11261,
+              "total_ns": 16306000,
+              "p95_ns": 7000
+            },
+            "sync": {
+              "calls": 19455,
+              "total_ns": 332018000,
+              "p95_ns": 40000
+            }
+          },
+          "wall_ns": 2089150000,
+          "files": {
+            "path_attempts.json": 25166848,
+            "done.jsonl": 11523072
+          },
+          "read_bytes": 36689920,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        {
+          "size": 1024,
+          "batch": 1,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 7167,
+              "total_ns": 147822000,
+              "p95_ns": 30000
+            },
+            "decode": {
+              "calls": 6143,
+              "total_ns": 21094000,
+              "p95_ns": 19000
+            },
+            "encode": {
+              "calls": 11261,
+              "total_ns": 15476000,
+              "p95_ns": 6000
+            },
+            "sync": {
+              "calls": 19455,
+              "total_ns": 323582000,
+              "p95_ns": 35000
+            }
+          },
+          "wall_ns": 2024709000,
+          "files": {
+            "path_attempts.json": 25166848,
+            "done.jsonl": 11523072
+          },
+          "read_bytes": 36689920,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        }
+      ],
+      "after": [
+        {
+          "size": 1024,
+          "batch": 1,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 5123,
+              "total_ns": 112390000,
+              "p95_ns": 33000
+            },
+            "decode": {
+              "calls": 5121,
+              "total_ns": 23565000,
+              "p95_ns": 25000
+            },
+            "encode": {
+              "calls": 11261,
+              "total_ns": 17012000,
+              "p95_ns": 7000
+            },
+            "sync": {
+              "calls": 19455,
+              "total_ns": 338585000,
+              "p95_ns": 40000
+            }
+          },
+          "wall_ns": 2096215000,
+          "files": {
+            "path_attempts.json": 49154,
+            "done.jsonl": 22506
+          },
+          "read_bytes": 71660,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        {
+          "size": 1024,
+          "batch": 1,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 5123,
+              "total_ns": 107768000,
+              "p95_ns": 32000
+            },
+            "decode": {
+              "calls": 5121,
+              "total_ns": 24387000,
+              "p95_ns": 24000
+            },
+            "encode": {
+              "calls": 11261,
+              "total_ns": 16968000,
+              "p95_ns": 7000
+            },
+            "sync": {
+              "calls": 19455,
+              "total_ns": 373696000,
+              "p95_ns": 44000
+            }
+          },
+          "wall_ns": 2137222000,
+          "files": {
+            "path_attempts.json": 49154,
+            "done.jsonl": 22506
+          },
+          "read_bytes": 71660,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        {
+          "size": 1024,
+          "batch": 1,
+          "reopen": false,
+          "stages": {
+            "read": {
+              "calls": 5123,
+              "total_ns": 109872000,
+              "p95_ns": 31000
+            },
+            "decode": {
+              "calls": 5121,
+              "total_ns": 24735000,
+              "p95_ns": 25000
+            },
+            "encode": {
+              "calls": 11261,
+              "total_ns": 17981000,
+              "p95_ns": 7000
+            },
+            "sync": {
+              "calls": 19455,
+              "total_ns": 373479000,
+              "p95_ns": 43000
+            }
+          },
+          "wall_ns": 2158067000,
+          "files": {
+            "path_attempts.json": 49154,
+            "done.jsonl": 22506
+          },
+          "read_bytes": 71660,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        }
+      ]
+    }
+  ],
+  "timings": [
+    {
+      "size": 256,
+      "batch": 4,
+      "before": [
+        {
+          "claim_us": 1388,
+          "ack_us": 1115,
+          "wall_us": 123508,
+          "cpu_us": 115567,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 1421,
+          "ack_us": 1210,
+          "wall_us": 131325,
+          "cpu_us": 121533,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 1302,
+          "ack_us": 1110,
+          "wall_us": 118587,
+          "cpu_us": 110167,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 2914,
+          "ack_us": 2212,
+          "wall_us": 191246,
+          "cpu_us": 153113,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 1455,
+          "ack_us": 1258,
+          "wall_us": 134652,
+          "cpu_us": 123168,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 1358,
+          "ack_us": 1092,
+          "wall_us": 128447,
+          "cpu_us": 112115,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 1412,
+          "ack_us": 1215,
+          "wall_us": 127991,
+          "cpu_us": 119124,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      ],
+      "after": [
+        {
+          "claim_us": 1237,
+          "ack_us": 1078,
+          "wall_us": 120549,
+          "cpu_us": 113303,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 1441,
+          "ack_us": 1260,
+          "wall_us": 136944,
+          "cpu_us": 126842,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 1605,
+          "ack_us": 1346,
+          "wall_us": 136111,
+          "cpu_us": 124913,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 1333,
+          "ack_us": 1112,
+          "wall_us": 121980,
+          "cpu_us": 113229,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 1552,
+          "ack_us": 1150,
+          "wall_us": 131590,
+          "cpu_us": 119399,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 1223,
+          "ack_us": 1076,
+          "wall_us": 116737,
+          "cpu_us": 109147,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 1458,
+          "ack_us": 1227,
+          "wall_us": 129705,
+          "cpu_us": 120881,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      ]
+    },
+    {
+      "size": 1024,
+      "batch": 16,
+      "before": [
+        {
+          "claim_us": 1448,
+          "ack_us": 1540,
+          "wall_us": 138038,
+          "cpu_us": 122545,
+          "allocated_objects": 20217,
+          "storage_bytes": 128502,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        {
+          "claim_us": 1510,
+          "ack_us": 1295,
+          "wall_us": 141278,
+          "cpu_us": 131926,
+          "allocated_objects": 20217,
+          "storage_bytes": 128502,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        {
+          "claim_us": 1486,
+          "ack_us": 1252,
+          "wall_us": 134721,
+          "cpu_us": 124753,
+          "allocated_objects": 20217,
+          "storage_bytes": 128502,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        }
+      ],
+      "after": [
+        {
+          "claim_us": 1523,
+          "ack_us": 1267,
+          "wall_us": 135455,
+          "cpu_us": 124788,
+          "allocated_objects": 14664,
+          "storage_bytes": 128502,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        {
+          "claim_us": 1566,
+          "ack_us": 1280,
+          "wall_us": 147418,
+          "cpu_us": 138168,
+          "allocated_objects": 14664,
+          "storage_bytes": 128502,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        {
+          "claim_us": 1531,
+          "ack_us": 1124,
+          "wall_us": 132414,
+          "cpu_us": 122797,
+          "allocated_objects": 14664,
+          "storage_bytes": 128502,
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        }
+      ]
+    },
+    {
+      "size": 512,
+      "batch": 1,
+      "before": [
+        {
+          "claim_us": 1450,
+          "ack_us": 1196,
+          "wall_us": 1071826,
+          "cpu_us": 987596,
+          "allocated_objects": 93039,
+          "storage_bytes": 180494,
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+        },
+        {
+          "claim_us": 1360,
+          "ack_us": 1115,
+          "wall_us": 991317,
+          "cpu_us": 921936,
+          "allocated_objects": 93039,
+          "storage_bytes": 180494,
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+        },
+        {
+          "claim_us": 1492,
+          "ack_us": 1232,
+          "wall_us": 1068621,
+          "cpu_us": 974761,
+          "allocated_objects": 93039,
+          "storage_bytes": 180494,
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+        }
+      ],
+      "after": [
+        {
+          "claim_us": 1652,
+          "ack_us": 1321,
+          "wall_us": 1145208,
+          "cpu_us": 1053197,
+          "allocated_objects": 86390,
+          "storage_bytes": 180494,
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+        },
+        {
+          "claim_us": 1406,
+          "ack_us": 1106,
+          "wall_us": 1006123,
+          "cpu_us": 924168,
+          "allocated_objects": 86390,
+          "storage_bytes": 180494,
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+        },
+        {
+          "claim_us": 1426,
+          "ack_us": 1161,
+          "wall_us": 1063413,
+          "cpu_us": 993741,
+          "allocated_objects": 86390,
+          "storage_bytes": 180494,
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+        }
+      ]
+    }
+  ],
+  "lease_control": {
+    "size": 2048,
+    "before": [
+      {
+        "status_us": 3520,
+        "reclaim_us": 8790,
+        "claim_us": 1668,
+        "wall_us": 43543,
+        "cpu_us": 42432,
+        "allocated_objects": 124058,
+        "storage_bytes": 1679768,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+      },
+      {
+        "status_us": 3547,
+        "reclaim_us": 8674,
+        "claim_us": 1688,
+        "wall_us": 43525,
+        "cpu_us": 42288,
+        "allocated_objects": 124058,
+        "storage_bytes": 1679768,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+      },
+      {
+        "status_us": 3297,
+        "reclaim_us": 8696,
+        "claim_us": 1730,
+        "wall_us": 42338,
+        "cpu_us": 41187,
+        "allocated_objects": 124058,
+        "storage_bytes": 1679768,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+      },
+      {
+        "status_us": 3570,
+        "reclaim_us": 9282,
+        "claim_us": 1931,
+        "wall_us": 44621,
+        "cpu_us": 43201,
+        "allocated_objects": 124058,
+        "storage_bytes": 1679768,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+      },
+      {
+        "status_us": 3391,
+        "reclaim_us": 9214,
+        "claim_us": 1573,
+        "wall_us": 43720,
+        "cpu_us": 42748,
+        "allocated_objects": 124058,
+        "storage_bytes": 1679768,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+      },
+      {
+        "status_us": 3578,
+        "reclaim_us": 8687,
+        "claim_us": 1727,
+        "wall_us": 44881,
+        "cpu_us": 43549,
+        "allocated_objects": 124058,
+        "storage_bytes": 1679768,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+      },
+      {
+        "status_us": 3642,
+        "reclaim_us": 9169,
+        "claim_us": 2301,
+        "wall_us": 46618,
+        "cpu_us": 44837,
+        "allocated_objects": 124058,
+        "storage_bytes": 1679768,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+      }
+    ],
+    "after": [
+      {
+        "status_us": 3381,
+        "reclaim_us": 8521,
+        "claim_us": 1668,
+        "wall_us": 42844,
+        "cpu_us": 41831,
+        "allocated_objects": 123971,
+        "storage_bytes": 1679768,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+      },
+      {
+        "status_us": 3472,
+        "reclaim_us": 8378,
+        "claim_us": 1498,
+        "wall_us": 42058,
+        "cpu_us": 41057,
+        "allocated_objects": 123971,
+        "storage_bytes": 1679768,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+      },
+      {
+        "status_us": 3449,
+        "reclaim_us": 8528,
+        "claim_us": 1499,
+        "wall_us": 43172,
+        "cpu_us": 41959,
+        "allocated_objects": 123971,
+        "storage_bytes": 1679768,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+      },
+      {
+        "status_us": 3362,
+        "reclaim_us": 8743,
+        "claim_us": 1704,
+        "wall_us": 44127,
+        "cpu_us": 42541,
+        "allocated_objects": 123971,
+        "storage_bytes": 1679768,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+      },
+      {
+        "status_us": 3311,
+        "reclaim_us": 8870,
+        "claim_us": 1564,
+        "wall_us": 43531,
+        "cpu_us": 42198,
+        "allocated_objects": 123971,
+        "storage_bytes": 1679768,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+      },
+      {
+        "status_us": 3568,
+        "reclaim_us": 8559,
+        "claim_us": 2145,
+        "wall_us": 44902,
+        "cpu_us": 43429,
+        "allocated_objects": 123971,
+        "storage_bytes": 1679768,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+      },
+      {
+        "status_us": 3589,
+        "reclaim_us": 9299,
+        "claim_us": 1828,
+        "wall_us": 45659,
+        "cpu_us": 43783,
+        "allocated_objects": 123971,
+        "storage_bytes": 1679768,
+        "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+      }
+    ]
+  },
+  "resource_checks": {
+    "backlog-3": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1458,
+          "ack_us": 1148,
+          "wall_us": 48143,
+          "cpu_us": 44576,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1377,
+          "ack_us": 1159,
+          "wall_us": 48159,
+          "cpu_us": 44364,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 26542080
+        },
+        {
+          "claim_us": 1364,
+          "ack_us": 2348,
+          "wall_us": 67776,
+          "cpu_us": 46106,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 26460160
+        },
+        {
+          "claim_us": 1279,
+          "ack_us": 1074,
+          "wall_us": 47025,
+          "cpu_us": 43631,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 26279936
+        }
+      ],
+      "medians": {
+        "claim_us": 1364,
+        "ack_us": 1159,
+        "wall_us": 48159,
+        "cpu_us": 44364,
+        "allocated_objects": 4108,
+        "storage_bytes": 191613,
+        "rss_bytes": 26460160
+      },
+      "failures": []
+    },
+    "backlog-2": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1380,
+          "ack_us": 1061,
+          "wall_us": 49168,
+          "cpu_us": 45623,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1530,
+          "ack_us": 1162,
+          "wall_us": 51626,
+          "cpu_us": 47565,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 26443776
+        },
+        {
+          "claim_us": 1354,
+          "ack_us": 1016,
+          "wall_us": 47042,
+          "cpu_us": 43603,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 26558464
+        },
+        {
+          "claim_us": 1248,
+          "ack_us": 1060,
+          "wall_us": 45075,
+          "cpu_us": 42146,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 26066944
+        }
+      ],
+      "medians": {
+        "claim_us": 1354,
+        "ack_us": 1060,
+        "wall_us": 47042,
+        "cpu_us": 43603,
+        "allocated_objects": 4108,
+        "storage_bytes": 191613,
+        "rss_bytes": 26443776
+      },
+      "failures": []
+    },
+    "backlog-before": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 5289,
+          "ack_us": 1900,
+          "wall_us": 73937,
+          "cpu_us": 50956,
+          "allocated_objects": 4302,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1524,
+          "ack_us": 1257,
+          "wall_us": 54856,
+          "cpu_us": 51118,
+          "allocated_objects": 4302,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 27934720
+        },
+        {
+          "claim_us": 1421,
+          "ack_us": 1265,
+          "wall_us": 55395,
+          "cpu_us": 52029,
+          "allocated_objects": 4302,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 28442624
+        },
+        {
+          "claim_us": 1359,
+          "ack_us": 1218,
+          "wall_us": 53564,
+          "cpu_us": 50212,
+          "allocated_objects": 4302,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 28360704
+        }
+      ],
+      "medians": {
+        "claim_us": 1421,
+        "ack_us": 1257,
+        "wall_us": 54856,
+        "cpu_us": 51118,
+        "allocated_objects": 4302,
+        "storage_bytes": 191613,
+        "rss_bytes": 28360704
+      },
+      "failures": []
+    },
+    "drain-2": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1940,
+          "ack_us": 1224,
+          "wall_us": 130356,
+          "cpu_us": 118472,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1446,
+          "ack_us": 1179,
+          "wall_us": 129975,
+          "cpu_us": 121712,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25722880
+        },
+        {
+          "claim_us": 1423,
+          "ack_us": 1108,
+          "wall_us": 136726,
+          "cpu_us": 117643,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25870336
+        },
+        {
+          "claim_us": 1362,
+          "ack_us": 1130,
+          "wall_us": 123823,
+          "cpu_us": 114655,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25624576
+        }
+      ],
+      "medians": {
+        "claim_us": 1423,
+        "ack_us": 1130,
+        "wall_us": 129975,
+        "cpu_us": 117643,
+        "allocated_objects": 11557,
+        "storage_bytes": 44000,
+        "rss_bytes": 25722880
+      },
+      "failures": []
+    },
+    "leases-2": {
+      "calibration": {
+        "calibration": {
+          "status_us": 19,
+          "reclaim_us": 119,
+          "claim_us": 219
+        },
+        "direct": {
+          "status_us": 3381,
+          "reclaim_us": 9030,
+          "claim_us": 1690,
+          "wall_us": 44379,
+          "cpu_us": 43298,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+        }
+      },
+      "samples": [
+        {
+          "status_us": 3324,
+          "reclaim_us": 8667,
+          "claim_us": 1890,
+          "wall_us": 44183,
+          "cpu_us": 43181,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 34406400
+        },
+        {
+          "status_us": 3593,
+          "reclaim_us": 9576,
+          "claim_us": 1778,
+          "wall_us": 45777,
+          "cpu_us": 44478,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 34095104
+        },
+        {
+          "status_us": 3636,
+          "reclaim_us": 8881,
+          "claim_us": 1913,
+          "wall_us": 45272,
+          "cpu_us": 44299,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 33538048
+        }
+      ],
+      "medians": {
+        "status_us": 3593,
+        "reclaim_us": 8881,
+        "claim_us": 1890,
+        "wall_us": 45272,
+        "cpu_us": 44299,
+        "allocated_objects": 123971,
+        "storage_bytes": 1679768,
+        "rss_bytes": 34095104
+      },
+      "failures": [
+        "claim_us"
+      ]
+    },
+    "retries-3": {
+      "calibration": {
+        "calibration": {
+          "fresh_ack_us": 19,
+          "retry_ack_us": 119
+        },
+        "direct": {
+          "fresh_ack_us": 1023,
+          "retry_ack_us": 1123,
+          "wall_us": 50017,
+          "cpu_us": 46399,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c"
+        }
+      },
+      "samples": [
+        {
+          "fresh_ack_us": 998,
+          "retry_ack_us": 1174,
+          "wall_us": 48070,
+          "cpu_us": 44391,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 31506432
+        },
+        {
+          "fresh_ack_us": 1212,
+          "retry_ack_us": 1156,
+          "wall_us": 51583,
+          "cpu_us": 47853,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 31768576
+        },
+        {
+          "fresh_ack_us": 1096,
+          "retry_ack_us": 1230,
+          "wall_us": 50576,
+          "cpu_us": 46813,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 31506432
+        }
+      ],
+      "medians": {
+        "fresh_ack_us": 1096,
+        "retry_ack_us": 1174,
+        "wall_us": 50576,
+        "cpu_us": 46813,
+        "allocated_objects": 4154,
+        "storage_bytes": 609714,
+        "rss_bytes": 31506432
+      },
+      "failures": []
+    },
+    "retries-2": {
+      "calibration": {
+        "calibration": {
+          "fresh_ack_us": 19,
+          "retry_ack_us": 119
+        },
+        "direct": {
+          "fresh_ack_us": 1016,
+          "retry_ack_us": 1145,
+          "wall_us": 46581,
+          "cpu_us": 43745,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c"
+        }
+      },
+      "samples": [
+        {
+          "fresh_ack_us": 1072,
+          "retry_ack_us": 1106,
+          "wall_us": 48621,
+          "cpu_us": 45586,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 31555584
+        },
+        {
+          "fresh_ack_us": 1232,
+          "retry_ack_us": 1255,
+          "wall_us": 48097,
+          "cpu_us": 45248,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 31735808
+        },
+        {
+          "fresh_ack_us": 1028,
+          "retry_ack_us": 1168,
+          "wall_us": 47165,
+          "cpu_us": 44142,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 31342592
+        }
+      ],
+      "medians": {
+        "fresh_ack_us": 1072,
+        "retry_ack_us": 1168,
+        "wall_us": 48097,
+        "cpu_us": 45248,
+        "allocated_objects": 4154,
+        "storage_bytes": 609714,
+        "rss_bytes": 31555584
+      },
+      "failures": []
+    },
+    "leases-after": {
+      "calibration": {
+        "calibration": {
+          "status_us": 19,
+          "reclaim_us": 119,
+          "claim_us": 219
+        },
+        "direct": {
+          "status_us": 3545,
+          "reclaim_us": 8537,
+          "claim_us": 1668,
+          "wall_us": 43888,
+          "cpu_us": 42890,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+        }
+      },
+      "samples": [
+        {
+          "status_us": 3543,
+          "reclaim_us": 8819,
+          "claim_us": 2442,
+          "wall_us": 45506,
+          "cpu_us": 44061,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 33669120
+        },
+        {
+          "status_us": 3595,
+          "reclaim_us": 9418,
+          "claim_us": 1817,
+          "wall_us": 45511,
+          "cpu_us": 43770,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 34488320
+        },
+        {
+          "status_us": 3865,
+          "reclaim_us": 9264,
+          "claim_us": 1891,
+          "wall_us": 44188,
+          "cpu_us": 42447,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 34439168
+        }
+      ],
+      "medians": {
+        "status_us": 3595,
+        "reclaim_us": 9264,
+        "claim_us": 1891,
+        "wall_us": 45506,
+        "cpu_us": 43770,
+        "allocated_objects": 123971,
+        "storage_bytes": 1679768,
+        "rss_bytes": 34439168
+      },
+      "failures": [
+        "claim_us"
+      ]
+    },
+    "drain-3": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1309,
+          "ack_us": 1150,
+          "wall_us": 120116,
+          "cpu_us": 110874,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1303,
+          "ack_us": 1098,
+          "wall_us": 121899,
+          "cpu_us": 112842,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25935872
+        },
+        {
+          "claim_us": 1331,
+          "ack_us": 1167,
+          "wall_us": 124095,
+          "cpu_us": 114991,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25575424
+        },
+        {
+          "claim_us": 1359,
+          "ack_us": 1094,
+          "wall_us": 124573,
+          "cpu_us": 115085,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25706496
+        }
+      ],
+      "medians": {
+        "claim_us": 1331,
+        "ack_us": 1098,
+        "wall_us": 124095,
+        "cpu_us": 114991,
+        "allocated_objects": 11557,
+        "storage_bytes": 44000,
+        "rss_bytes": 25706496
+      },
+      "failures": []
+    },
+    "leases-3": {
+      "calibration": {
+        "calibration": {
+          "status_us": 19,
+          "reclaim_us": 119,
+          "claim_us": 219
+        },
+        "direct": {
+          "status_us": 3633,
+          "reclaim_us": 8616,
+          "claim_us": 1695,
+          "wall_us": 44786,
+          "cpu_us": 43806,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+        }
+      },
+      "samples": [
+        {
+          "status_us": 3749,
+          "reclaim_us": 8735,
+          "claim_us": 2112,
+          "wall_us": 46003,
+          "cpu_us": 45010,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 34373632
+        },
+        {
+          "status_us": 3818,
+          "reclaim_us": 9686,
+          "claim_us": 1927,
+          "wall_us": 48103,
+          "cpu_us": 46655,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 34897920
+        },
+        {
+          "status_us": 3714,
+          "reclaim_us": 8677,
+          "claim_us": 1697,
+          "wall_us": 44530,
+          "cpu_us": 43548,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 34275328
+        }
+      ],
+      "medians": {
+        "status_us": 3749,
+        "reclaim_us": 8735,
+        "claim_us": 1927,
+        "wall_us": 46003,
+        "cpu_us": 45010,
+        "allocated_objects": 123971,
+        "storage_bytes": 1679768,
+        "rss_bytes": 34373632
+      },
+      "failures": [
+        "claim_us"
+      ]
+    },
+    "backlog-after": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1274,
+          "ack_us": 1081,
+          "wall_us": 43636,
+          "cpu_us": 40743,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1210,
+          "ack_us": 1013,
+          "wall_us": 43868,
+          "cpu_us": 40948,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 26034176
+        },
+        {
+          "claim_us": 1337,
+          "ack_us": 1121,
+          "wall_us": 47077,
+          "cpu_us": 43979,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 26132480
+        },
+        {
+          "claim_us": 1265,
+          "ack_us": 1037,
+          "wall_us": 46024,
+          "cpu_us": 42990,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 26591232
+        }
+      ],
+      "medians": {
+        "claim_us": 1265,
+        "ack_us": 1037,
+        "wall_us": 46024,
+        "cpu_us": 42990,
+        "allocated_objects": 4108,
+        "storage_bytes": 191613,
+        "rss_bytes": 26132480
+      },
+      "failures": []
+    },
+    "leases-before": {
+      "calibration": {
+        "calibration": {
+          "status_us": 19,
+          "reclaim_us": 119,
+          "claim_us": 219
+        },
+        "direct": {
+          "status_us": 3634,
+          "reclaim_us": 9159,
+          "claim_us": 1832,
+          "wall_us": 47076,
+          "cpu_us": 46017,
+          "allocated_objects": 124058,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+        }
+      },
+      "samples": [
+        {
+          "status_us": 3569,
+          "reclaim_us": 9648,
+          "claim_us": 2073,
+          "wall_us": 48219,
+          "cpu_us": 47206,
+          "allocated_objects": 124058,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 32030720
+        },
+        {
+          "status_us": 3288,
+          "reclaim_us": 9267,
+          "claim_us": 1771,
+          "wall_us": 45787,
+          "cpu_us": 44827,
+          "allocated_objects": 124058,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 32555008
+        },
+        {
+          "status_us": 7238,
+          "reclaim_us": 14479,
+          "claim_us": 4667,
+          "wall_us": 69546,
+          "cpu_us": 61820,
+          "allocated_objects": 124058,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 32931840
+        }
+      ],
+      "medians": {
+        "status_us": 3569,
+        "reclaim_us": 9648,
+        "claim_us": 2073,
+        "wall_us": 48219,
+        "cpu_us": 47206,
+        "allocated_objects": 124058,
+        "storage_bytes": 1679768,
+        "rss_bytes": 32555008
+      },
+      "failures": [
+        "claim_us"
+      ]
+    },
+    "retries-1": {
+      "calibration": {
+        "calibration": {
+          "fresh_ack_us": 19,
+          "retry_ack_us": 119
+        },
+        "direct": {
+          "fresh_ack_us": 1227,
+          "retry_ack_us": 1118,
+          "wall_us": 49467,
+          "cpu_us": 46221,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c"
+        }
+      },
+      "samples": [
+        {
+          "fresh_ack_us": 1093,
+          "retry_ack_us": 1154,
+          "wall_us": 52103,
+          "cpu_us": 48259,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 32309248
+        },
+        {
+          "fresh_ack_us": 977,
+          "retry_ack_us": 1360,
+          "wall_us": 52292,
+          "cpu_us": 48593,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 32325632
+        },
+        {
+          "fresh_ack_us": 1100,
+          "retry_ack_us": 1272,
+          "wall_us": 53144,
+          "cpu_us": 49635,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 31588352
+        }
+      ],
+      "medians": {
+        "fresh_ack_us": 1093,
+        "retry_ack_us": 1272,
+        "wall_us": 52292,
+        "cpu_us": 48593,
+        "allocated_objects": 4154,
+        "storage_bytes": 609714,
+        "rss_bytes": 32309248
+      },
+      "failures": []
+    },
+    "leases-1": {
+      "calibration": {
+        "calibration": {
+          "status_us": 19,
+          "reclaim_us": 119,
+          "claim_us": 219
+        },
+        "direct": {
+          "status_us": 3776,
+          "reclaim_us": 31548,
+          "claim_us": 3724,
+          "wall_us": 72149,
+          "cpu_us": 52196,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+        }
+      },
+      "samples": [
+        {
+          "status_us": 3674,
+          "reclaim_us": 8775,
+          "claim_us": 1735,
+          "wall_us": 44684,
+          "cpu_us": 43652,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 34095104
+        },
+        {
+          "status_us": 3734,
+          "reclaim_us": 8978,
+          "claim_us": 2087,
+          "wall_us": 45570,
+          "cpu_us": 44422,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 33947648
+        },
+        {
+          "status_us": 3324,
+          "reclaim_us": 18203,
+          "claim_us": 1823,
+          "wall_us": 54263,
+          "cpu_us": 43291,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 33947648
+        }
+      ],
+      "medians": {
+        "status_us": 3674,
+        "reclaim_us": 8978,
+        "claim_us": 1823,
+        "wall_us": 45570,
+        "cpu_us": 43652,
+        "allocated_objects": 123971,
+        "storage_bytes": 1679768,
+        "rss_bytes": 33947648
+      },
+      "failures": []
+    },
+    "drain-1": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1363,
+          "ack_us": 1120,
+          "wall_us": 123641,
+          "cpu_us": 115262,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1393,
+          "ack_us": 1168,
+          "wall_us": 128266,
+          "cpu_us": 119434,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25903104
+        },
+        {
+          "claim_us": 1569,
+          "ack_us": 1204,
+          "wall_us": 133083,
+          "cpu_us": 122927,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25788416
+        },
+        {
+          "claim_us": 2069,
+          "ack_us": 1475,
+          "wall_us": 146583,
+          "cpu_us": 125701,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25919488
+        }
+      ],
+      "medians": {
+        "claim_us": 1569,
+        "ack_us": 1204,
+        "wall_us": 133083,
+        "cpu_us": 122927,
+        "allocated_objects": 11557,
+        "storage_bytes": 44000,
+        "rss_bytes": 25903104
+      },
+      "failures": []
+    },
+    "retries-gate": {
+      "calibration": {
+        "calibration": {
+          "fresh_ack_us": 19,
+          "retry_ack_us": 119
+        },
+        "direct": {
+          "fresh_ack_us": 1270,
+          "retry_ack_us": 1542,
+          "wall_us": 56832,
+          "cpu_us": 52207,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c"
+        }
+      },
+      "samples": [
+        {
+          "fresh_ack_us": 1347,
+          "retry_ack_us": 1676,
+          "wall_us": 60086,
+          "cpu_us": 55033,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c"
+        },
+        {
+          "fresh_ack_us": 1534,
+          "retry_ack_us": 1503,
+          "wall_us": 66335,
+          "cpu_us": 58692,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c"
+        },
+        {
+          "fresh_ack_us": 1600,
+          "retry_ack_us": 1402,
+          "wall_us": 56918,
+          "cpu_us": 53078,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c"
+        }
+      ],
+      "medians": {
+        "allocated_objects": 4154
+      },
+      "failures": []
+    },
+    "leases-gate": {
+      "calibration": {
+        "calibration": {
+          "status_us": 19,
+          "reclaim_us": 119,
+          "claim_us": 219
+        },
+        "direct": {
+          "status_us": 3592,
+          "reclaim_us": 8848,
+          "claim_us": 1837,
+          "wall_us": 45197,
+          "cpu_us": 44153,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+        }
+      },
+      "samples": [
+        {
+          "status_us": 3597,
+          "reclaim_us": 8595,
+          "claim_us": 1631,
+          "wall_us": 44041,
+          "cpu_us": 43116,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+        },
+        {
+          "status_us": 3779,
+          "reclaim_us": 8493,
+          "claim_us": 1547,
+          "wall_us": 44011,
+          "cpu_us": 42704,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+        },
+        {
+          "status_us": 3382,
+          "reclaim_us": 8583,
+          "claim_us": 1700,
+          "wall_us": 43470,
+          "cpu_us": 42483,
+          "allocated_objects": 123971,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+        }
+      ],
+      "medians": {
+        "allocated_objects": 123971
+      },
+      "failures": []
+    },
+    "drain-before": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1579,
+          "ack_us": 1331,
+          "wall_us": 148387,
+          "cpu_us": 137877,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1979,
+          "ack_us": 1432,
+          "wall_us": 161796,
+          "cpu_us": 141800,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 26755072
+        },
+        {
+          "claim_us": 1622,
+          "ack_us": 1384,
+          "wall_us": 151612,
+          "cpu_us": 141023,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 26820608
+        },
+        {
+          "claim_us": 1654,
+          "ack_us": 1343,
+          "wall_us": 154494,
+          "cpu_us": 137985,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 26771456
+        }
+      ],
+      "medians": {
+        "claim_us": 1654,
+        "ack_us": 1384,
+        "wall_us": 154494,
+        "cpu_us": 141023,
+        "allocated_objects": 13330,
+        "storage_bytes": 44000,
+        "rss_bytes": 26771456
+      },
+      "failures": [
+        "claim_us",
+        "cpu_us"
+      ]
+    },
+    "retries-before": {
+      "calibration": {
+        "calibration": {
+          "fresh_ack_us": 19,
+          "retry_ack_us": 119
+        },
+        "direct": {
+          "fresh_ack_us": 1386,
+          "retry_ack_us": 1685,
+          "wall_us": 64695,
+          "cpu_us": 60776,
+          "allocated_objects": 4505,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c"
+        }
+      },
+      "samples": [
+        {
+          "fresh_ack_us": 1352,
+          "retry_ack_us": 1390,
+          "wall_us": 58669,
+          "cpu_us": 54818,
+          "allocated_objects": 4505,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 32309248
+        },
+        {
+          "fresh_ack_us": 1163,
+          "retry_ack_us": 1289,
+          "wall_us": 54012,
+          "cpu_us": 50592,
+          "allocated_objects": 4505,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 32276480
+        },
+        {
+          "fresh_ack_us": 1188,
+          "retry_ack_us": 1566,
+          "wall_us": 60550,
+          "cpu_us": 56902,
+          "allocated_objects": 4505,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 32096256
+        }
+      ],
+      "medians": {
+        "fresh_ack_us": 1188,
+        "retry_ack_us": 1390,
+        "wall_us": 58669,
+        "cpu_us": 54818,
+        "allocated_objects": 4505,
+        "storage_bytes": 609714,
+        "rss_bytes": 32276480
+      },
+      "failures": []
+    },
+    "drain-gate": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1446,
+          "ack_us": 1165,
+          "wall_us": 138867,
+          "cpu_us": 111994,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 2389,
+          "ack_us": 1554,
+          "wall_us": 161548,
+          "cpu_us": 142149,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 1362,
+          "ack_us": 1183,
+          "wall_us": 130294,
+          "cpu_us": 120844,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 1366,
+          "ack_us": 1203,
+          "wall_us": 128205,
+          "cpu_us": 119996,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      ],
+      "medians": {
+        "allocated_objects": 11557
+      },
+      "failures": []
+    },
+    "retries-after": {
+      "calibration": {
+        "calibration": {
+          "fresh_ack_us": 19,
+          "retry_ack_us": 119
+        },
+        "direct": {
+          "fresh_ack_us": 1096,
+          "retry_ack_us": 1439,
+          "wall_us": 45603,
+          "cpu_us": 42438,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c"
+        }
+      },
+      "samples": [
+        {
+          "fresh_ack_us": 995,
+          "retry_ack_us": 1100,
+          "wall_us": 46754,
+          "cpu_us": 43372,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 31162368
+        },
+        {
+          "fresh_ack_us": 956,
+          "retry_ack_us": 1086,
+          "wall_us": 47756,
+          "cpu_us": 44744,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 30801920
+        },
+        {
+          "fresh_ack_us": 1023,
+          "retry_ack_us": 1126,
+          "wall_us": 46881,
+          "cpu_us": 43845,
+          "allocated_objects": 4154,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 30851072
+        }
+      ],
+      "medians": {
+        "fresh_ack_us": 995,
+        "retry_ack_us": 1100,
+        "wall_us": 46881,
+        "cpu_us": 43845,
+        "allocated_objects": 4154,
+        "storage_bytes": 609714,
+        "rss_bytes": 30851072
+      },
+      "failures": []
+    },
+    "backlog-1": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1509,
+          "ack_us": 1163,
+          "wall_us": 50517,
+          "cpu_us": 46981,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1334,
+          "ack_us": 1033,
+          "wall_us": 45423,
+          "cpu_us": 42603,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 26116096
+        },
+        {
+          "claim_us": 1422,
+          "ack_us": 1046,
+          "wall_us": 47439,
+          "cpu_us": 44562,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 26394624
+        },
+        {
+          "claim_us": 1341,
+          "ack_us": 1063,
+          "wall_us": 45499,
+          "cpu_us": 42445,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 26312704
+        }
+      ],
+      "medians": {
+        "claim_us": 1341,
+        "ack_us": 1046,
+        "wall_us": 45499,
+        "cpu_us": 42603,
+        "allocated_objects": 4108,
+        "storage_bytes": 191613,
+        "rss_bytes": 26312704
+      },
+      "failures": []
+    },
+    "drain-after": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1292,
+          "ack_us": 1060,
+          "wall_us": 119223,
+          "cpu_us": 111440,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1323,
+          "ack_us": 1054,
+          "wall_us": 123753,
+          "cpu_us": 112730,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25559040
+        },
+        {
+          "claim_us": 1346,
+          "ack_us": 1153,
+          "wall_us": 126768,
+          "cpu_us": 118266,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25772032
+        },
+        {
+          "claim_us": 1321,
+          "ack_us": 1088,
+          "wall_us": 121892,
+          "cpu_us": 113505,
+          "allocated_objects": 11557,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25624576
+        }
+      ],
+      "medians": {
+        "claim_us": 1323,
+        "ack_us": 1088,
+        "wall_us": 123753,
+        "cpu_us": 113505,
+        "allocated_objects": 11557,
+        "storage_bytes": 44000,
+        "rss_bytes": 25624576
+      },
+      "failures": []
+    },
+    "backlog-gate": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1548,
+          "ack_us": 1254,
+          "wall_us": 55043,
+          "cpu_us": 51052,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1527,
+          "ack_us": 1300,
+          "wall_us": 55921,
+          "cpu_us": 52263,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        },
+        {
+          "claim_us": 1952,
+          "ack_us": 2269,
+          "wall_us": 65780,
+          "cpu_us": 57936,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        },
+        {
+          "claim_us": 1402,
+          "ack_us": 1269,
+          "wall_us": 49113,
+          "cpu_us": 45844,
+          "allocated_objects": 4108,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        }
+      ],
+      "medians": {
+        "allocated_objects": 4108
+      },
+      "failures": []
+    }
+  }
+}

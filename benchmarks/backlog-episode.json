@@ -1,0 +1,1543 @@
+{
+  "started_at": "2026-12-19T14:39:27.168081+00:00",
+  "revision": "85f03750f377fd0b5fe9fff949f862a99cefecc4",
+  "machine": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [arm64-darwin24]",
+  "memory_probe_class": "process_lifetime",
+  "network": "not_in_scope",
+  "primary": "allocated_objects",
+  "headroom": 1.15,
+  "basis": "max, gate on medians",
+  "load": [
+    512,
+    2048
+  ],
+  "iterations": [
+    {
+      "started_at": "2026-12-19T14:39:50.156087+00:00",
+      "hypothesis": "Bound rewritten pending data after large recoveries by packing chunks from the right",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1399,
+          "ack_us": 1662,
+          "wall_us": 58275,
+          "cpu_us": 54400,
+          "allocated_objects": 64503,
+          "storage_bytes": 190986,
+          "rss_bytes": 28983296
+        },
+        {
+          "claim_us": 1461,
+          "ack_us": 1823,
+          "wall_us": 58904,
+          "cpu_us": 54876,
+          "allocated_objects": 66537,
+          "storage_bytes": 190986,
+          "rss_bytes": 28147712
+        },
+        {
+          "claim_us": 1409,
+          "ack_us": 1565,
+          "wall_us": 58225,
+          "cpu_us": 54186,
+          "allocated_objects": 72647,
+          "storage_bytes": 190986,
+          "rss_bytes": 26574848
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1265,
+          "ack_us": 1625,
+          "wall_us": 55051,
+          "cpu_us": 51268,
+          "allocated_objects": 10444,
+          "storage_bytes": 190990,
+          "rss_bytes": 32292864
+        },
+        {
+          "claim_us": 1218,
+          "ack_us": 1615,
+          "wall_us": 52850,
+          "cpu_us": 49619,
+          "allocated_objects": 10444,
+          "storage_bytes": 190990,
+          "rss_bytes": 31883264
+        },
+        {
+          "claim_us": 1355,
+          "ack_us": 1723,
+          "wall_us": 55961,
+          "cpu_us": 52010,
+          "allocated_objects": 10444,
+          "storage_bytes": 190990,
+          "rss_bytes": 32227328
+        }
+      ],
+      "source": "f331ff20565ffadc0a823ea12f553e6e6399eb86ae927ddf33286b7ada446453",
+      "limit": 66470,
+      "failures": [],
+      "finished_at": "2026-12-19T14:39:51.788010+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:40:21.588397+00:00",
+      "hypothesis": "Avoid recursive directory creation for an existing queue root",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1355,
+          "ack_us": 1753,
+          "wall_us": 56486,
+          "cpu_us": 52739,
+          "allocated_objects": 10444,
+          "storage_bytes": 190990,
+          "rss_bytes": 32342016
+        },
+        {
+          "claim_us": 1241,
+          "ack_us": 1671,
+          "wall_us": 55554,
+          "cpu_us": 51768,
+          "allocated_objects": 10444,
+          "storage_bytes": 190990,
+          "rss_bytes": 32440320
+        },
+        {
+          "claim_us": 1308,
+          "ack_us": 1596,
+          "wall_us": 54412,
+          "cpu_us": 51116,
+          "allocated_objects": 10444,
+          "storage_bytes": 190990,
+          "rss_bytes": 32374784
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1331,
+          "ack_us": 1596,
+          "wall_us": 56406,
+          "cpu_us": 52741,
+          "allocated_objects": 10108,
+          "storage_bytes": 190990,
+          "rss_bytes": 32030720
+        },
+        {
+          "claim_us": 1292,
+          "ack_us": 1647,
+          "wall_us": 54928,
+          "cpu_us": 51246,
+          "allocated_objects": 10108,
+          "storage_bytes": 190990,
+          "rss_bytes": 32112640
+        },
+        {
+          "claim_us": 1271,
+          "ack_us": 1637,
+          "wall_us": 55817,
+          "cpu_us": 52036,
+          "allocated_objects": 10108,
+          "storage_bytes": 190990,
+          "rss_bytes": 32047104
+        }
+      ],
+      "source": "cb5cfec2b7660d5a0bb1259995f15980e6fb83d4a7f605fe66c65f6ee3ccc678",
+      "limit": 10433,
+      "failures": [],
+      "finished_at": "2026-12-19T14:40:23.313007+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:40:23.388177+00:00",
+      "hypothesis": "Use a shared chunk pattern across pending scans",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1279,
+          "ack_us": 1612,
+          "wall_us": 54804,
+          "cpu_us": 51512,
+          "allocated_objects": 10108,
+          "storage_bytes": 190990,
+          "rss_bytes": 32112640
+        },
+        {
+          "claim_us": 1318,
+          "ack_us": 1714,
+          "wall_us": 55063,
+          "cpu_us": 51593,
+          "allocated_objects": 10108,
+          "storage_bytes": 190990,
+          "rss_bytes": 32260096
+        },
+        {
+          "claim_us": 1254,
+          "ack_us": 1616,
+          "wall_us": 55840,
+          "cpu_us": 52296,
+          "allocated_objects": 10108,
+          "storage_bytes": 190990,
+          "rss_bytes": 32374784
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1404,
+          "ack_us": 1929,
+          "wall_us": 61743,
+          "cpu_us": 57108,
+          "allocated_objects": 10060,
+          "storage_bytes": 190990,
+          "rss_bytes": 32456704
+        },
+        {
+          "claim_us": 1275,
+          "ack_us": 1611,
+          "wall_us": 57551,
+          "cpu_us": 54022,
+          "allocated_objects": 10060,
+          "storage_bytes": 190990,
+          "rss_bytes": 32112640
+        },
+        {
+          "claim_us": 1300,
+          "ack_us": 1664,
+          "wall_us": 57518,
+          "cpu_us": 53833,
+          "allocated_objects": 10060,
+          "storage_bytes": 190990,
+          "rss_bytes": 31997952
+        }
+      ],
+      "source": "0f5391c31fc699fcaa129925aed46b3b66609dfdb210929b72243c4d11545695",
+      "limit": 10097,
+      "failures": [],
+      "finished_at": "2026-12-19T14:40:24.995179+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:40:25.070067+00:00",
+      "hypothesis": "Reuse stable paths for the queue lock and metadata",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1504,
+          "ack_us": 1747,
+          "wall_us": 59552,
+          "cpu_us": 55974,
+          "allocated_objects": 10060,
+          "storage_bytes": 190990,
+          "rss_bytes": 32555008
+        },
+        {
+          "claim_us": 1258,
+          "ack_us": 1676,
+          "wall_us": 56418,
+          "cpu_us": 52862,
+          "allocated_objects": 10060,
+          "storage_bytes": 190990,
+          "rss_bytes": 32079872
+        },
+        {
+          "claim_us": 1327,
+          "ack_us": 1668,
+          "wall_us": 56402,
+          "cpu_us": 53062,
+          "allocated_objects": 10060,
+          "storage_bytes": 190990,
+          "rss_bytes": 32276480
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1257,
+          "ack_us": 1543,
+          "wall_us": 56469,
+          "cpu_us": 52976,
+          "allocated_objects": 9052,
+          "storage_bytes": 190990,
+          "rss_bytes": 32129024
+        },
+        {
+          "claim_us": 1242,
+          "ack_us": 1610,
+          "wall_us": 56767,
+          "cpu_us": 53245,
+          "allocated_objects": 9052,
+          "storage_bytes": 190990,
+          "rss_bytes": 31719424
+        },
+        {
+          "claim_us": 1259,
+          "ack_us": 1584,
+          "wall_us": 55964,
+          "cpu_us": 52323,
+          "allocated_objects": 9052,
+          "storage_bytes": 190990,
+          "rss_bytes": 32112640
+        }
+      ],
+      "source": "874934af0fb816d7049b5a47427ee5fe5df15329664167c3eb8b2742b9917e00",
+      "limit": 10049,
+      "failures": [],
+      "finished_at": "2026-12-19T14:40:26.680849+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:40:26.755105+00:00",
+      "hypothesis": "Reuse the path to the claim and completion journal",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1258,
+          "ack_us": 1553,
+          "wall_us": 57267,
+          "cpu_us": 53428,
+          "allocated_objects": 9052,
+          "storage_bytes": 190990,
+          "rss_bytes": 32292864
+        },
+        {
+          "claim_us": 1310,
+          "ack_us": 1617,
+          "wall_us": 56163,
+          "cpu_us": 52539,
+          "allocated_objects": 9052,
+          "storage_bytes": 190990,
+          "rss_bytes": 32014336
+        },
+        {
+          "claim_us": 1312,
+          "ack_us": 1699,
+          "wall_us": 56128,
+          "cpu_us": 52506,
+          "allocated_objects": 9052,
+          "storage_bytes": 190990,
+          "rss_bytes": 31916032
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1345,
+          "ack_us": 1712,
+          "wall_us": 59114,
+          "cpu_us": 54011,
+          "allocated_objects": 8572,
+          "storage_bytes": 190990,
+          "rss_bytes": 32178176
+        },
+        {
+          "claim_us": 1307,
+          "ack_us": 1826,
+          "wall_us": 58649,
+          "cpu_us": 52019,
+          "allocated_objects": 8572,
+          "storage_bytes": 190990,
+          "rss_bytes": 31899648
+        },
+        {
+          "claim_us": 1477,
+          "ack_us": 1880,
+          "wall_us": 57713,
+          "cpu_us": 54119,
+          "allocated_objects": 8572,
+          "storage_bytes": 190990,
+          "rss_bytes": 31817728
+        }
+      ],
+      "source": "e85b3335b364982ff69c9775c936dee91cc4945e5f7a3defb6504962bf26b3a4",
+      "limit": 9042,
+      "failures": [],
+      "finished_at": "2026-12-19T14:40:28.365499+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:40:28.444198+00:00",
+      "hypothesis": "Reuse stable ledger and completion paths",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1390,
+          "ack_us": 1679,
+          "wall_us": 57323,
+          "cpu_us": 53728,
+          "allocated_objects": 8572,
+          "storage_bytes": 190990,
+          "rss_bytes": 31899648
+        },
+        {
+          "claim_us": 1409,
+          "ack_us": 1631,
+          "wall_us": 55071,
+          "cpu_us": 51581,
+          "allocated_objects": 8572,
+          "storage_bytes": 190990,
+          "rss_bytes": 31850496
+        },
+        {
+          "claim_us": 1307,
+          "ack_us": 1620,
+          "wall_us": 56738,
+          "cpu_us": 53177,
+          "allocated_objects": 8572,
+          "storage_bytes": 190990,
+          "rss_bytes": 31981568
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1266,
+          "ack_us": 1588,
+          "wall_us": 57438,
+          "cpu_us": 53894,
+          "allocated_objects": 7900,
+          "storage_bytes": 190990,
+          "rss_bytes": 34783232
+        },
+        {
+          "claim_us": 1274,
+          "ack_us": 1639,
+          "wall_us": 55773,
+          "cpu_us": 52311,
+          "allocated_objects": 7900,
+          "storage_bytes": 190990,
+          "rss_bytes": 31703040
+        },
+        {
+          "claim_us": 1347,
+          "ack_us": 1711,
+          "wall_us": 58480,
+          "cpu_us": 54867,
+          "allocated_objects": 7900,
+          "storage_bytes": 190990,
+          "rss_bytes": 32194560
+        }
+      ],
+      "source": "d3594d7e3b82903a792ab1f3af3f686c8dc18b9458553bd0ff12bb9baa3ec9c5",
+      "limit": 8563,
+      "failures": [],
+      "finished_at": "2026-12-19T14:40:30.016494+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:40:30.090964+00:00",
+      "hypothesis": "Reuse the directory path for pending chunk operations",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1260,
+          "ack_us": 1655,
+          "wall_us": 56053,
+          "cpu_us": 52380,
+          "allocated_objects": 7900,
+          "storage_bytes": 190990,
+          "rss_bytes": 32243712
+        },
+        {
+          "claim_us": 1340,
+          "ack_us": 1655,
+          "wall_us": 57522,
+          "cpu_us": 53603,
+          "allocated_objects": 7900,
+          "storage_bytes": 190990,
+          "rss_bytes": 32063488
+        },
+        {
+          "claim_us": 1830,
+          "ack_us": 2747,
+          "wall_us": 67420,
+          "cpu_us": 56106,
+          "allocated_objects": 7900,
+          "storage_bytes": 190990,
+          "rss_bytes": 32096256
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1494,
+          "ack_us": 1693,
+          "wall_us": 64364,
+          "cpu_us": 55814,
+          "allocated_objects": 7732,
+          "storage_bytes": 190990,
+          "rss_bytes": 31834112
+        },
+        {
+          "claim_us": 1435,
+          "ack_us": 1610,
+          "wall_us": 55428,
+          "cpu_us": 51456,
+          "allocated_objects": 7732,
+          "storage_bytes": 190990,
+          "rss_bytes": 31752192
+        },
+        {
+          "claim_us": 1403,
+          "ack_us": 1976,
+          "wall_us": 61444,
+          "cpu_us": 55343,
+          "allocated_objects": 7732,
+          "storage_bytes": 190990,
+          "rss_bytes": 31473664
+        }
+      ],
+      "source": "5053d8a970e8a8f25660a75f1bdc7eee94afb7350d04684be18e189a96b3f963",
+      "limit": 7892,
+      "failures": [],
+      "finished_at": "2026-12-19T14:40:31.746365+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:40:31.826492+00:00",
+      "hypothesis": "Parse the retry counts as immutable values with a mutable index",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1358,
+          "ack_us": 1669,
+          "wall_us": 59505,
+          "cpu_us": 55497,
+          "allocated_objects": 7732,
+          "storage_bytes": 190990,
+          "rss_bytes": 32047104
+        },
+        {
+          "claim_us": 1312,
+          "ack_us": 1767,
+          "wall_us": 54635,
+          "cpu_us": 50605,
+          "allocated_objects": 7732,
+          "storage_bytes": 190990,
+          "rss_bytes": 32161792
+        },
+        {
+          "claim_us": 6265,
+          "ack_us": 3258,
+          "wall_us": 86734,
+          "cpu_us": 54673,
+          "allocated_objects": 7732,
+          "storage_bytes": 190990,
+          "rss_bytes": 36356096
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1206,
+          "ack_us": 1683,
+          "wall_us": 55483,
+          "cpu_us": 52007,
+          "allocated_objects": 7756,
+          "storage_bytes": 190990,
+          "rss_bytes": 35536896
+        },
+        {
+          "claim_us": 1258,
+          "ack_us": 1640,
+          "wall_us": 54105,
+          "cpu_us": 50154,
+          "allocated_objects": 7756,
+          "storage_bytes": 190990,
+          "rss_bytes": 35061760
+        },
+        {
+          "claim_us": 1261,
+          "ack_us": 1774,
+          "wall_us": 57623,
+          "cpu_us": 52336,
+          "allocated_objects": 7756,
+          "storage_bytes": 190990,
+          "rss_bytes": 35373056
+        }
+      ],
+      "source": "c431a03cc97f335508b1f86b12c71e7289eeddf832ed071223efef97723ceaaf",
+      "limit": 7724,
+      "failures": [
+        "allocated_objects",
+        "rss_bytes"
+      ],
+      "finished_at": "2026-12-19T14:40:33.390825+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:40:33.427276+00:00",
+      "hypothesis": "Avoid a prefix array when the claim consumes a whole chunk",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1371,
+          "ack_us": 1759,
+          "wall_us": 56437,
+          "cpu_us": 52949,
+          "allocated_objects": 7732,
+          "storage_bytes": 190990,
+          "rss_bytes": 32063488
+        },
+        {
+          "claim_us": 1324,
+          "ack_us": 1617,
+          "wall_us": 55360,
+          "cpu_us": 51942,
+          "allocated_objects": 7732,
+          "storage_bytes": 190990,
+          "rss_bytes": 32325632
+        },
+        {
+          "claim_us": 1348,
+          "ack_us": 1676,
+          "wall_us": 55716,
+          "cpu_us": 52282,
+          "allocated_objects": 7732,
+          "storage_bytes": 190990,
+          "rss_bytes": 31883264
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1341,
+          "ack_us": 1627,
+          "wall_us": 59551,
+          "cpu_us": 55952,
+          "allocated_objects": 7732,
+          "storage_bytes": 190990,
+          "rss_bytes": 31850496
+        },
+        {
+          "claim_us": 1252,
+          "ack_us": 1628,
+          "wall_us": 55234,
+          "cpu_us": 51829,
+          "allocated_objects": 7732,
+          "storage_bytes": 190990,
+          "rss_bytes": 31899648
+        },
+        {
+          "claim_us": 1373,
+          "ack_us": 1619,
+          "wall_us": 55240,
+          "cpu_us": 51495,
+          "allocated_objects": 7732,
+          "storage_bytes": 190990,
+          "rss_bytes": 31637504
+        }
+      ],
+      "source": "dae3fc1bd37ae6627b7d16a7400a9cb90969d811c9e08c2640343c7ce3cf4a15",
+      "limit": 7724,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T14:40:35.024386+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:40:35.059246+00:00",
+      "hypothesis": "Reuse parsed strings on pending reads",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1340,
+          "ack_us": 1763,
+          "wall_us": 60154,
+          "cpu_us": 56356,
+          "allocated_objects": 7732,
+          "storage_bytes": 190990,
+          "rss_bytes": 32161792
+        },
+        {
+          "claim_us": 1297,
+          "ack_us": 1638,
+          "wall_us": 55991,
+          "cpu_us": 52391,
+          "allocated_objects": 7732,
+          "storage_bytes": 190990,
+          "rss_bytes": 32145408
+        },
+        {
+          "claim_us": 1351,
+          "ack_us": 1756,
+          "wall_us": 56282,
+          "cpu_us": 52873,
+          "allocated_objects": 7732,
+          "storage_bytes": 190990,
+          "rss_bytes": 32178176
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1225,
+          "ack_us": 1627,
+          "wall_us": 53777,
+          "cpu_us": 50351,
+          "allocated_objects": 6832,
+          "storage_bytes": 190990,
+          "rss_bytes": 31145984
+        },
+        {
+          "claim_us": 1314,
+          "ack_us": 1672,
+          "wall_us": 57356,
+          "cpu_us": 53851,
+          "allocated_objects": 6832,
+          "storage_bytes": 190990,
+          "rss_bytes": 31096832
+        },
+        {
+          "claim_us": 1381,
+          "ack_us": 1609,
+          "wall_us": 54901,
+          "cpu_us": 51546,
+          "allocated_objects": 6832,
+          "storage_bytes": 190990,
+          "rss_bytes": 31260672
+        }
+      ],
+      "source": "b36a0206a9af690fa35f176eaaedc3c853f8836aa22ff083b8b3208698bcab7f",
+      "limit": 7724,
+      "failures": [],
+      "finished_at": "2026-12-19T14:40:36.660667+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:40:36.736906+00:00",
+      "hypothesis": "Read metadata through the JSON file API",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1312,
+          "ack_us": 1761,
+          "wall_us": 57232,
+          "cpu_us": 53434,
+          "allocated_objects": 6832,
+          "storage_bytes": 190990,
+          "rss_bytes": 30507008
+        },
+        {
+          "claim_us": 1291,
+          "ack_us": 1691,
+          "wall_us": 55685,
+          "cpu_us": 52144,
+          "allocated_objects": 6832,
+          "storage_bytes": 190990,
+          "rss_bytes": 30162944
+        },
+        {
+          "claim_us": 1349,
+          "ack_us": 1705,
+          "wall_us": 55708,
+          "cpu_us": 52231,
+          "allocated_objects": 6832,
+          "storage_bytes": 190990,
+          "rss_bytes": 30507008
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1404,
+          "ack_us": 1731,
+          "wall_us": 60779,
+          "cpu_us": 57277,
+          "allocated_objects": 6976,
+          "storage_bytes": 190990,
+          "rss_bytes": 31375360
+        },
+        {
+          "claim_us": 1307,
+          "ack_us": 1608,
+          "wall_us": 55974,
+          "cpu_us": 52631,
+          "allocated_objects": 6976,
+          "storage_bytes": 190990,
+          "rss_bytes": 31440896
+        },
+        {
+          "claim_us": 1264,
+          "ack_us": 1629,
+          "wall_us": 54286,
+          "cpu_us": 50630,
+          "allocated_objects": 6976,
+          "storage_bytes": 190990,
+          "rss_bytes": 31539200
+        }
+      ],
+      "source": "778436205e31ba1e681ae88a89e59c04e30e6b595e5c1c3ba849b7fb9b08025e",
+      "limit": 6825,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T14:40:38.337760+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:40:38.373811+00:00",
+      "hypothesis": "Avoid retry directory existence checks when there are recorded attempts",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1238,
+          "ack_us": 1611,
+          "wall_us": 57393,
+          "cpu_us": 53463,
+          "allocated_objects": 6832,
+          "storage_bytes": 190990,
+          "rss_bytes": 30474240
+        },
+        {
+          "claim_us": 1324,
+          "ack_us": 1694,
+          "wall_us": 55044,
+          "cpu_us": 51660,
+          "allocated_objects": 6832,
+          "storage_bytes": 190990,
+          "rss_bytes": 30539776
+        },
+        {
+          "claim_us": 1315,
+          "ack_us": 1646,
+          "wall_us": 57277,
+          "cpu_us": 53134,
+          "allocated_objects": 6832,
+          "storage_bytes": 190990,
+          "rss_bytes": 30457856
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1278,
+          "ack_us": 1615,
+          "wall_us": 53005,
+          "cpu_us": 49256,
+          "allocated_objects": 6832,
+          "storage_bytes": 190990,
+          "rss_bytes": 31211520
+        },
+        {
+          "claim_us": 1479,
+          "ack_us": 1897,
+          "wall_us": 62009,
+          "cpu_us": 57853,
+          "allocated_objects": 6832,
+          "storage_bytes": 190990,
+          "rss_bytes": 31490048
+        },
+        {
+          "claim_us": 1266,
+          "ack_us": 1602,
+          "wall_us": 52629,
+          "cpu_us": 48677,
+          "allocated_objects": 6832,
+          "storage_bytes": 190990,
+          "rss_bytes": 31227904
+        }
+      ],
+      "source": "b92f55a533434955458e7ad8afe9ada8fa2528095aba765135b7486fa7ca4032",
+      "limit": 6825,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T14:40:39.915725+00:00"
+    },
+    {
+      "started_at": "2026-12-19T14:40:39.950277+00:00",
+      "hypothesis": "Read an empty lease collection through the JSON file API",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1294,
+          "ack_us": 1626,
+          "wall_us": 54703,
+          "cpu_us": 51124,
+          "allocated_objects": 6832,
+          "storage_bytes": 190990,
+          "rss_bytes": 30588928
+        },
+        {
+          "claim_us": 1365,
+          "ack_us": 1532,
+          "wall_us": 55624,
+          "cpu_us": 52252,
+          "allocated_objects": 6832,
+          "storage_bytes": 190990,
+          "rss_bytes": 30539776
+        },
+        {
+          "claim_us": 1251,
+          "ack_us": 1608,
+          "wall_us": 54898,
+          "cpu_us": 51553,
+          "allocated_objects": 6832,
+          "storage_bytes": 190990,
+          "rss_bytes": 30736384
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1353,
+          "ack_us": 1684,
+          "wall_us": 57522,
+          "cpu_us": 54134,
+          "allocated_objects": 6976,
+          "storage_bytes": 190990,
+          "rss_bytes": 31342592
+        },
+        {
+          "claim_us": 1263,
+          "ack_us": 1545,
+          "wall_us": 52873,
+          "cpu_us": 49545,
+          "allocated_objects": 6976,
+          "storage_bytes": 190990,
+          "rss_bytes": 31096832
+        },
+        {
+          "claim_us": 1274,
+          "ack_us": 1660,
+          "wall_us": 54899,
+          "cpu_us": 51302,
+          "allocated_objects": 6976,
+          "storage_bytes": 190990,
+          "rss_bytes": 31457280
+        }
+      ],
+      "source": "cc41fe7e3cdf7660b0739b9baa5decd567bd86dd9344a6a1c89f3f1facfb961b",
+      "limit": 6825,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T14:40:41.482147+00:00"
+    }
+  ],
+  "source": "5710a7631635b4ae86ba4b19df6b1c91d3727a823ddb74723df22d05d7b7b4ae",
+  "calibration": {
+    "calibration": {
+      "claim_us": 19,
+      "ack_us": 119
+    },
+    "direct": {
+      "claim_us": 1325,
+      "ack_us": 1437,
+      "wall_us": 50448,
+      "cpu_us": 46817,
+      "allocated_objects": 19995,
+      "storage_bytes": 52721,
+      "digest": "61b825f23b1aeb11ba0fa3cd809d1b66c3a25e8e9ca3350e66beb0c06e138010"
+    },
+    "rss_bytes": 26492928
+  },
+  "baseline": [
+    {
+      "claim_us": 1351,
+      "ack_us": 1391,
+      "wall_us": 51910,
+      "cpu_us": 48384,
+      "allocated_objects": 19995,
+      "storage_bytes": 52721,
+      "digest": "61b825f23b1aeb11ba0fa3cd809d1b66c3a25e8e9ca3350e66beb0c06e138010",
+      "rss_bytes": 26427392
+    },
+    {
+      "claim_us": 1563,
+      "ack_us": 1424,
+      "wall_us": 54948,
+      "cpu_us": 51410,
+      "allocated_objects": 20488,
+      "storage_bytes": 52721,
+      "digest": "61b825f23b1aeb11ba0fa3cd809d1b66c3a25e8e9ca3350e66beb0c06e138010",
+      "rss_bytes": 25870336
+    },
+    {
+      "claim_us": 1404,
+      "ack_us": 1478,
+      "wall_us": 56266,
+      "cpu_us": 51435,
+      "allocated_objects": 19995,
+      "storage_bytes": 52721,
+      "digest": "61b825f23b1aeb11ba0fa3cd809d1b66c3a25e8e9ca3350e66beb0c06e138010",
+      "rss_bytes": 26787840
+    }
+  ],
+  "stress": [
+    {
+      "claim_us": 1455,
+      "ack_us": 1638,
+      "wall_us": 59227,
+      "cpu_us": 55417,
+      "allocated_objects": 62461,
+      "storage_bytes": 190986,
+      "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+      "rss_bytes": 29327360
+    },
+    {
+      "claim_us": 1467,
+      "ack_us": 1619,
+      "wall_us": 58364,
+      "cpu_us": 54475,
+      "allocated_objects": 62461,
+      "storage_bytes": 190986,
+      "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+      "rss_bytes": 29589504
+    },
+    {
+      "claim_us": 1443,
+      "ack_us": 1568,
+      "wall_us": 58372,
+      "cpu_us": 54389,
+      "allocated_objects": 62461,
+      "storage_bytes": 190986,
+      "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+      "rss_bytes": 29278208
+    },
+    {
+      "claim_us": 1350,
+      "ack_us": 1562,
+      "wall_us": 58717,
+      "cpu_us": 54946,
+      "allocated_objects": 62461,
+      "storage_bytes": 190986,
+      "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+      "rss_bytes": 29442048
+    },
+    {
+      "claim_us": 1591,
+      "ack_us": 1703,
+      "wall_us": 58761,
+      "cpu_us": 55052,
+      "allocated_objects": 62461,
+      "storage_bytes": 190986,
+      "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+      "rss_bytes": 29458432
+    }
+  ],
+  "ceilings": {
+    "claim_us": 1830,
+    "ack_us": 1958,
+    "wall_us": 68111,
+    "cpu_us": 63730,
+    "allocated_objects": 7724,
+    "storage_bytes": 219634,
+    "rss_bytes": 34027930
+  },
+  "finished_at": "2026-12-19T14:52:08.392270+00:00",
+  "integrated": [
+    {
+      "claim_us": 1283,
+      "ack_us": 1609,
+      "wall_us": 54462,
+      "cpu_us": 49498,
+      "allocated_objects": 6784,
+      "storage_bytes": 190990,
+      "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+      "rss_bytes": 31588352
+    },
+    {
+      "claim_us": 1276,
+      "ack_us": 1575,
+      "wall_us": 54746,
+      "cpu_us": 51019,
+      "allocated_objects": 6784,
+      "storage_bytes": 190990,
+      "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+      "rss_bytes": 31768576
+    },
+    {
+      "claim_us": 1304,
+      "ack_us": 1635,
+      "wall_us": 56396,
+      "cpu_us": 52059,
+      "allocated_objects": 6784,
+      "storage_bytes": 190990,
+      "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+      "rss_bytes": 31686656
+    },
+    {
+      "claim_us": 1469,
+      "ack_us": 1665,
+      "wall_us": 60461,
+      "cpu_us": 55368,
+      "allocated_objects": 6784,
+      "storage_bytes": 190990,
+      "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+      "rss_bytes": 31457280
+    },
+    {
+      "claim_us": 1570,
+      "ack_us": 1706,
+      "wall_us": 61261,
+      "cpu_us": 56174,
+      "allocated_objects": 6784,
+      "storage_bytes": 190990,
+      "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+      "rss_bytes": 33521664
+    }
+  ],
+  "production": "e24fe20a931ed742cfd18af31099235dd036dfc83bbab7ec819149af6a2c335d",
+  "failures": [],
+  "gate": {
+    "size": 2048,
+    "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+    "allocated_objects": 7724
+  },
+  "resource_checks": [
+    {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 5015,
+          "ack_us": 8734,
+          "wall_us": 125683,
+          "cpu_us": 66489,
+          "allocated_objects": 6784,
+          "storage_bytes": 190990,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1870,
+          "ack_us": 2597,
+          "wall_us": 78229,
+          "cpu_us": 71138,
+          "allocated_objects": 6784,
+          "storage_bytes": 190990,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 31719424
+        },
+        {
+          "claim_us": 4217,
+          "ack_us": 2208,
+          "wall_us": 77439,
+          "cpu_us": 64522,
+          "allocated_objects": 6784,
+          "storage_bytes": 190990,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 32391168
+        },
+        {
+          "claim_us": 1306,
+          "ack_us": 1622,
+          "wall_us": 57896,
+          "cpu_us": 54249,
+          "allocated_objects": 6784,
+          "storage_bytes": 190990,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 31801344
+        }
+      ],
+      "medians": {
+        "claim_us": 1870,
+        "ack_us": 2208,
+        "wall_us": 77439,
+        "cpu_us": 64522,
+        "allocated_objects": 6784,
+        "storage_bytes": 190990,
+        "rss_bytes": 31801344
+      },
+      "failures": [
+        "claim_us",
+        "ack_us",
+        "wall_us",
+        "cpu_us"
+      ]
+    },
+    {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1894,
+          "ack_us": 2316,
+          "wall_us": 70339,
+          "cpu_us": 64804,
+          "allocated_objects": 6784,
+          "storage_bytes": 190990,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1244,
+          "ack_us": 1579,
+          "wall_us": 59071,
+          "cpu_us": 55207,
+          "allocated_objects": 6784,
+          "storage_bytes": 190990,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 31801344
+        },
+        {
+          "claim_us": 1237,
+          "ack_us": 1640,
+          "wall_us": 57772,
+          "cpu_us": 53959,
+          "allocated_objects": 6784,
+          "storage_bytes": 190990,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 31670272
+        },
+        {
+          "claim_us": 1280,
+          "ack_us": 1613,
+          "wall_us": 54942,
+          "cpu_us": 51000,
+          "allocated_objects": 6784,
+          "storage_bytes": 190990,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 31506432
+        }
+      ],
+      "medians": {
+        "claim_us": 1244,
+        "ack_us": 1613,
+        "wall_us": 57772,
+        "cpu_us": 53959,
+        "allocated_objects": 6784,
+        "storage_bytes": 190990,
+        "rss_bytes": 31670272
+      },
+      "failures": []
+    },
+    {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1203,
+          "ack_us": 1752,
+          "wall_us": 56705,
+          "cpu_us": 53046,
+          "allocated_objects": 6784,
+          "storage_bytes": 190990,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1214,
+          "ack_us": 1609,
+          "wall_us": 55433,
+          "cpu_us": 52053,
+          "allocated_objects": 6784,
+          "storage_bytes": 190990,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 31784960
+        },
+        {
+          "claim_us": 1210,
+          "ack_us": 1547,
+          "wall_us": 54460,
+          "cpu_us": 51040,
+          "allocated_objects": 6784,
+          "storage_bytes": 190990,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 31670272
+        },
+        {
+          "claim_us": 1205,
+          "ack_us": 1552,
+          "wall_us": 54263,
+          "cpu_us": 50778,
+          "allocated_objects": 6784,
+          "storage_bytes": 190990,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 31621120
+        }
+      ],
+      "medians": {
+        "claim_us": 1210,
+        "ack_us": 1552,
+        "wall_us": 54460,
+        "cpu_us": 51040,
+        "allocated_objects": 6784,
+        "storage_bytes": 190990,
+        "rss_bytes": 31670272
+      },
+      "failures": []
+    },
+    {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1213,
+          "ack_us": 1511,
+          "wall_us": 52945,
+          "cpu_us": 49367,
+          "allocated_objects": 6784,
+          "storage_bytes": 190990,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1209,
+          "ack_us": 1599,
+          "wall_us": 54653,
+          "cpu_us": 50953,
+          "allocated_objects": 6784,
+          "storage_bytes": 190990,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 31834112
+        },
+        {
+          "claim_us": 1276,
+          "ack_us": 1642,
+          "wall_us": 57134,
+          "cpu_us": 53494,
+          "allocated_objects": 6784,
+          "storage_bytes": 190990,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 31883264
+        },
+        {
+          "claim_us": 1178,
+          "ack_us": 1569,
+          "wall_us": 53817,
+          "cpu_us": 50489,
+          "allocated_objects": 6784,
+          "storage_bytes": 190990,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 31834112
+        }
+      ],
+      "medians": {
+        "claim_us": 1209,
+        "ack_us": 1599,
+        "wall_us": 54653,
+        "cpu_us": 50953,
+        "allocated_objects": 6784,
+        "storage_bytes": 190990,
+        "rss_bytes": 31834112
+      },
+      "failures": []
+    }
+  ],
+  "endurance": {
+    "order": [
+      "before",
+      "after",
+      "after",
+      "before",
+      "before",
+      "after"
+    ],
+    "scope": "Source vs integrated implementation before the interrupted replay conflict check. No interrupted writes in this workload.",
+    "before": [
+      {
+        "paths": 2048,
+        "workers": 4,
+        "commands": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "wall_us": 3995000,
+        "first_p95_us": 9864,
+        "last_p95_us": 9184,
+        "largest_initial_chunk_bytes": 11001,
+        "initial_bytes": 45151,
+        "final_bytes": 652294,
+        "recovered": false
+      },
+      {
+        "paths": 2048,
+        "workers": 4,
+        "commands": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "wall_us": 5049972,
+        "first_p95_us": 13440,
+        "last_p95_us": 11186,
+        "largest_initial_chunk_bytes": 45057,
+        "initial_bytes": 184673,
+        "final_bytes": 742667,
+        "recovered": true
+      },
+      {
+        "paths": 2048,
+        "workers": 4,
+        "commands": [
+          512,
+          512,
+          513,
+          511
+        ],
+        "wall_us": 4108652,
+        "first_p95_us": 9685,
+        "last_p95_us": 9058,
+        "largest_initial_chunk_bytes": 11001,
+        "initial_bytes": 45151,
+        "final_bytes": 652294,
+        "recovered": false
+      },
+      {
+        "paths": 2048,
+        "workers": 4,
+        "commands": [
+          513,
+          512,
+          512,
+          511
+        ],
+        "wall_us": 5424977,
+        "first_p95_us": 12369,
+        "last_p95_us": 12875,
+        "largest_initial_chunk_bytes": 45057,
+        "initial_bytes": 184673,
+        "final_bytes": 742667,
+        "recovered": true
+      },
+      {
+        "paths": 2048,
+        "workers": 4,
+        "commands": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "wall_us": 4074244,
+        "first_p95_us": 9637,
+        "last_p95_us": 9158,
+        "largest_initial_chunk_bytes": 11001,
+        "initial_bytes": 45151,
+        "final_bytes": 652294,
+        "recovered": false
+      },
+      {
+        "paths": 2048,
+        "workers": 4,
+        "commands": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "wall_us": 5541856,
+        "first_p95_us": 14453,
+        "last_p95_us": 11616,
+        "largest_initial_chunk_bytes": 45057,
+        "initial_bytes": 184673,
+        "final_bytes": 742667,
+        "recovered": true
+      }
+    ],
+    "after": [
+      {
+        "paths": 2048,
+        "workers": 4,
+        "commands": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "wall_us": 3998821,
+        "first_p95_us": 8847,
+        "last_p95_us": 9559,
+        "largest_initial_chunk_bytes": 11001,
+        "initial_bytes": 45151,
+        "final_bytes": 652294,
+        "recovered": false
+      },
+      {
+        "paths": 2048,
+        "workers": 4,
+        "commands": [
+          512,
+          511,
+          511,
+          514
+        ],
+        "wall_us": 137775647,
+        "first_p95_us": 17842,
+        "last_p95_us": 11069,
+        "largest_initial_chunk_bytes": 11001,
+        "initial_bytes": 184677,
+        "final_bytes": 742667,
+        "recovered": true
+      },
+      {
+        "paths": 2048,
+        "workers": 4,
+        "commands": [
+          513,
+          511,
+          511,
+          513
+        ],
+        "wall_us": 4367407,
+        "first_p95_us": 10307,
+        "last_p95_us": 9373,
+        "largest_initial_chunk_bytes": 11001,
+        "initial_bytes": 45151,
+        "final_bytes": 652294,
+        "recovered": false
+      },
+      {
+        "paths": 2048,
+        "workers": 4,
+        "commands": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "wall_us": 4857032,
+        "first_p95_us": 10633,
+        "last_p95_us": 10451,
+        "largest_initial_chunk_bytes": 11001,
+        "initial_bytes": 184677,
+        "final_bytes": 742667,
+        "recovered": true
+      },
+      {
+        "paths": 2048,
+        "workers": 4,
+        "commands": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "wall_us": 4075752,
+        "first_p95_us": 9872,
+        "last_p95_us": 9740,
+        "largest_initial_chunk_bytes": 11001,
+        "initial_bytes": 45151,
+        "final_bytes": 652294,
+        "recovered": false
+      },
+      {
+        "paths": 2048,
+        "workers": 4,
+        "commands": [
+          513,
+          512,
+          512,
+          511
+        ],
+        "wall_us": 4810379,
+        "first_p95_us": 11858,
+        "last_p95_us": 9978,
+        "largest_initial_chunk_bytes": 11001,
+        "initial_bytes": 184677,
+        "final_bytes": 742667,
+        "recovered": true
+      }
+    ]
+  }
+}

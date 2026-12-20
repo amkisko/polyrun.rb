@@ -29,6 +29,7 @@ module Polyrun
 
       suite_name = (suite.nil? || suite.to_s.strip.empty?) ? ENV["POLYRUN_SUITE"] : suite
       merged, applied = Suite.merge(raw, suite_name)
+      Property.unique_keys!(resolved) if merged["quality"].is_a?(Hash) && merged["quality"].key?("property")
       new(path: resolved, raw: merged, suite: applied)
     end
 

@@ -17,8 +17,10 @@ RSpec.describe "configurable tool boundaries" do
 
   it "resolves environment and explicit settings above feature and shared defaults" do
     cfg = Polyrun::Config.new(path: nil, raw: {"workers" => 2, "timeout" => 7, "mutation" => {"workers" => 3}})
-    settings = Polyrun::Config::Tools.resolve(cfg, "mutation", root: @root,
-      env: {"POLYRUN_WORKERS" => "4", "POLYRUN_TIMEOUT" => "9"}, overrides: {workers: 5})
+    settings = expect_success do
+      Polyrun::Config::Tools.resolve(cfg, "mutation", root: @root,
+        env: {"POLYRUN_WORKERS" => "4", "POLYRUN_TIMEOUT" => "9"}, overrides: {workers: 5})
+    end
     expect(settings).to include("enabled" => false, "workers" => 5, "timeout" => 9, "root" => @root)
   end
 
@@ -35,7 +37,7 @@ RSpec.describe "configurable tool boundaries" do
 
   it "keeps the existing quoted top-level worker shortcut usable by the new tools" do
     cfg = Polyrun::Config.new(path: nil, raw: {"workers" => "2"})
-    expect(Polyrun::Config::Tools.resolve(cfg, "mutation", env: {}, root: @root)["workers"]).to eq(2)
+    expect(expect_success { Polyrun::Config::Tools.resolve(cfg, "mutation", env: {}, root: @root) }["workers"]).to eq(2)
   end
 
   it "rejects invalid new shared defaults before ordinary worker execution" do
@@ -50,7 +52,7 @@ RSpec.describe "configurable tool boundaries" do
 
   it "excludes configured source files as well as directories" do
     File.write(File.join(@root, "lib/generated.rb"), "class Generated; def call; true; end; end")
-    graph = Polyrun::Graph::Index.new(@root, settings: {"source_exclude" => ["lib/generated.rb"]}).call
+    graph = expect_success { Polyrun::Graph::Index.new(@root, settings: {"source_exclude" => ["lib/generated.rb"]}).call }
     expect(graph["methods"].map { |method| method["subject"] }).to eq(["Account.value"])
   end
 
@@ -99,7 +101,7 @@ RSpec.describe "configurable tool boundaries" do
 
   it "enforces configurable copy and worker limits before mutation execution" do
     command = [Gem.ruby, "-Ilib", "-raccount", "-e", "abort unless Account.value == 2"]
-    runner = Polyrun::Mutation::Runner.new(root: @root, arguments: command, settings: {"max_copy_bytes" => 1})
+    runner = expect_success { Polyrun::Mutation::Runner.new(root: @root, arguments: command, settings: {"max_copy_bytes" => 1}) }
     expect { runner.call(["Account.value"]) }.to raise_error(ArgumentError, /copy budget/)
     expect { Polyrun::Mutation::Runner.new(root: @root, workers: 2, settings: {"max_workers" => 1}) }.to raise_error(ArgumentError, /maximum/)
   end

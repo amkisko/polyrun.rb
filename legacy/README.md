@@ -47,6 +47,8 @@ polyrun env --shard 1 --total 2 --database 'store_test_%{shard}'
 
 `plan` emits the selected paths as JSON. Strategies include sorted `round_robin`, `preserve_order_round_robin`, timing-aware `lazy_robin` and `cost_binpack`, and `hrw` rendezvous hashing. A timing file implies `cost_binpack` unless a strategy is given.
 
+Timing lookups resolve symlinks in existing parent directories. The plan keeps the paths supplied to the command. Cost-based strategies estimate missing durations from the mean of measured weights. A timing file with no measured runs cannot supply estimates. Use `--strategy round_robin` to distribute paths without estimates.
+
 `ci-shard-run`, `ci-shard-rspec`, and `ci-shard-sus` run the selected global shard. Set `POLYRUN_SHARD_INDEX` and `POLYRUN_SHARD_TOTAL` in the CI job or pass `--shard` and `--total`. With multiple local workers, `POLYRUN_SHARD_MATRIX_INDEX` and `POLYRUN_SHARD_MATRIX_TOTAL` identify the global shard.
 
 ## Configure and prepare
@@ -74,7 +76,7 @@ polyrun report-coverage -i reports/merged.json -o reports/formats
 
 By default, the merge reads `coverage/polyrun-fragment-*.json`, writes `coverage/polyrun-merged.json`, and prints a line coverage summary. Repeat `-i` to combine files and quoted globs. Supported formats are JSON, LCOV, Cobertura, console, HTML, CSV, and Markdown.
 
-Supply SimpleCov-shaped fragments with a top-level `coverage` object or a `coverage` object per suite. The merge adds line hits, preserves `null` for non-executable lines and retains `"ignored"` lines. Branch data is merged on a best-effort basis. Supply fragments from a coverage tool that runs on your Ruby version or try the fixtures in this checkout's `legacy/examples/`.
+Supply SimpleCov-shaped fragments with a top-level `coverage` object or a `coverage` object per suite. The merge adds line hits, preserves `null` for non-executable lines and retains `"ignored"` lines. For each file, use either branch maps or an array of branch records across all fragments. Mixing the two, changing a counter into a decision map, or supplying invalid counts or incomplete records stops the merge with exit 2 and preserves the previous report. Supply fragments from a coverage tool that runs on your Ruby version or try the fixtures in this checkout's `legacy/examples/`.
 
 ## Timing and test results
 
@@ -85,7 +87,9 @@ polyrun merge-failures -i 'reports/failure-*.jsonl' --format json
 polyrun report-junit -i 'reports/rspec-*.json'
 ```
 
-Timing input can contain elapsed seconds or aggregate statistics per path. Failure merging accepts worker JSONL or RSpec JSON. JUnit accepts RSpec JSON or Polyrun testcase JSON and exports XML, CSV, or Markdown.
+Timing input can contain elapsed seconds or aggregate statistics per path. Records with `runs: 0` contribute failures and timeouts only. A measured duration of zero still counts in the plan.
+
+Failure merging accepts worker JSONL or RSpec JSON. JUnit accepts RSpec JSON or Polyrun testcase JSON and exports XML, CSV, or Markdown. Each RSpec input with errors outside examples contributes one suite error row with the reported count. Supplied example, failure, and pending counts must agree with the examples. Invalid reports and output paths referring to an input, including through symbolic or hard links, return exit 2 without replacing the input or previous report.
 
 ## Support limits
 

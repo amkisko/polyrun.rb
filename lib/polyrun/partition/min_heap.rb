@@ -11,6 +11,13 @@ module Polyrun
         sift_up(@a.size - 1)
       end
 
+      def add_to_min(weight)
+        minimum = @a.fetch(0)
+        minimum[0] += weight
+        sift_down(0)
+        minimum[1]
+      end
+
       def pop_min
         return nil if @a.empty?
 

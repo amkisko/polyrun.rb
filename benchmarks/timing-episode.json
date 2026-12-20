@@ -1,0 +1,1100 @@
+{
+  "started_at": "2026-12-19T09:29:21.051141+00:00",
+  "revision": "85f03750f377fd0b5fe9fff949f862a99cefecc4",
+  "machine": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [arm64-darwin24]",
+  "memory_probe_class": "process_lifetime",
+  "network": "not_in_scope",
+  "primary": "allocated_objects",
+  "headroom": 1.15,
+  "basis": "max, gate on medians",
+  "load": [
+    512,
+    2048
+  ],
+  "iterations": [
+    {
+      "started_at": "2026-12-19T09:29:54.396776+00:00",
+      "hypothesis": "Freeze repeated field names during normalization",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "merge_us": 19352,
+          "rank_us": 6669,
+          "reload_us": 51906,
+          "wall_us": 215705,
+          "cpu_us": 214135,
+          "allocated_objects": 1246386,
+          "storage_bytes": 470311,
+          "rss_bytes": 28901376
+        },
+        {
+          "merge_us": 20101,
+          "rank_us": 4983,
+          "reload_us": 49296,
+          "wall_us": 212094,
+          "cpu_us": 211104,
+          "allocated_objects": 1246386,
+          "storage_bytes": 470311,
+          "rss_bytes": 29474816
+        },
+        {
+          "merge_us": 20839,
+          "rank_us": 5707,
+          "reload_us": 65423,
+          "wall_us": 235351,
+          "cpu_us": 232564,
+          "allocated_objects": 1246386,
+          "storage_bytes": 470311,
+          "rss_bytes": 29343744
+        }
+      ],
+      "candidate": [
+        {
+          "merge_us": 10360,
+          "rank_us": 3829,
+          "reload_us": 42186,
+          "wall_us": 164843,
+          "cpu_us": 162480,
+          "allocated_objects": 211122,
+          "storage_bytes": 470311,
+          "rss_bytes": 27262976
+        },
+        {
+          "merge_us": 10618,
+          "rank_us": 4014,
+          "reload_us": 34695,
+          "wall_us": 146231,
+          "cpu_us": 144889,
+          "allocated_objects": 211122,
+          "storage_bytes": 470311,
+          "rss_bytes": 27525120
+        },
+        {
+          "merge_us": 10236,
+          "rank_us": 3836,
+          "reload_us": 50750,
+          "wall_us": 168219,
+          "cpu_us": 167129,
+          "allocated_objects": 211122,
+          "storage_bytes": 470311,
+          "rss_bytes": 27213824
+        }
+      ],
+      "source": "afd2c05450ad502799a36236f19fbc43270a984c90e745f74e83ad010683e68a",
+      "limit": 1245139,
+      "failures": [
+        "reload_us"
+      ],
+      "finished_at": "2026-12-19T09:29:57.135864+00:00"
+    },
+    {
+      "started_at": "2026-12-19T09:29:57.178500+00:00",
+      "hypothesis": "Carry event counters in locals instead of an extra hash per pair",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "merge_us": 19801,
+          "rank_us": 5475,
+          "reload_us": 59606,
+          "wall_us": 234316,
+          "cpu_us": 231880,
+          "allocated_objects": 1246386,
+          "storage_bytes": 470311,
+          "rss_bytes": 29261824
+        },
+        {
+          "merge_us": 21086,
+          "rank_us": 5546,
+          "reload_us": 43677,
+          "wall_us": 208175,
+          "cpu_us": 207233,
+          "allocated_objects": 1246386,
+          "storage_bytes": 470311,
+          "rss_bytes": 29917184
+        },
+        {
+          "merge_us": 21267,
+          "rank_us": 5628,
+          "reload_us": 43961,
+          "wall_us": 208618,
+          "cpu_us": 207422,
+          "allocated_objects": 1246386,
+          "storage_bytes": 470311,
+          "rss_bytes": 29212672
+        }
+      ],
+      "candidate": [
+        {
+          "merge_us": 18965,
+          "rank_us": 6266,
+          "reload_us": 50479,
+          "wall_us": 208100,
+          "cpu_us": 206637,
+          "allocated_objects": 1218738,
+          "storage_bytes": 470311,
+          "rss_bytes": 28246016
+        },
+        {
+          "merge_us": 19594,
+          "rank_us": 5106,
+          "reload_us": 49696,
+          "wall_us": 217241,
+          "cpu_us": 215863,
+          "allocated_objects": 1218738,
+          "storage_bytes": 470311,
+          "rss_bytes": 28131328
+        },
+        {
+          "merge_us": 19008,
+          "rank_us": 6806,
+          "reload_us": 48640,
+          "wall_us": 211751,
+          "cpu_us": 210185,
+          "allocated_objects": 1218738,
+          "storage_bytes": 470311,
+          "rss_bytes": 27934720
+        }
+      ],
+      "source": "571945090521c598abf239c7752a2804c26b957fd6048ba0939968b69b452c47",
+      "limit": 1245139,
+      "failures": [
+        "reload_us",
+        "wall_us",
+        "cpu_us"
+      ],
+      "finished_at": "2026-12-19T09:29:59.953179+00:00"
+    },
+    {
+      "started_at": "2026-12-19T09:30:00.001218+00:00",
+      "hypothesis": "Resolve each parent directory once per timing load",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "merge_us": 21938,
+          "rank_us": 6892,
+          "reload_us": 57506,
+          "wall_us": 236318,
+          "cpu_us": 232811,
+          "allocated_objects": 1246386,
+          "storage_bytes": 470311,
+          "rss_bytes": 29327360
+        },
+        {
+          "merge_us": 20540,
+          "rank_us": 5217,
+          "reload_us": 49894,
+          "wall_us": 220841,
+          "cpu_us": 214946,
+          "allocated_objects": 1246386,
+          "storage_bytes": 470311,
+          "rss_bytes": 29147136
+        },
+        {
+          "merge_us": 19037,
+          "rank_us": 6586,
+          "reload_us": 37124,
+          "wall_us": 184685,
+          "cpu_us": 183594,
+          "allocated_objects": 1246386,
+          "storage_bytes": 470311,
+          "rss_bytes": 28672000
+        }
+      ],
+      "candidate": [
+        {
+          "merge_us": 21794,
+          "rank_us": 6977,
+          "reload_us": 13079,
+          "wall_us": 122754,
+          "cpu_us": 120701,
+          "allocated_objects": 1234110,
+          "storage_bytes": 470311,
+          "rss_bytes": 27885568
+        },
+        {
+          "merge_us": 21962,
+          "rank_us": 6909,
+          "reload_us": 13037,
+          "wall_us": 123283,
+          "cpu_us": 120623,
+          "allocated_objects": 1234110,
+          "storage_bytes": 470311,
+          "rss_bytes": 29016064
+        },
+        {
+          "merge_us": 19779,
+          "rank_us": 6380,
+          "reload_us": 10850,
+          "wall_us": 109796,
+          "cpu_us": 109482,
+          "allocated_objects": 1234110,
+          "storage_bytes": 470311,
+          "rss_bytes": 28655616
+        }
+      ],
+      "source": "509b07f28511241dcca76c227bc9cd9958ca9dac69622202171dfe66cc5e94a9",
+      "limit": 1245139,
+      "failures": [],
+      "finished_at": "2026-12-19T09:30:02.349932+00:00"
+    },
+    {
+      "started_at": "2026-12-19T09:30:02.440239+00:00",
+      "hypothesis": "Use normalized weights directly in ranked summaries",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "merge_us": 19976,
+          "rank_us": 5547,
+          "reload_us": 11929,
+          "wall_us": 112110,
+          "cpu_us": 111159,
+          "allocated_objects": 1234110,
+          "storage_bytes": 470311,
+          "rss_bytes": 29409280
+        },
+        {
+          "merge_us": 20231,
+          "rank_us": 6568,
+          "reload_us": 11572,
+          "wall_us": 111341,
+          "cpu_us": 111075,
+          "allocated_objects": 1234110,
+          "storage_bytes": 470311,
+          "rss_bytes": 28475392
+        },
+        {
+          "merge_us": 21462,
+          "rank_us": 6958,
+          "reload_us": 12618,
+          "wall_us": 120097,
+          "cpu_us": 118906,
+          "allocated_objects": 1234110,
+          "storage_bytes": 470311,
+          "rss_bytes": 29425664
+        }
+      ],
+      "candidate": [
+        {
+          "merge_us": 18280,
+          "rank_us": 3871,
+          "reload_us": 11515,
+          "wall_us": 100915,
+          "cpu_us": 100501,
+          "allocated_objects": 1123518,
+          "storage_bytes": 470311,
+          "rss_bytes": 27934720
+        },
+        {
+          "merge_us": 21045,
+          "rank_us": 3228,
+          "reload_us": 12061,
+          "wall_us": 107772,
+          "cpu_us": 107075,
+          "allocated_objects": 1123518,
+          "storage_bytes": 470311,
+          "rss_bytes": 27738112
+        },
+        {
+          "merge_us": 20279,
+          "rank_us": 3890,
+          "reload_us": 12599,
+          "wall_us": 106380,
+          "cpu_us": 104985,
+          "allocated_objects": 1123518,
+          "storage_bytes": 470311,
+          "rss_bytes": 28262400
+        }
+      ],
+      "source": "da9839339dba31d80f0ec38980081cfb315d07a0f4049655ae35ad0df00c1f7d",
+      "limit": 1232875,
+      "failures": [],
+      "finished_at": "2026-12-19T09:30:04.298363+00:00"
+    },
+    {
+      "started_at": "2026-12-19T09:30:04.393677+00:00",
+      "hypothesis": "Avoid repeated left summary normalization during fragment reduction",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "merge_us": 21348,
+          "rank_us": 3216,
+          "reload_us": 11611,
+          "wall_us": 105534,
+          "cpu_us": 105112,
+          "allocated_objects": 1123518,
+          "storage_bytes": 470311,
+          "rss_bytes": 30081024
+        },
+        {
+          "merge_us": 19656,
+          "rank_us": 2740,
+          "reload_us": 11817,
+          "wall_us": 102811,
+          "cpu_us": 101562,
+          "allocated_objects": 1123518,
+          "storage_bytes": 470311,
+          "rss_bytes": 30113792
+        },
+        {
+          "merge_us": 21197,
+          "rank_us": 3189,
+          "reload_us": 11675,
+          "wall_us": 104268,
+          "cpu_us": 103595,
+          "allocated_objects": 1123518,
+          "storage_bytes": 470311,
+          "rss_bytes": 29245440
+        }
+      ],
+      "candidate": [
+        {
+          "merge_us": 13778,
+          "rank_us": 2884,
+          "reload_us": 11415,
+          "wall_us": 85854,
+          "cpu_us": 85734,
+          "allocated_objects": 902334,
+          "storage_bytes": 470311,
+          "rss_bytes": 27869184
+        },
+        {
+          "merge_us": 13543,
+          "rank_us": 2997,
+          "reload_us": 12168,
+          "wall_us": 88240,
+          "cpu_us": 87511,
+          "allocated_objects": 902334,
+          "storage_bytes": 470311,
+          "rss_bytes": 27901952
+        },
+        {
+          "merge_us": 13475,
+          "rank_us": 2854,
+          "reload_us": 11554,
+          "wall_us": 84401,
+          "cpu_us": 84267,
+          "allocated_objects": 902334,
+          "storage_bytes": 470311,
+          "rss_bytes": 28180480
+        }
+      ],
+      "source": "01ea921af6a46f618b3075f65567de6b2247114c64ad46c10a854dc1a7f191c6",
+      "limit": 1122394,
+      "failures": [],
+      "finished_at": "2026-12-19T09:30:06.160977+00:00"
+    },
+    {
+      "started_at": "2026-12-19T09:30:17.450665+00:00",
+      "hypothesis": "With cached directories freeze repeated field names during normalization",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "merge_us": 14666,
+          "rank_us": 2974,
+          "reload_us": 12001,
+          "wall_us": 85647,
+          "cpu_us": 85446,
+          "allocated_objects": 902334,
+          "storage_bytes": 470311,
+          "rss_bytes": 29605888
+        },
+        {
+          "merge_us": 13797,
+          "rank_us": 2995,
+          "reload_us": 11326,
+          "wall_us": 83756,
+          "cpu_us": 83521,
+          "allocated_objects": 902334,
+          "storage_bytes": 470311,
+          "rss_bytes": 29573120
+        },
+        {
+          "merge_us": 14064,
+          "rank_us": 3438,
+          "reload_us": 12533,
+          "wall_us": 90428,
+          "cpu_us": 89958,
+          "allocated_objects": 902334,
+          "storage_bytes": 470311,
+          "rss_bytes": 28934144
+        }
+      ],
+      "candidate": [
+        {
+          "merge_us": 7020,
+          "rank_us": 1531,
+          "reload_us": 10430,
+          "wall_us": 57683,
+          "cpu_us": 57530,
+          "allocated_objects": 180414,
+          "storage_bytes": 470311,
+          "rss_bytes": 27197440
+        },
+        {
+          "merge_us": 7199,
+          "rank_us": 1638,
+          "reload_us": 9488,
+          "wall_us": 57112,
+          "cpu_us": 56835,
+          "allocated_objects": 180414,
+          "storage_bytes": 470311,
+          "rss_bytes": 26738688
+        },
+        {
+          "merge_us": 7212,
+          "rank_us": 1675,
+          "reload_us": 9820,
+          "wall_us": 57227,
+          "cpu_us": 57073,
+          "allocated_objects": 180414,
+          "storage_bytes": 470311,
+          "rss_bytes": 27017216
+        }
+      ],
+      "source": "fde0b05108b35be58ced11ea0418a9231eaac19e5a2ab2237215c3cb1211006f",
+      "limit": 901431,
+      "failures": [],
+      "finished_at": "2026-12-19T09:30:18.955659+00:00"
+    },
+    {
+      "started_at": "2026-12-19T09:30:19.036069+00:00",
+      "hypothesis": "With cached directories carry event counters in locals instead of an extra hash per pair",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "merge_us": 7910,
+          "rank_us": 1507,
+          "reload_us": 8498,
+          "wall_us": 57055,
+          "cpu_us": 56911,
+          "allocated_objects": 180414,
+          "storage_bytes": 470311,
+          "rss_bytes": 27885568
+        },
+        {
+          "merge_us": 8462,
+          "rank_us": 1649,
+          "reload_us": 8750,
+          "wall_us": 57661,
+          "cpu_us": 57571,
+          "allocated_objects": 180414,
+          "storage_bytes": 470311,
+          "rss_bytes": 28016640
+        },
+        {
+          "merge_us": 8357,
+          "rank_us": 1615,
+          "reload_us": 8528,
+          "wall_us": 57357,
+          "cpu_us": 57246,
+          "allocated_objects": 180414,
+          "storage_bytes": 470311,
+          "rss_bytes": 27197440
+        }
+      ],
+      "candidate": [
+        {
+          "merge_us": 7730,
+          "rank_us": 1279,
+          "reload_us": 8383,
+          "wall_us": 52981,
+          "cpu_us": 52874,
+          "allocated_objects": 171198,
+          "storage_bytes": 470311,
+          "rss_bytes": 26591232
+        },
+        {
+          "merge_us": 8278,
+          "rank_us": 1247,
+          "reload_us": 8385,
+          "wall_us": 53825,
+          "cpu_us": 53776,
+          "allocated_objects": 171198,
+          "storage_bytes": 470311,
+          "rss_bytes": 26509312
+        },
+        {
+          "merge_us": 8306,
+          "rank_us": 1238,
+          "reload_us": 8666,
+          "wall_us": 54385,
+          "cpu_us": 54247,
+          "allocated_objects": 171198,
+          "storage_bytes": 470311,
+          "rss_bytes": 27590656
+        }
+      ],
+      "source": "4edb96ab94817a04d5882292d5aa3ac6177730aed99d642dff05c1ecfa523f32",
+      "limit": 180233,
+      "failures": [],
+      "finished_at": "2026-12-19T09:30:20.406641+00:00"
+    },
+    {
+      "started_at": "2026-12-19T09:30:20.487772+00:00",
+      "hypothesis": "Read JSON fragments directly through JSON.load_file",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "merge_us": 7862,
+          "rank_us": 1244,
+          "reload_us": 8665,
+          "wall_us": 54673,
+          "cpu_us": 54573,
+          "allocated_objects": 171198,
+          "storage_bytes": 470311,
+          "rss_bytes": 27508736
+        },
+        {
+          "merge_us": 8811,
+          "rank_us": 1274,
+          "reload_us": 8940,
+          "wall_us": 56262,
+          "cpu_us": 56007,
+          "allocated_objects": 171198,
+          "storage_bytes": 470311,
+          "rss_bytes": 28164096
+        },
+        {
+          "merge_us": 8529,
+          "rank_us": 1275,
+          "reload_us": 8965,
+          "wall_us": 56044,
+          "cpu_us": 55893,
+          "allocated_objects": 171198,
+          "storage_bytes": 470311,
+          "rss_bytes": 27394048
+        }
+      ],
+      "candidate": [
+        {
+          "merge_us": 8607,
+          "rank_us": 1331,
+          "reload_us": 8614,
+          "wall_us": 55844,
+          "cpu_us": 55699,
+          "allocated_objects": 171225,
+          "storage_bytes": 470311,
+          "rss_bytes": 26918912
+        },
+        {
+          "merge_us": 7526,
+          "rank_us": 1255,
+          "reload_us": 8515,
+          "wall_us": 53059,
+          "cpu_us": 52924,
+          "allocated_objects": 171225,
+          "storage_bytes": 470311,
+          "rss_bytes": 26935296
+        },
+        {
+          "merge_us": 8244,
+          "rank_us": 1247,
+          "reload_us": 8987,
+          "wall_us": 55626,
+          "cpu_us": 55446,
+          "allocated_objects": 171225,
+          "storage_bytes": 470311,
+          "rss_bytes": 27033600
+        }
+      ],
+      "source": "f1c1e79f22fcf16266d8abb20d323fcc42b7acd60296b102aebf708c72a6fa44",
+      "limit": 171026,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T09:30:21.871116+00:00"
+    },
+    {
+      "started_at": "2026-12-19T09:30:21.909960+00:00",
+      "hypothesis": "Sort normalized ranking pairs in place",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "merge_us": 8439,
+          "rank_us": 1229,
+          "reload_us": 8513,
+          "wall_us": 55280,
+          "cpu_us": 55051,
+          "allocated_objects": 171198,
+          "storage_bytes": 470311,
+          "rss_bytes": 27934720
+        },
+        {
+          "merge_us": 8186,
+          "rank_us": 1331,
+          "reload_us": 9066,
+          "wall_us": 58572,
+          "cpu_us": 57841,
+          "allocated_objects": 171198,
+          "storage_bytes": 470311,
+          "rss_bytes": 28393472
+        },
+        {
+          "merge_us": 7977,
+          "rank_us": 1277,
+          "reload_us": 9209,
+          "wall_us": 55306,
+          "cpu_us": 55216,
+          "allocated_objects": 171198,
+          "storage_bytes": 470311,
+          "rss_bytes": 28114944
+        }
+      ],
+      "candidate": [
+        {
+          "merge_us": 8637,
+          "rank_us": 1716,
+          "reload_us": 8613,
+          "wall_us": 55894,
+          "cpu_us": 55669,
+          "allocated_objects": 171201,
+          "storage_bytes": 470311,
+          "rss_bytes": 26771456
+        },
+        {
+          "merge_us": 8289,
+          "rank_us": 1319,
+          "reload_us": 8833,
+          "wall_us": 55364,
+          "cpu_us": 55243,
+          "allocated_objects": 171201,
+          "storage_bytes": 470311,
+          "rss_bytes": 27279360
+        },
+        {
+          "merge_us": 7644,
+          "rank_us": 1597,
+          "reload_us": 8371,
+          "wall_us": 54719,
+          "cpu_us": 54623,
+          "allocated_objects": 171201,
+          "storage_bytes": 470311,
+          "rss_bytes": 27197440
+        }
+      ],
+      "source": "b52a43d65f092f892a3009c4723d29750e21f3f1366eccfebd49c2d656136885",
+      "limit": 171026,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T09:30:23.335592+00:00"
+    },
+    {
+      "started_at": "2026-12-19T09:30:23.374129+00:00",
+      "hypothesis": "Allocate a trimmed locator only when boundary whitespace is present",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "merge_us": 8151,
+          "rank_us": 1345,
+          "reload_us": 8483,
+          "wall_us": 54200,
+          "cpu_us": 54093,
+          "allocated_objects": 171198,
+          "storage_bytes": 470311,
+          "rss_bytes": 27590656
+        },
+        {
+          "merge_us": 8226,
+          "rank_us": 1287,
+          "reload_us": 8644,
+          "wall_us": 54599,
+          "cpu_us": 54464,
+          "allocated_objects": 171198,
+          "storage_bytes": 470311,
+          "rss_bytes": 28049408
+        },
+        {
+          "merge_us": 8466,
+          "rank_us": 1241,
+          "reload_us": 9061,
+          "wall_us": 56873,
+          "cpu_us": 56755,
+          "allocated_objects": 171198,
+          "storage_bytes": 470311,
+          "rss_bytes": 27820032
+        }
+      ],
+      "candidate": [
+        {
+          "merge_us": 6968,
+          "rank_us": 1281,
+          "reload_us": 10424,
+          "wall_us": 56209,
+          "cpu_us": 55859,
+          "allocated_objects": 158910,
+          "storage_bytes": 470311,
+          "rss_bytes": 27312128
+        },
+        {
+          "merge_us": 6500,
+          "rank_us": 1505,
+          "reload_us": 9756,
+          "wall_us": 54722,
+          "cpu_us": 54549,
+          "allocated_objects": 158910,
+          "storage_bytes": 470311,
+          "rss_bytes": 26787840
+        },
+        {
+          "merge_us": 6698,
+          "rank_us": 1470,
+          "reload_us": 9743,
+          "wall_us": 55867,
+          "cpu_us": 55684,
+          "allocated_objects": 158910,
+          "storage_bytes": 470311,
+          "rss_bytes": 26886144
+        }
+      ],
+      "source": "1689cf00026570135f8892ebfcf470db35232a81250efc0ba59df71bd9dae931",
+      "limit": 171026,
+      "failures": [],
+      "finished_at": "2026-12-19T09:30:24.733668+00:00"
+    },
+    {
+      "started_at": "2026-12-19T09:30:24.816077+00:00",
+      "hypothesis": "Transform parsed rows in place and combine via Hash merge conflict block",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "merge_us": 6469,
+          "rank_us": 1438,
+          "reload_us": 9531,
+          "wall_us": 54323,
+          "cpu_us": 54243,
+          "allocated_objects": 158910,
+          "storage_bytes": 470311,
+          "rss_bytes": 27738112
+        },
+        {
+          "merge_us": 6718,
+          "rank_us": 1668,
+          "reload_us": 9949,
+          "wall_us": 54785,
+          "cpu_us": 54358,
+          "allocated_objects": 158910,
+          "storage_bytes": 470311,
+          "rss_bytes": 27983872
+        },
+        {
+          "merge_us": 6327,
+          "rank_us": 1666,
+          "reload_us": 9977,
+          "wall_us": 54097,
+          "cpu_us": 54028,
+          "allocated_objects": 158910,
+          "storage_bytes": 470311,
+          "rss_bytes": 28000256
+        }
+      ],
+      "candidate": [
+        {
+          "merge_us": 6589,
+          "rank_us": 1427,
+          "reload_us": 9592,
+          "wall_us": 55859,
+          "cpu_us": 55637,
+          "allocated_objects": 158136,
+          "storage_bytes": 470311,
+          "rss_bytes": 27951104
+        },
+        {
+          "merge_us": 7319,
+          "rank_us": 1246,
+          "reload_us": 9710,
+          "wall_us": 55673,
+          "cpu_us": 55461,
+          "allocated_objects": 158523,
+          "storage_bytes": 470311,
+          "rss_bytes": 27246592
+        },
+        {
+          "merge_us": 7273,
+          "rank_us": 1497,
+          "reload_us": 9223,
+          "wall_us": 55150,
+          "cpu_us": 54997,
+          "allocated_objects": 158910,
+          "storage_bytes": 470311,
+          "rss_bytes": 26394624
+        }
+      ],
+      "source": "ae7dbcbceaf64638dc4eef2c22630e3c59efc1baf3b865bdfb565bb161834a81",
+      "limit": 158751,
+      "failures": [],
+      "finished_at": "2026-12-19T09:30:26.174453+00:00"
+    },
+    {
+      "started_at": "2026-12-19T09:31:50.970721+00:00",
+      "hypothesis": "Reuse expanded file paths when the cached directory is already canonical",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "merge_us": 6601,
+          "rank_us": 1370,
+          "reload_us": 8553,
+          "wall_us": 52616,
+          "cpu_us": 52492,
+          "allocated_objects": 158910,
+          "storage_bytes": 470311,
+          "rss_bytes": 28033024
+        },
+        {
+          "merge_us": 6702,
+          "rank_us": 1381,
+          "reload_us": 8568,
+          "wall_us": 52641,
+          "cpu_us": 52525,
+          "allocated_objects": 158910,
+          "storage_bytes": 470311,
+          "rss_bytes": 27951104
+        },
+        {
+          "merge_us": 6363,
+          "rank_us": 1346,
+          "reload_us": 8612,
+          "wall_us": 51512,
+          "cpu_us": 51361,
+          "allocated_objects": 158910,
+          "storage_bytes": 470311,
+          "rss_bytes": 27820032
+        }
+      ],
+      "candidate": [
+        {
+          "merge_us": 7101,
+          "rank_us": 1301,
+          "reload_us": 8246,
+          "wall_us": 50811,
+          "cpu_us": 50607,
+          "allocated_objects": 134334,
+          "storage_bytes": 470311,
+          "rss_bytes": 26624000
+        },
+        {
+          "merge_us": 6339,
+          "rank_us": 1239,
+          "reload_us": 7834,
+          "wall_us": 48485,
+          "cpu_us": 48360,
+          "allocated_objects": 134334,
+          "storage_bytes": 470311,
+          "rss_bytes": 26476544
+        },
+        {
+          "merge_us": 6399,
+          "rank_us": 1248,
+          "reload_us": 8306,
+          "wall_us": 49079,
+          "cpu_us": 48992,
+          "allocated_objects": 134334,
+          "storage_bytes": 470311,
+          "rss_bytes": 27017216
+        }
+      ],
+      "source": "f76195e28d29274d55d11c3e6a1a7efb744d0ea18aad35d502460a5a18a6627a",
+      "limit": 158751,
+      "failures": [],
+      "finished_at": "2026-12-19T09:31:52.355192+00:00"
+    }
+  ],
+  "source": "66bd19d525b9223e8e2b4c80fe688508e9009b315662b5e23929a8d575cf1619",
+  "calibration": {
+    "calibration": {
+      "merge_us": 19,
+      "rank_us": 119,
+      "reload_us": 219
+    },
+    "direct": {
+      "merge_us": 4915,
+      "rank_us": 1381,
+      "reload_us": 9781,
+      "wall_us": 46046,
+      "cpu_us": 45464,
+      "allocated_objects": 311730,
+      "storage_bytes": 116200,
+      "digest": "e8db6c052bd5509316cefadc917a95578559d153fb1e7d1342f627b61c127f6a"
+    },
+    "rss_bytes": 24068096
+  },
+  "baseline": [
+    {
+      "merge_us": 9413,
+      "rank_us": 2815,
+      "reload_us": 14978,
+      "wall_us": 63495,
+      "cpu_us": 57578,
+      "allocated_objects": 311730,
+      "storage_bytes": 116200,
+      "digest": "e8db6c052bd5509316cefadc917a95578559d153fb1e7d1342f627b61c127f6a",
+      "rss_bytes": 24313856
+    },
+    {
+      "merge_us": 4645,
+      "rank_us": 1280,
+      "reload_us": 9238,
+      "wall_us": 44735,
+      "cpu_us": 44670,
+      "allocated_objects": 311730,
+      "storage_bytes": 116200,
+      "digest": "e8db6c052bd5509316cefadc917a95578559d153fb1e7d1342f627b61c127f6a",
+      "rss_bytes": 23904256
+    },
+    {
+      "merge_us": 4672,
+      "rank_us": 1376,
+      "reload_us": 8878,
+      "wall_us": 44547,
+      "cpu_us": 44132,
+      "allocated_objects": 311730,
+      "storage_bytes": 116200,
+      "digest": "e8db6c052bd5509316cefadc917a95578559d153fb1e7d1342f627b61c127f6a",
+      "rss_bytes": 24330240
+    }
+  ],
+  "stress": [
+    {
+      "merge_us": 19139,
+      "rank_us": 5612,
+      "reload_us": 35103,
+      "wall_us": 181716,
+      "cpu_us": 180598,
+      "allocated_objects": 1246386,
+      "storage_bytes": 470311,
+      "digest": "bdc0c85af09334da30a0c88168da8e84f1f804d38de1210ec54ee5b71f174bb6",
+      "rss_bytes": 27475968
+    },
+    {
+      "merge_us": 19131,
+      "rank_us": 6328,
+      "reload_us": 34035,
+      "wall_us": 176943,
+      "cpu_us": 176063,
+      "allocated_objects": 1246386,
+      "storage_bytes": 470311,
+      "digest": "bdc0c85af09334da30a0c88168da8e84f1f804d38de1210ec54ee5b71f174bb6",
+      "rss_bytes": 28409856
+    },
+    {
+      "merge_us": 20846,
+      "rank_us": 6207,
+      "reload_us": 34678,
+      "wall_us": 180694,
+      "cpu_us": 179838,
+      "allocated_objects": 1246386,
+      "storage_bytes": 470311,
+      "digest": "bdc0c85af09334da30a0c88168da8e84f1f804d38de1210ec54ee5b71f174bb6",
+      "rss_bytes": 27197440
+    },
+    {
+      "merge_us": 20291,
+      "rank_us": 6866,
+      "reload_us": 35061,
+      "wall_us": 182959,
+      "cpu_us": 181832,
+      "allocated_objects": 1246386,
+      "storage_bytes": 470311,
+      "digest": "bdc0c85af09334da30a0c88168da8e84f1f804d38de1210ec54ee5b71f174bb6",
+      "rss_bytes": 27623424
+    },
+    {
+      "merge_us": 18522,
+      "rank_us": 6673,
+      "reload_us": 33675,
+      "wall_us": 177493,
+      "cpu_us": 176581,
+      "allocated_objects": 1246386,
+      "storage_bytes": 470311,
+      "digest": "bdc0c85af09334da30a0c88168da8e84f1f804d38de1210ec54ee5b71f174bb6",
+      "rss_bytes": 27983872
+    }
+  ],
+  "ceilings": {
+    "merge_us": 23973,
+    "rank_us": 7896,
+    "reload_us": 40368,
+    "wall_us": 210403,
+    "cpu_us": 209107,
+    "allocated_objects": 158751,
+    "storage_bytes": 540858,
+    "rss_bytes": 32671334
+  },
+  "finished_at": "2026-12-19T09:32:33.170773+00:00",
+  "integrated": [
+    {
+      "merge_us": 8430,
+      "rank_us": 1949,
+      "reload_us": 11173,
+      "wall_us": 62047,
+      "cpu_us": 60267,
+      "allocated_objects": 134334,
+      "storage_bytes": 470311,
+      "digest": "bdc0c85af09334da30a0c88168da8e84f1f804d38de1210ec54ee5b71f174bb6",
+      "rss_bytes": 26689536
+    },
+    {
+      "merge_us": 8562,
+      "rank_us": 1980,
+      "reload_us": 9705,
+      "wall_us": 62506,
+      "cpu_us": 60087,
+      "allocated_objects": 134334,
+      "storage_bytes": 470311,
+      "digest": "bdc0c85af09334da30a0c88168da8e84f1f804d38de1210ec54ee5b71f174bb6",
+      "rss_bytes": 26935296
+    },
+    {
+      "merge_us": 8247,
+      "rank_us": 1943,
+      "reload_us": 9728,
+      "wall_us": 62316,
+      "cpu_us": 59058,
+      "allocated_objects": 134334,
+      "storage_bytes": 470311,
+      "digest": "bdc0c85af09334da30a0c88168da8e84f1f804d38de1210ec54ee5b71f174bb6",
+      "rss_bytes": 26673152
+    },
+    {
+      "merge_us": 8644,
+      "rank_us": 2054,
+      "reload_us": 13943,
+      "wall_us": 72113,
+      "cpu_us": 60748,
+      "allocated_objects": 134334,
+      "storage_bytes": 470311,
+      "digest": "bdc0c85af09334da30a0c88168da8e84f1f804d38de1210ec54ee5b71f174bb6",
+      "rss_bytes": 26427392
+    },
+    {
+      "merge_us": 8443,
+      "rank_us": 2022,
+      "reload_us": 10472,
+      "wall_us": 65675,
+      "cpu_us": 60099,
+      "allocated_objects": 134334,
+      "storage_bytes": 470311,
+      "digest": "bdc0c85af09334da30a0c88168da8e84f1f804d38de1210ec54ee5b71f174bb6",
+      "rss_bytes": 26820608
+    }
+  ],
+  "production": "5c9fa6eb35a08a1627b928fb3175a5548aee1b7f33bc859258b9f342d69cb638",
+  "failures": [],
+  "gate": {
+    "size": 2048,
+    "digest": "bdc0c85af09334da30a0c88168da8e84f1f804d38de1210ec54ee5b71f174bb6",
+    "allocated_objects": 158751
+  }
+}

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Polyrun
   module Reporting
     module Junit
@@ -18,9 +20,10 @@ module Polyrun
 
       def junit_xml_header(doc, cases)
         total_time = cases.sum { |c| (c["time"] || c[:time] || 0).to_f }
-        failures = cases.count { |c| status_of(c) == "failed" }
-        errors = cases.count { |c| status_of(c) == "error" }
-        skipped = cases.count { |c| %w[pending skipped].include?(status_of(c)) }
+        counts = status_counts(cases)
+        failures = counts["failed"]
+        errors = counts["error"]
+        skipped = counts["skipped"]
         tests = cases.size
         lines = []
         lines << %(<?xml version="1.0" encoding="UTF-8"?>)
@@ -30,20 +33,19 @@ module Polyrun
       end
 
       def junit_xml_testcase_line(c)
-        c = c.transform_keys(&:to_s)
-        classname = c["classname"].to_s
+        c = string_keys(c)
+        classname = esc(c["classname"])
+        file = c["file"] ? esc(c["file"]) : classname
         name = c["name"].to_s
         time = (c["time"] || 0).to_f
-        lines = []
-        lines << %(<testcase classname="#{esc(classname)}" name="#{esc(name)}" file="#{esc(c["file"] || classname)}" line="#{esc(c["line"] || "")}" time="#{format_float(time)}">)
+        line = %(<testcase classname="#{classname}" name="#{esc(name)}" file="#{file}" line="#{esc(c["line"] || "")}" time="#{format_float(time)}">)
         case status_of(c)
         when "failed", "error"
-          lines << junit_xml_failure_body(c)
+          line << "\n" << junit_xml_failure_body(c)
         when "pending", "skipped"
-          lines << %(<skipped/>)
+          line << "\n<skipped/>"
         end
-        lines << %(</testcase>)
-        lines.join("\n")
+        line << "\n</testcase>"
       end
 
       def junit_xml_failure_body(c)

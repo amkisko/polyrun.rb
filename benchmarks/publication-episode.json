@@ -1,0 +1,1030 @@
+{
+  "started_at": "2026-12-19T10:36:17.339254+00:00",
+  "revision": "85f03750f377fd0b5fe9fff949f862a99cefecc4",
+  "machine": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [arm64-darwin24]",
+  "memory_probe_class": "process_lifetime",
+  "network": "not_in_scope",
+  "primary": "allocated_objects",
+  "headroom": 1.15,
+  "basis": "max, gate on medians",
+  "load": [
+    512,
+    2048
+  ],
+  "iterations": [
+    {
+      "started_at": "2026-12-19T10:36:44.027686+00:00",
+      "hypothesis": "Reuse canonical rows with normalized floating point seconds",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "xml_us": 8357,
+          "csv_us": 6735,
+          "markdown_us": 10086,
+          "wall_us": 72760,
+          "cpu_us": 72542,
+          "allocated_objects": 370080,
+          "storage_bytes": 885570,
+          "rss_bytes": 32145408
+        },
+        {
+          "xml_us": 12447,
+          "csv_us": 9323,
+          "markdown_us": 11331,
+          "wall_us": 86875,
+          "cpu_us": 83510,
+          "allocated_objects": 370080,
+          "storage_bytes": 885570,
+          "rss_bytes": 31899648
+        },
+        {
+          "xml_us": 15981,
+          "csv_us": 6191,
+          "markdown_us": 11720,
+          "wall_us": 81815,
+          "cpu_us": 71538,
+          "allocated_objects": 370080,
+          "storage_bytes": 885570,
+          "rss_bytes": 31277056
+        }
+      ],
+      "candidate": [
+        {
+          "xml_us": 8650,
+          "csv_us": 5884,
+          "markdown_us": 9447,
+          "wall_us": 71572,
+          "cpu_us": 69685,
+          "allocated_objects": 314781,
+          "storage_bytes": 885570,
+          "rss_bytes": 33374208
+        },
+        {
+          "xml_us": 8606,
+          "csv_us": 5821,
+          "markdown_us": 9324,
+          "wall_us": 70966,
+          "cpu_us": 70057,
+          "allocated_objects": 314781,
+          "storage_bytes": 885570,
+          "rss_bytes": 33144832
+        },
+        {
+          "xml_us": 7767,
+          "csv_us": 5652,
+          "markdown_us": 9565,
+          "wall_us": 67733,
+          "cpu_us": 67636,
+          "allocated_objects": 314781,
+          "storage_bytes": 885570,
+          "rss_bytes": 32014336
+        }
+      ],
+      "source": "f3258ba5152d6895022478b2f8f8f908e082df2a48f5b8b3e0598d2382a22bf5",
+      "limit": 369709,
+      "failures": [],
+      "finished_at": "2026-12-19T10:36:45.895703+00:00"
+    },
+    {
+      "started_at": "2026-12-19T10:36:45.976864+00:00",
+      "hypothesis": "Use common key normalization for Markdown failure fields",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "xml_us": 7935,
+          "csv_us": 5905,
+          "markdown_us": 9299,
+          "wall_us": 68504,
+          "cpu_us": 67825,
+          "allocated_objects": 314784,
+          "storage_bytes": 885570,
+          "rss_bytes": 31850496
+        },
+        {
+          "xml_us": 7792,
+          "csv_us": 5508,
+          "markdown_us": 9286,
+          "wall_us": 67086,
+          "cpu_us": 66974,
+          "allocated_objects": 314781,
+          "storage_bytes": 885570,
+          "rss_bytes": 35438592
+        },
+        {
+          "xml_us": 8168,
+          "csv_us": 5845,
+          "markdown_us": 8687,
+          "wall_us": 67515,
+          "cpu_us": 67441,
+          "allocated_objects": 314784,
+          "storage_bytes": 885570,
+          "rss_bytes": 31735808
+        }
+      ],
+      "candidate": [
+        {
+          "xml_us": 7830,
+          "csv_us": 5618,
+          "markdown_us": 9177,
+          "wall_us": 67230,
+          "cpu_us": 67028,
+          "allocated_objects": 311709,
+          "storage_bytes": 885570,
+          "rss_bytes": 33357824
+        },
+        {
+          "xml_us": 8330,
+          "csv_us": 5494,
+          "markdown_us": 9135,
+          "wall_us": 68168,
+          "cpu_us": 68052,
+          "allocated_objects": 311709,
+          "storage_bytes": 885570,
+          "rss_bytes": 32849920
+        },
+        {
+          "xml_us": 9049,
+          "csv_us": 5448,
+          "markdown_us": 9253,
+          "wall_us": 68674,
+          "cpu_us": 67911,
+          "allocated_objects": 311709,
+          "storage_bytes": 885570,
+          "rss_bytes": 32079872
+        }
+      ],
+      "source": "de5d7f62cc2b51cbc7a9d8cc37ad9fb362be8103c67f956b9333e9dd374e4e72",
+      "limit": 314469,
+      "failures": [],
+      "finished_at": "2026-12-19T10:36:47.464095+00:00"
+    },
+    {
+      "started_at": "2026-12-19T10:36:47.553854+00:00",
+      "hypothesis": "Skip HTML copies for plain XML fields",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "xml_us": 8345,
+          "csv_us": 6271,
+          "markdown_us": 9069,
+          "wall_us": 68101,
+          "cpu_us": 67993,
+          "allocated_objects": 311712,
+          "storage_bytes": 885570,
+          "rss_bytes": 31653888
+        },
+        {
+          "xml_us": 8293,
+          "csv_us": 8418,
+          "markdown_us": 8658,
+          "wall_us": 73089,
+          "cpu_us": 67281,
+          "allocated_objects": 311712,
+          "storage_bytes": 885570,
+          "rss_bytes": 32276480
+        },
+        {
+          "xml_us": 8791,
+          "csv_us": 8570,
+          "markdown_us": 14721,
+          "wall_us": 82154,
+          "cpu_us": 66559,
+          "allocated_objects": 311712,
+          "storage_bytes": 885570,
+          "rss_bytes": 31309824
+        }
+      ],
+      "candidate": [
+        {
+          "xml_us": 8105,
+          "csv_us": 5824,
+          "markdown_us": 8832,
+          "wall_us": 65797,
+          "cpu_us": 65695,
+          "allocated_objects": 293271,
+          "storage_bytes": 885570,
+          "rss_bytes": 33210368
+        },
+        {
+          "xml_us": 8436,
+          "csv_us": 5369,
+          "markdown_us": 8986,
+          "wall_us": 67508,
+          "cpu_us": 67427,
+          "allocated_objects": 293271,
+          "storage_bytes": 885570,
+          "rss_bytes": 32768000
+        },
+        {
+          "xml_us": 9973,
+          "csv_us": 9505,
+          "markdown_us": 11909,
+          "wall_us": 81510,
+          "cpu_us": 66745,
+          "allocated_objects": 293274,
+          "storage_bytes": 885570,
+          "rss_bytes": 31571968
+        }
+      ],
+      "source": "431ddd6eefa068e17e280c4784c0c183420e2aa4eef11e8d8e4d0338cbb52a08",
+      "limit": 311400,
+      "failures": [],
+      "finished_at": "2026-12-19T10:36:49.077015+00:00"
+    },
+    {
+      "started_at": "2026-12-19T10:36:49.187455+00:00",
+      "hypothesis": "Append cases directly into the XML document",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "xml_us": 7963,
+          "csv_us": 13304,
+          "markdown_us": 11064,
+          "wall_us": 85723,
+          "cpu_us": 69707,
+          "allocated_objects": 293271,
+          "storage_bytes": 885570,
+          "rss_bytes": 34930688
+        },
+        {
+          "xml_us": 9066,
+          "csv_us": 8626,
+          "markdown_us": 9684,
+          "wall_us": 76388,
+          "cpu_us": 68648,
+          "allocated_objects": 293273,
+          "storage_bytes": 885570,
+          "rss_bytes": 32391168
+        },
+        {
+          "xml_us": 7768,
+          "csv_us": 6017,
+          "markdown_us": 8931,
+          "wall_us": 67610,
+          "cpu_us": 67402,
+          "allocated_objects": 293271,
+          "storage_bytes": 885570,
+          "rss_bytes": 33177600
+        }
+      ],
+      "candidate": [
+        {
+          "xml_us": 8675,
+          "csv_us": 5740,
+          "markdown_us": 11573,
+          "wall_us": 73189,
+          "cpu_us": 67242,
+          "allocated_objects": 293265,
+          "storage_bytes": 885570,
+          "rss_bytes": 29835264
+        },
+        {
+          "xml_us": 8050,
+          "csv_us": 8587,
+          "markdown_us": 12558,
+          "wall_us": 80115,
+          "cpu_us": 67293,
+          "allocated_objects": 293265,
+          "storage_bytes": 885570,
+          "rss_bytes": 29360128
+        },
+        {
+          "xml_us": 8678,
+          "csv_us": 5462,
+          "markdown_us": 15634,
+          "wall_us": 74858,
+          "cpu_us": 67166,
+          "allocated_objects": 293262,
+          "storage_bytes": 885570,
+          "rss_bytes": 32014336
+        }
+      ],
+      "source": "233eccc4d07e533c7ca7143b1679d201fa903ed2e0d473a2e74bb03517eb99be",
+      "limit": 292977,
+      "failures": [
+        "markdown_us",
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T10:36:50.746783+00:00"
+    },
+    {
+      "started_at": "2026-12-19T10:36:50.789364+00:00",
+      "hypothesis": "Avoid the second temporary Markdown string when escaping line breaks",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "xml_us": 7758,
+          "csv_us": 6403,
+          "markdown_us": 8845,
+          "wall_us": 67113,
+          "cpu_us": 66968,
+          "allocated_objects": 293271,
+          "storage_bytes": 885570,
+          "rss_bytes": 34701312
+        },
+        {
+          "xml_us": 7958,
+          "csv_us": 5871,
+          "markdown_us": 9069,
+          "wall_us": 68902,
+          "cpu_us": 68789,
+          "allocated_objects": 293271,
+          "storage_bytes": 885570,
+          "rss_bytes": 33669120
+        },
+        {
+          "xml_us": 7583,
+          "csv_us": 6234,
+          "markdown_us": 8901,
+          "wall_us": 67501,
+          "cpu_us": 67384,
+          "allocated_objects": 293271,
+          "storage_bytes": 885570,
+          "rss_bytes": 34340864
+        }
+      ],
+      "candidate": [
+        {
+          "xml_us": 7745,
+          "csv_us": 6573,
+          "markdown_us": 9386,
+          "wall_us": 68816,
+          "cpu_us": 68648,
+          "allocated_objects": 280983,
+          "storage_bytes": 885570,
+          "rss_bytes": 35143680
+        },
+        {
+          "xml_us": 7756,
+          "csv_us": 5878,
+          "markdown_us": 9333,
+          "wall_us": 68290,
+          "cpu_us": 68139,
+          "allocated_objects": 280983,
+          "storage_bytes": 885570,
+          "rss_bytes": 33128448
+        },
+        {
+          "xml_us": 8037,
+          "csv_us": 6292,
+          "markdown_us": 9488,
+          "wall_us": 69880,
+          "cpu_us": 69458,
+          "allocated_objects": 280986,
+          "storage_bytes": 885570,
+          "rss_bytes": 30228480
+        }
+      ],
+      "source": "11d264bf0f5c991148b3edc8d5e395f66ab48f14a86214d08a5ffdfc374c3a75",
+      "limit": 292977,
+      "failures": [],
+      "finished_at": "2026-12-19T10:36:52.292294+00:00"
+    },
+    {
+      "started_at": "2026-12-19T10:36:52.373683+00:00",
+      "hypothesis": "Append CSV rows directly to the document",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "xml_us": 9148,
+          "csv_us": 6127,
+          "markdown_us": 9179,
+          "wall_us": 70400,
+          "cpu_us": 70312,
+          "allocated_objects": 280986,
+          "storage_bytes": 885570,
+          "rss_bytes": 32309248
+        },
+        {
+          "xml_us": 7789,
+          "csv_us": 5778,
+          "markdown_us": 9368,
+          "wall_us": 67485,
+          "cpu_us": 67371,
+          "allocated_objects": 280982,
+          "storage_bytes": 885570,
+          "rss_bytes": 33882112
+        },
+        {
+          "xml_us": 8924,
+          "csv_us": 6830,
+          "markdown_us": 9853,
+          "wall_us": 73046,
+          "cpu_us": 72911,
+          "allocated_objects": 280986,
+          "storage_bytes": 885570,
+          "rss_bytes": 32964608
+        }
+      ],
+      "candidate": [
+        {
+          "xml_us": 7767,
+          "csv_us": 5751,
+          "markdown_us": 9305,
+          "wall_us": 68171,
+          "cpu_us": 68079,
+          "allocated_objects": 280977,
+          "storage_bytes": 885570,
+          "rss_bytes": 30588928
+        },
+        {
+          "xml_us": 7689,
+          "csv_us": 5794,
+          "markdown_us": 9515,
+          "wall_us": 69228,
+          "cpu_us": 69145,
+          "allocated_objects": 280977,
+          "storage_bytes": 885570,
+          "rss_bytes": 31145984
+        },
+        {
+          "xml_us": 7745,
+          "csv_us": 5635,
+          "markdown_us": 9296,
+          "wall_us": 68075,
+          "cpu_us": 67827,
+          "allocated_objects": 280977,
+          "storage_bytes": 885570,
+          "rss_bytes": 30588928
+        }
+      ],
+      "source": "caade07a8910a5edc6f04aba2985a3e78dbc6b22e5fbfa741fc2ec5410f44e63",
+      "limit": 280705,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T10:36:53.854394+00:00"
+    },
+    {
+      "started_at": "2026-12-19T10:36:53.892221+00:00",
+      "hypothesis": "Append escaped Markdown cells without a joined row copy",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "xml_us": 8251,
+          "csv_us": 5418,
+          "markdown_us": 10229,
+          "wall_us": 68464,
+          "cpu_us": 68341,
+          "allocated_objects": 280984,
+          "storage_bytes": 885570,
+          "rss_bytes": 33013760
+        },
+        {
+          "xml_us": 8201,
+          "csv_us": 5348,
+          "markdown_us": 8897,
+          "wall_us": 66983,
+          "cpu_us": 66892,
+          "allocated_objects": 280983,
+          "storage_bytes": 885570,
+          "rss_bytes": 34422784
+        },
+        {
+          "xml_us": 7733,
+          "csv_us": 6141,
+          "markdown_us": 9330,
+          "wall_us": 67155,
+          "cpu_us": 66854,
+          "allocated_objects": 280982,
+          "storage_bytes": 885570,
+          "rss_bytes": 33538048
+        }
+      ],
+      "candidate": [
+        {
+          "xml_us": 8158,
+          "csv_us": 5755,
+          "markdown_us": 8846,
+          "wall_us": 66810,
+          "cpu_us": 66751,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 31227904
+        },
+        {
+          "xml_us": 7820,
+          "csv_us": 5700,
+          "markdown_us": 9117,
+          "wall_us": 66639,
+          "cpu_us": 66541,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 29949952
+        },
+        {
+          "xml_us": 7939,
+          "csv_us": 5970,
+          "markdown_us": 8906,
+          "wall_us": 68116,
+          "cpu_us": 67863,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 31309824
+        }
+      ],
+      "source": "ff21ecbe372354821e459eb186fe3d3c7372e45d776c417975bfd82205abb265",
+      "limit": 280702,
+      "failures": [],
+      "finished_at": "2026-12-19T10:36:55.325102+00:00"
+    },
+    {
+      "started_at": "2026-12-19T10:36:55.403346+00:00",
+      "hypothesis": "Format decimal times with the fixed string template",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "xml_us": 8355,
+          "csv_us": 6429,
+          "markdown_us": 9773,
+          "wall_us": 69723,
+          "cpu_us": 69466,
+          "allocated_objects": 262478,
+          "storage_bytes": 885570,
+          "rss_bytes": 34144256
+        },
+        {
+          "xml_us": 7837,
+          "csv_us": 6121,
+          "markdown_us": 9633,
+          "wall_us": 68280,
+          "cpu_us": 68073,
+          "allocated_objects": 262480,
+          "storage_bytes": 885570,
+          "rss_bytes": 32325632
+        },
+        {
+          "xml_us": 8651,
+          "csv_us": 6314,
+          "markdown_us": 11241,
+          "wall_us": 70885,
+          "cpu_us": 67076,
+          "allocated_objects": 262478,
+          "storage_bytes": 885570,
+          "rss_bytes": 33521664
+        }
+      ],
+      "candidate": [
+        {
+          "xml_us": 7977,
+          "csv_us": 5950,
+          "markdown_us": 8916,
+          "wall_us": 68505,
+          "cpu_us": 68257,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 30556160
+        },
+        {
+          "xml_us": 8795,
+          "csv_us": 6437,
+          "markdown_us": 9471,
+          "wall_us": 71023,
+          "cpu_us": 70567,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 32145408
+        },
+        {
+          "xml_us": 7569,
+          "csv_us": 6445,
+          "markdown_us": 8888,
+          "wall_us": 68644,
+          "cpu_us": 68558,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 31637504
+        }
+      ],
+      "source": "9d3c37b25b3dd344bb656ffdfff24dbafbd0c288e3d609d8a8e39c8619c1a6ff",
+      "limit": 262215,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T10:36:56.884222+00:00"
+    },
+    {
+      "started_at": "2026-12-19T10:36:56.927472+00:00",
+      "hypothesis": "Collect Markdown failure rows in one pass",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "xml_us": 8223,
+          "csv_us": 6357,
+          "markdown_us": 9017,
+          "wall_us": 67907,
+          "cpu_us": 67803,
+          "allocated_objects": 262478,
+          "storage_bytes": 885570,
+          "rss_bytes": 33898496
+        },
+        {
+          "xml_us": 9514,
+          "csv_us": 8464,
+          "markdown_us": 12540,
+          "wall_us": 75908,
+          "cpu_us": 69109,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 30605312
+        },
+        {
+          "xml_us": 10052,
+          "csv_us": 7703,
+          "markdown_us": 9008,
+          "wall_us": 73565,
+          "cpu_us": 69268,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 30244864
+        }
+      ],
+      "candidate": [
+        {
+          "xml_us": 10609,
+          "csv_us": 8894,
+          "markdown_us": 9790,
+          "wall_us": 75618,
+          "cpu_us": 68203,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 30687232
+        },
+        {
+          "xml_us": 8215,
+          "csv_us": 6328,
+          "markdown_us": 9806,
+          "wall_us": 70227,
+          "cpu_us": 68571,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 31064064
+        },
+        {
+          "xml_us": 9469,
+          "csv_us": 9518,
+          "markdown_us": 10852,
+          "wall_us": 74653,
+          "cpu_us": 67053,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 31588352
+        }
+      ],
+      "source": "0add5b25a64c78927326249b31e94613cdb0ce43c05ed4b4281ede2fea2b64a3",
+      "limit": 262219,
+      "failures": [
+        "csv_us",
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T10:36:58.454285+00:00"
+    },
+    {
+      "started_at": "2026-12-19T10:36:58.494392+00:00",
+      "hypothesis": "Skip quote replacement for CSV fields with separators but no quotes",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "xml_us": 8207,
+          "csv_us": 6422,
+          "markdown_us": 9256,
+          "wall_us": 66751,
+          "cpu_us": 66643,
+          "allocated_objects": 262478,
+          "storage_bytes": 885570,
+          "rss_bytes": 33570816
+        },
+        {
+          "xml_us": 8112,
+          "csv_us": 6212,
+          "markdown_us": 8945,
+          "wall_us": 68239,
+          "cpu_us": 68174,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 30457856
+        },
+        {
+          "xml_us": 8162,
+          "csv_us": 6086,
+          "markdown_us": 9171,
+          "wall_us": 67312,
+          "cpu_us": 67141,
+          "allocated_objects": 262478,
+          "storage_bytes": 885570,
+          "rss_bytes": 33865728
+        }
+      ],
+      "candidate": [
+        {
+          "xml_us": 8373,
+          "csv_us": 8579,
+          "markdown_us": 9269,
+          "wall_us": 73620,
+          "cpu_us": 70285,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 29704192
+        },
+        {
+          "xml_us": 8178,
+          "csv_us": 5890,
+          "markdown_us": 8943,
+          "wall_us": 67871,
+          "cpu_us": 67737,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 31080448
+        },
+        {
+          "xml_us": 8064,
+          "csv_us": 5922,
+          "markdown_us": 8777,
+          "wall_us": 68599,
+          "cpu_us": 68456,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 31342592
+        }
+      ],
+      "source": "3f4e47205ece8fc61e2b3533c1bc724d4912dc8651a1be766728509ada2f75b7",
+      "limit": 262215,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T10:36:59.980326+00:00"
+    },
+    {
+      "started_at": "2026-12-19T10:37:00.018529+00:00",
+      "hypothesis": "Read canonical CSV fields lazily during export",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "xml_us": 7808,
+          "csv_us": 6435,
+          "markdown_us": 10614,
+          "wall_us": 71090,
+          "cpu_us": 69062,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 29982720
+        },
+        {
+          "xml_us": 7593,
+          "csv_us": 6054,
+          "markdown_us": 12013,
+          "wall_us": 69312,
+          "cpu_us": 65424,
+          "allocated_objects": 262478,
+          "storage_bytes": 885570,
+          "rss_bytes": 33832960
+        },
+        {
+          "xml_us": 7807,
+          "csv_us": 5966,
+          "markdown_us": 9393,
+          "wall_us": 68847,
+          "cpu_us": 68669,
+          "allocated_objects": 262482,
+          "storage_bytes": 885570,
+          "rss_bytes": 30785536
+        }
+      ],
+      "candidate": [
+        {
+          "xml_us": 7967,
+          "csv_us": 6308,
+          "markdown_us": 11425,
+          "wall_us": 71583,
+          "cpu_us": 68799,
+          "allocated_objects": 268701,
+          "storage_bytes": 885570,
+          "rss_bytes": 31113216
+        },
+        {
+          "xml_us": 8164,
+          "csv_us": 6597,
+          "markdown_us": 8962,
+          "wall_us": 70968,
+          "cpu_us": 70846,
+          "allocated_objects": 268701,
+          "storage_bytes": 885570,
+          "rss_bytes": 31424512
+        },
+        {
+          "xml_us": 8097,
+          "csv_us": 5800,
+          "markdown_us": 8602,
+          "wall_us": 67201,
+          "cpu_us": 67006,
+          "allocated_objects": 268701,
+          "storage_bytes": 885570,
+          "rss_bytes": 30261248
+        }
+      ],
+      "source": "a9b231172af72ea0d9e08d326f72189871a01525cba3974bdbea046560e3ec80",
+      "limit": 262219,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T10:37:01.501745+00:00"
+    }
+  ],
+  "source": "2c639aed24c118f7a756ae2e80a6c7903a4fdc52cab8c82d0a25f643b17e224b",
+  "calibration": {
+    "calibration": {
+      "xml_us": 19,
+      "csv_us": 119,
+      "markdown_us": 219
+    },
+    "direct": {
+      "xml_us": 2207,
+      "csv_us": 2131,
+      "markdown_us": 3076,
+      "wall_us": 20966,
+      "cpu_us": 20936,
+      "allocated_objects": 93596,
+      "storage_bytes": 220478,
+      "digest": "7f48639215bcf459ab303fa57bd6241442a680b9b72d048802bb7437fc4d85ce"
+    },
+    "rss_bytes": 26607616
+  },
+  "baseline": [
+    {
+      "xml_us": 2236,
+      "csv_us": 1991,
+      "markdown_us": 2784,
+      "wall_us": 19815,
+      "cpu_us": 19528,
+      "allocated_objects": 93596,
+      "storage_bytes": 220478,
+      "digest": "7f48639215bcf459ab303fa57bd6241442a680b9b72d048802bb7437fc4d85ce",
+      "rss_bytes": 26066944
+    },
+    {
+      "xml_us": 2204,
+      "csv_us": 1933,
+      "markdown_us": 2895,
+      "wall_us": 19816,
+      "cpu_us": 19798,
+      "allocated_objects": 93596,
+      "storage_bytes": 220478,
+      "digest": "7f48639215bcf459ab303fa57bd6241442a680b9b72d048802bb7437fc4d85ce",
+      "rss_bytes": 25952256
+    },
+    {
+      "xml_us": 2480,
+      "csv_us": 1931,
+      "markdown_us": 2661,
+      "wall_us": 19690,
+      "cpu_us": 19640,
+      "allocated_objects": 93596,
+      "storage_bytes": 220478,
+      "digest": "7f48639215bcf459ab303fa57bd6241442a680b9b72d048802bb7437fc4d85ce",
+      "rss_bytes": 26116096
+    }
+  ],
+  "stress": [
+    {
+      "xml_us": 8129,
+      "csv_us": 6033,
+      "markdown_us": 8832,
+      "wall_us": 67108,
+      "cpu_us": 66438,
+      "allocated_objects": 370080,
+      "storage_bytes": 885570,
+      "digest": "6a9ee513d7d7f36ea2fab740a27518e515585af47e37e87e925b536a9c3a3262",
+      "rss_bytes": 30638080
+    },
+    {
+      "xml_us": 9073,
+      "csv_us": 6505,
+      "markdown_us": 9248,
+      "wall_us": 71186,
+      "cpu_us": 70511,
+      "allocated_objects": 370080,
+      "storage_bytes": 885570,
+      "digest": "6a9ee513d7d7f36ea2fab740a27518e515585af47e37e87e925b536a9c3a3262",
+      "rss_bytes": 32849920
+    },
+    {
+      "xml_us": 7760,
+      "csv_us": 6246,
+      "markdown_us": 9505,
+      "wall_us": 68158,
+      "cpu_us": 68090,
+      "allocated_objects": 370079,
+      "storage_bytes": 885570,
+      "digest": "6a9ee513d7d7f36ea2fab740a27518e515585af47e37e87e925b536a9c3a3262",
+      "rss_bytes": 33210368
+    },
+    {
+      "xml_us": 7455,
+      "csv_us": 5810,
+      "markdown_us": 8589,
+      "wall_us": 65829,
+      "cpu_us": 65690,
+      "allocated_objects": 370079,
+      "storage_bytes": 885570,
+      "digest": "6a9ee513d7d7f36ea2fab740a27518e515585af47e37e87e925b536a9c3a3262",
+      "rss_bytes": 31948800
+    },
+    {
+      "xml_us": 8255,
+      "csv_us": 6233,
+      "markdown_us": 9293,
+      "wall_us": 69295,
+      "cpu_us": 69109,
+      "allocated_objects": 370080,
+      "storage_bytes": 885570,
+      "digest": "6a9ee513d7d7f36ea2fab740a27518e515585af47e37e87e925b536a9c3a3262",
+      "rss_bytes": 32784384
+    }
+  ],
+  "ceilings": {
+    "xml_us": 10434,
+    "csv_us": 7481,
+    "markdown_us": 10931,
+    "wall_us": 81864,
+    "cpu_us": 81088,
+    "allocated_objects": 280702,
+    "storage_bytes": 1018405,
+    "rss_bytes": 38191923
+  },
+  "finished_at": "2026-12-19T10:39:00.467732+00:00",
+  "integrated": [
+    {
+      "xml_us": 8313,
+      "csv_us": 5749,
+      "markdown_us": 9620,
+      "wall_us": 68381,
+      "cpu_us": 68288,
+      "allocated_objects": 262482,
+      "storage_bytes": 885570,
+      "digest": "6a9ee513d7d7f36ea2fab740a27518e515585af47e37e87e925b536a9c3a3262",
+      "rss_bytes": 32522240
+    },
+    {
+      "xml_us": 7904,
+      "csv_us": 6244,
+      "markdown_us": 8776,
+      "wall_us": 67315,
+      "cpu_us": 67243,
+      "allocated_objects": 262482,
+      "storage_bytes": 885570,
+      "digest": "6a9ee513d7d7f36ea2fab740a27518e515585af47e37e87e925b536a9c3a3262",
+      "rss_bytes": 31145984
+    },
+    {
+      "xml_us": 7861,
+      "csv_us": 5666,
+      "markdown_us": 9395,
+      "wall_us": 69111,
+      "cpu_us": 69043,
+      "allocated_objects": 262482,
+      "storage_bytes": 885570,
+      "digest": "6a9ee513d7d7f36ea2fab740a27518e515585af47e37e87e925b536a9c3a3262",
+      "rss_bytes": 30457856
+    },
+    {
+      "xml_us": 8276,
+      "csv_us": 6502,
+      "markdown_us": 9233,
+      "wall_us": 68872,
+      "cpu_us": 68667,
+      "allocated_objects": 262482,
+      "storage_bytes": 885570,
+      "digest": "6a9ee513d7d7f36ea2fab740a27518e515585af47e37e87e925b536a9c3a3262",
+      "rss_bytes": 31326208
+    },
+    {
+      "xml_us": 7810,
+      "csv_us": 6102,
+      "markdown_us": 9003,
+      "wall_us": 68333,
+      "cpu_us": 68273,
+      "allocated_objects": 262482,
+      "storage_bytes": 885570,
+      "digest": "6a9ee513d7d7f36ea2fab740a27518e515585af47e37e87e925b536a9c3a3262",
+      "rss_bytes": 31064064
+    }
+  ],
+  "production": "521c37ef025a278d854690526b9858a390df4bd97ae5e431f477dcffee112063",
+  "failures": [],
+  "gate": {
+    "size": 2048,
+    "digest": "6a9ee513d7d7f36ea2fab740a27518e515585af47e37e87e925b536a9c3a3262",
+    "allocated_objects": 280702
+  }
+}

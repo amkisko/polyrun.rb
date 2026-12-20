@@ -71,13 +71,20 @@ module Polyrun
       end
 
       def merge_branches(target, incoming)
+        return if incoming.nil?
+
+        branches = target["branches"]
+        if branches && !incoming.is_a?(branches.class)
+          raise ArgumentError, "cannot mix branch records and decision maps"
+        end
+
         case incoming
         when Hash
-          branches = target["branches"] ||= {}
-          merge_branch_map(branches, incoming) if branches.is_a?(Hash)
+          merge_branch_map(target["branches"] ||= {}, incoming)
         when Array
-          branches = target["branches"] ||= []
-          merge_branch_records(branches, incoming) if branches.is_a?(Array)
+          merge_branch_records(target["branches"] ||= [], incoming)
+        else
+          raise ArgumentError, "expected branch records or a decision map"
         end
       end
 
@@ -85,7 +92,9 @@ module Polyrun
         incoming.each do |key, count|
           if count.is_a?(Hash)
             nested = branches[key] ||= {}
-            count.each { |arm, hits| add_branch_hits(nested, arm, hits) } if nested.is_a?(Hash)
+            raise ArgumentError, "conflicting branch counts" unless nested.is_a?(Hash)
+
+            count.each { |arm, hits| add_branch_hits(nested, arm, hits) }
           else
             add_branch_hits(branches, key, count)
           end
@@ -93,20 +102,22 @@ module Polyrun
       end
 
       def add_branch_hits(counts, key, hits)
-        return unless hit_count?(hits)
+        raise ArgumentError, "invalid branch count" unless hit_count?(hits)
 
-        previous = counts[key]
-        counts[key] = (previous || 0) + hits unless previous.is_a?(Hash)
+        previous = counts.fetch(key, 0)
+        raise ArgumentError, "conflicting branch counts" if previous.is_a?(Hash)
+
+        counts[key] = previous + hits
       end
 
       def merge_branch_records(branches, incoming)
         indexed = {}
         branches.each { |branch| indexed[branch_key(branch)] = branch }
         incoming.each do |branch|
-          next unless branch.is_a?(Hash) && hit_count?(branch["coverage"])
+          raise ArgumentError, "invalid branch record" unless branch.is_a?(Hash) && hit_count?(branch["coverage"])
 
           key = branch_key(branch)
-          next if key.include?(nil)
+          raise ArgumentError, "incomplete branch record" if key.include?(nil)
 
           if indexed.key?(key)
             indexed[key]["coverage"] += branch["coverage"]

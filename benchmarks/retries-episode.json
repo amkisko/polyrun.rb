@@ -1,0 +1,1632 @@
+{
+  "started_at": "2026-12-19T15:00:42.975138+00:00",
+  "revision": "85f03750f377fd0b5fe9fff949f862a99cefecc4",
+  "machine": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [arm64-darwin24]",
+  "memory_probe_class": "process_lifetime",
+  "network": "not_in_scope",
+  "primary": "allocated_objects",
+  "headroom": 1.15,
+  "basis": "max, gate on medians",
+  "load": [
+    512,
+    2048
+  ],
+  "iterations": [
+    {
+      "started_at": "2026-12-19T15:01:04.959450+00:00",
+      "hypothesis": "Skip the retry snapshot when acknowledgement changes no count",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "fresh_ack_us": 1683,
+          "retry_ack_us": 1400,
+          "wall_us": 55990,
+          "cpu_us": 52373,
+          "allocated_objects": 7013,
+          "storage_bytes": 609714,
+          "rss_bytes": 38453248
+        },
+        {
+          "fresh_ack_us": 1583,
+          "retry_ack_us": 1588,
+          "wall_us": 56738,
+          "cpu_us": 53250,
+          "allocated_objects": 7013,
+          "storage_bytes": 609714,
+          "rss_bytes": 38338560
+        },
+        {
+          "fresh_ack_us": 1775,
+          "retry_ack_us": 1563,
+          "wall_us": 57666,
+          "cpu_us": 54116,
+          "allocated_objects": 7013,
+          "storage_bytes": 609714,
+          "rss_bytes": 38518784
+        }
+      ],
+      "candidate": [
+        {
+          "fresh_ack_us": 1092,
+          "retry_ack_us": 1727,
+          "wall_us": 51998,
+          "cpu_us": 48793,
+          "allocated_objects": 6869,
+          "storage_bytes": 609714,
+          "rss_bytes": 35766272
+        },
+        {
+          "fresh_ack_us": 1305,
+          "retry_ack_us": 1652,
+          "wall_us": 53306,
+          "cpu_us": 50208,
+          "allocated_objects": 6869,
+          "storage_bytes": 609714,
+          "rss_bytes": 35930112
+        },
+        {
+          "fresh_ack_us": 1337,
+          "retry_ack_us": 1997,
+          "wall_us": 54207,
+          "cpu_us": 50697,
+          "allocated_objects": 6869,
+          "storage_bytes": 609714,
+          "rss_bytes": 36487168
+        }
+      ],
+      "source": "a8806cf84c9c12bcf6afe680933a48d03271ad4c429e6d1aad104254f658ecfa",
+      "limit": 7005,
+      "failures": [],
+      "finished_at": "2026-12-19T15:01:06.629924+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:01:33.762302+00:00",
+      "hypothesis": "Write the same serialized retry snapshot used for its checksum",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "fresh_ack_us": 1285,
+          "retry_ack_us": 1803,
+          "wall_us": 54169,
+          "cpu_us": 50592,
+          "allocated_objects": 6869,
+          "storage_bytes": 609714,
+          "rss_bytes": 36093952
+        },
+        {
+          "fresh_ack_us": 1135,
+          "retry_ack_us": 1745,
+          "wall_us": 52574,
+          "cpu_us": 49145,
+          "allocated_objects": 6869,
+          "storage_bytes": 609714,
+          "rss_bytes": 36143104
+        },
+        {
+          "fresh_ack_us": 1091,
+          "retry_ack_us": 2106,
+          "wall_us": 54725,
+          "cpu_us": 50849,
+          "allocated_objects": 6869,
+          "storage_bytes": 609714,
+          "rss_bytes": 36274176
+        }
+      ],
+      "candidate": [
+        {
+          "fresh_ack_us": 1360,
+          "retry_ack_us": 1646,
+          "wall_us": 52364,
+          "cpu_us": 48790,
+          "allocated_objects": 6856,
+          "storage_bytes": 609714,
+          "rss_bytes": 35962880
+        },
+        {
+          "fresh_ack_us": 1262,
+          "retry_ack_us": 1702,
+          "wall_us": 53301,
+          "cpu_us": 50043,
+          "allocated_objects": 6856,
+          "storage_bytes": 609714,
+          "rss_bytes": 34979840
+        },
+        {
+          "fresh_ack_us": 1288,
+          "retry_ack_us": 1722,
+          "wall_us": 56152,
+          "cpu_us": 52911,
+          "allocated_objects": 6856,
+          "storage_bytes": 609714,
+          "rss_bytes": 34979840
+        }
+      ],
+      "source": "817a595fb4c35f14c4e1c8efb946892fa5638b8265609e4728549604f2ad0152",
+      "limit": 6862,
+      "failures": [],
+      "finished_at": "2026-12-19T15:01:35.394208+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:01:35.468912+00:00",
+      "hypothesis": "Reuse the previous validated counters only on byte identical reads",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "fresh_ack_us": 1154,
+          "retry_ack_us": 1723,
+          "wall_us": 55375,
+          "cpu_us": 51839,
+          "allocated_objects": 6856,
+          "storage_bytes": 609714,
+          "rss_bytes": 35078144
+        },
+        {
+          "fresh_ack_us": 1351,
+          "retry_ack_us": 2203,
+          "wall_us": 54439,
+          "cpu_us": 50107,
+          "allocated_objects": 6856,
+          "storage_bytes": 609714,
+          "rss_bytes": 35979264
+        },
+        {
+          "fresh_ack_us": 1066,
+          "retry_ack_us": 1882,
+          "wall_us": 52864,
+          "cpu_us": 48928,
+          "allocated_objects": 6856,
+          "storage_bytes": 609714,
+          "rss_bytes": 35848192
+        }
+      ],
+      "candidate": [
+        {
+          "fresh_ack_us": 1292,
+          "retry_ack_us": 1677,
+          "wall_us": 54012,
+          "cpu_us": 50151,
+          "allocated_objects": 4748,
+          "storage_bytes": 609714,
+          "rss_bytes": 40042496
+        },
+        {
+          "fresh_ack_us": 985,
+          "retry_ack_us": 1836,
+          "wall_us": 54189,
+          "cpu_us": 47197,
+          "allocated_objects": 4748,
+          "storage_bytes": 609714,
+          "rss_bytes": 39419904
+        },
+        {
+          "fresh_ack_us": 1266,
+          "retry_ack_us": 1641,
+          "wall_us": 51606,
+          "cpu_us": 48153,
+          "allocated_objects": 4748,
+          "storage_bytes": 609714,
+          "rss_bytes": 39354368
+        }
+      ],
+      "source": "acc157f0d638359d83ebbc3da4edb51f0c1e50072e03fe2d7de75e9fe782f662",
+      "limit": 6849,
+      "failures": [],
+      "finished_at": "2026-12-19T15:01:37.135078+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:01:37.207409+00:00",
+      "hypothesis": "Parse immutable retry values and copy just the key index",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "fresh_ack_us": 1326,
+          "retry_ack_us": 2060,
+          "wall_us": 55379,
+          "cpu_us": 51773,
+          "allocated_objects": 4748,
+          "storage_bytes": 609714,
+          "rss_bytes": 40681472
+        },
+        {
+          "fresh_ack_us": 1140,
+          "retry_ack_us": 1611,
+          "wall_us": 50511,
+          "cpu_us": 46826,
+          "allocated_objects": 4748,
+          "storage_bytes": 609714,
+          "rss_bytes": 37699584
+        },
+        {
+          "fresh_ack_us": 1007,
+          "retry_ack_us": 1899,
+          "wall_us": 51568,
+          "cpu_us": 48278,
+          "allocated_objects": 4748,
+          "storage_bytes": 609714,
+          "rss_bytes": 37339136
+        }
+      ],
+      "candidate": [
+        {
+          "fresh_ack_us": 1151,
+          "retry_ack_us": 1520,
+          "wall_us": 50869,
+          "cpu_us": 47717,
+          "allocated_objects": 4761,
+          "storage_bytes": 609714,
+          "rss_bytes": 40271872
+        },
+        {
+          "fresh_ack_us": 1045,
+          "retry_ack_us": 1660,
+          "wall_us": 50650,
+          "cpu_us": 47136,
+          "allocated_objects": 4761,
+          "storage_bytes": 609714,
+          "rss_bytes": 39714816
+        },
+        {
+          "fresh_ack_us": 1049,
+          "retry_ack_us": 1695,
+          "wall_us": 50215,
+          "cpu_us": 46565,
+          "allocated_objects": 4761,
+          "storage_bytes": 609714,
+          "rss_bytes": 40075264
+        }
+      ],
+      "source": "751209dc792ff709157c66628ebcbd626d6f3e932bdf8378f038107214cf88c7",
+      "limit": 4743,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T15:01:38.854334+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:01:38.889279+00:00",
+      "hypothesis": "Read the snapshot in binary mode for checksum validation",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "fresh_ack_us": 1047,
+          "retry_ack_us": 2123,
+          "wall_us": 50768,
+          "cpu_us": 47436,
+          "allocated_objects": 4748,
+          "storage_bytes": 609714,
+          "rss_bytes": 37634048
+        },
+        {
+          "fresh_ack_us": 994,
+          "retry_ack_us": 1709,
+          "wall_us": 50273,
+          "cpu_us": 46956,
+          "allocated_objects": 4748,
+          "storage_bytes": 609714,
+          "rss_bytes": 40468480
+        },
+        {
+          "fresh_ack_us": 1057,
+          "retry_ack_us": 1885,
+          "wall_us": 48699,
+          "cpu_us": 45336,
+          "allocated_objects": 4748,
+          "storage_bytes": 609714,
+          "rss_bytes": 37339136
+        }
+      ],
+      "candidate": [
+        {
+          "fresh_ack_us": 1092,
+          "retry_ack_us": 1708,
+          "wall_us": 52301,
+          "cpu_us": 48753,
+          "allocated_objects": 4774,
+          "storage_bytes": 609714,
+          "rss_bytes": 36782080
+        },
+        {
+          "fresh_ack_us": 975,
+          "retry_ack_us": 1644,
+          "wall_us": 49380,
+          "cpu_us": 46157,
+          "allocated_objects": 4774,
+          "storage_bytes": 609714,
+          "rss_bytes": 37371904
+        },
+        {
+          "fresh_ack_us": 1088,
+          "retry_ack_us": 1664,
+          "wall_us": 49494,
+          "cpu_us": 46090,
+          "allocated_objects": 4774,
+          "storage_bytes": 609714,
+          "rss_bytes": 36814848
+        }
+      ],
+      "source": "72e8b1aae740c09099792cf6ed22729fe5ccf8922dc45e942c9f8a61fadf55a7",
+      "limit": 4743,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T15:01:40.558706+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:01:40.594469+00:00",
+      "hypothesis": "Parse immutable queue metadata and copy its top level for updates",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "fresh_ack_us": 1125,
+          "retry_ack_us": 1721,
+          "wall_us": 53022,
+          "cpu_us": 49868,
+          "allocated_objects": 4748,
+          "storage_bytes": 609714,
+          "rss_bytes": 40632320
+        },
+        {
+          "fresh_ack_us": 1385,
+          "retry_ack_us": 2144,
+          "wall_us": 57792,
+          "cpu_us": 54193,
+          "allocated_objects": 4748,
+          "storage_bytes": 609714,
+          "rss_bytes": 40353792
+        },
+        {
+          "fresh_ack_us": 1087,
+          "retry_ack_us": 1752,
+          "wall_us": 50606,
+          "cpu_us": 47439,
+          "allocated_objects": 4748,
+          "storage_bytes": 609714,
+          "rss_bytes": 40452096
+        }
+      ],
+      "candidate": [
+        {
+          "fresh_ack_us": 1043,
+          "retry_ack_us": 1716,
+          "wall_us": 51818,
+          "cpu_us": 48585,
+          "allocated_objects": 4749,
+          "storage_bytes": 609714,
+          "rss_bytes": 39419904
+        },
+        {
+          "fresh_ack_us": 1054,
+          "retry_ack_us": 1666,
+          "wall_us": 50990,
+          "cpu_us": 47818,
+          "allocated_objects": 4749,
+          "storage_bytes": 609714,
+          "rss_bytes": 37289984
+        },
+        {
+          "fresh_ack_us": 1117,
+          "retry_ack_us": 1632,
+          "wall_us": 51013,
+          "cpu_us": 47912,
+          "allocated_objects": 4749,
+          "storage_bytes": 609714,
+          "rss_bytes": 40402944
+        }
+      ],
+      "source": "fc4ae534fe02b2c6eb36c4b2ee34dea73a71621b542f1e6a2a7eba4d76bb1cd2",
+      "limit": 4743,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T15:01:42.293136+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:01:42.334233+00:00",
+      "hypothesis": "Avoid building the empty remaining path array on a complete acknowledgement",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "fresh_ack_us": 1147,
+          "retry_ack_us": 1665,
+          "wall_us": 50320,
+          "cpu_us": 46954,
+          "allocated_objects": 4748,
+          "storage_bytes": 609714,
+          "rss_bytes": 40501248
+        },
+        {
+          "fresh_ack_us": 1097,
+          "retry_ack_us": 1701,
+          "wall_us": 50690,
+          "cpu_us": 47203,
+          "allocated_objects": 4748,
+          "storage_bytes": 609714,
+          "rss_bytes": 39780352
+        },
+        {
+          "fresh_ack_us": 1000,
+          "retry_ack_us": 1729,
+          "wall_us": 49351,
+          "cpu_us": 45967,
+          "allocated_objects": 4748,
+          "storage_bytes": 609714,
+          "rss_bytes": 39927808
+        }
+      ],
+      "candidate": [
+        {
+          "fresh_ack_us": 3509,
+          "retry_ack_us": 1942,
+          "wall_us": 57461,
+          "cpu_us": 49968,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 37240832
+        },
+        {
+          "fresh_ack_us": 1116,
+          "retry_ack_us": 1692,
+          "wall_us": 51487,
+          "cpu_us": 47987,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 39206912
+        },
+        {
+          "fresh_ack_us": 1083,
+          "retry_ack_us": 1615,
+          "wall_us": 50778,
+          "cpu_us": 47671,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 39305216
+        }
+      ],
+      "source": "655e658200046900f48fa9875922d651f4483e5cf44e4d3a6142708d12039b86",
+      "limit": 4743,
+      "failures": [],
+      "finished_at": "2026-12-19T15:01:43.949897+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:01:44.023610+00:00",
+      "hypothesis": "Avoid timestamp conversions for wall time already expressed in UTC",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "fresh_ack_us": 1063,
+          "retry_ack_us": 1820,
+          "wall_us": 53563,
+          "cpu_us": 50351,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 39895040
+        },
+        {
+          "fresh_ack_us": 1112,
+          "retry_ack_us": 1674,
+          "wall_us": 52807,
+          "cpu_us": 49423,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 38174720
+        },
+        {
+          "fresh_ack_us": 1055,
+          "retry_ack_us": 1650,
+          "wall_us": 51582,
+          "cpu_us": 48281,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 39895040
+        }
+      ],
+      "candidate": [
+        {
+          "fresh_ack_us": 1073,
+          "retry_ack_us": 2223,
+          "wall_us": 53554,
+          "cpu_us": 49735,
+          "allocated_objects": 4749,
+          "storage_bytes": 609714,
+          "rss_bytes": 38764544
+        },
+        {
+          "fresh_ack_us": 1031,
+          "retry_ack_us": 1635,
+          "wall_us": 51681,
+          "cpu_us": 48254,
+          "allocated_objects": 4749,
+          "storage_bytes": 609714,
+          "rss_bytes": 39583744
+        },
+        {
+          "fresh_ack_us": 1162,
+          "retry_ack_us": 1623,
+          "wall_us": 51982,
+          "cpu_us": 48712,
+          "allocated_objects": 4749,
+          "storage_bytes": 609714,
+          "rss_bytes": 39829504
+        }
+      ],
+      "source": "2ff7da799e9c728b4c129f416bcea57a03bce788c1c750398bd4c12ddd765b47",
+      "limit": 4719,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T15:01:45.661345+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:02:08.713385+00:00",
+      "hypothesis": "Use a guarded directory scan for pending chunks",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "fresh_ack_us": 1063,
+          "retry_ack_us": 1657,
+          "wall_us": 49814,
+          "cpu_us": 46791,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 40173568
+        },
+        {
+          "fresh_ack_us": 1070,
+          "retry_ack_us": 1702,
+          "wall_us": 50019,
+          "cpu_us": 46879,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 40075264
+        },
+        {
+          "fresh_ack_us": 959,
+          "retry_ack_us": 1686,
+          "wall_us": 50240,
+          "cpu_us": 47048,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 39763968
+        }
+      ],
+      "candidate": [
+        {
+          "fresh_ack_us": 993,
+          "retry_ack_us": 1690,
+          "wall_us": 49158,
+          "cpu_us": 45894,
+          "allocated_objects": 4827,
+          "storage_bytes": 609714,
+          "rss_bytes": 39550976
+        },
+        {
+          "fresh_ack_us": 1071,
+          "retry_ack_us": 1627,
+          "wall_us": 52268,
+          "cpu_us": 48989,
+          "allocated_objects": 4827,
+          "storage_bytes": 609714,
+          "rss_bytes": 39550976
+        },
+        {
+          "fresh_ack_us": 1372,
+          "retry_ack_us": 1688,
+          "wall_us": 52480,
+          "cpu_us": 49347,
+          "allocated_objects": 4827,
+          "storage_bytes": 609714,
+          "rss_bytes": 39616512
+        }
+      ],
+      "source": "5e0fac1db650870aa1b4f33cc3706cacd00f4d804864171987dd0f566cde5d0e",
+      "limit": 4719,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T15:02:10.471693+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:02:10.507316+00:00",
+      "hypothesis": "Reuse the encoded ledger line for its trailing newline",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "fresh_ack_us": 1027,
+          "retry_ack_us": 1814,
+          "wall_us": 53208,
+          "cpu_us": 49861,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 39944192
+        },
+        {
+          "fresh_ack_us": 1055,
+          "retry_ack_us": 1698,
+          "wall_us": 50931,
+          "cpu_us": 47677,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 41172992
+        },
+        {
+          "fresh_ack_us": 1065,
+          "retry_ack_us": 1733,
+          "wall_us": 52384,
+          "cpu_us": 49347,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 40517632
+        }
+      ],
+      "candidate": [
+        {
+          "fresh_ack_us": 1129,
+          "retry_ack_us": 1646,
+          "wall_us": 52397,
+          "cpu_us": 49299,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 39469056
+        },
+        {
+          "fresh_ack_us": 1224,
+          "retry_ack_us": 1782,
+          "wall_us": 53219,
+          "cpu_us": 49949,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 39813120
+        },
+        {
+          "fresh_ack_us": 1143,
+          "retry_ack_us": 1717,
+          "wall_us": 50890,
+          "cpu_us": 47575,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 39157760
+        }
+      ],
+      "source": "8d6da20bc480d6862f7ec91affad223ab0d26bd0020df3759e52523671478452",
+      "limit": 4719,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T15:02:12.111058+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:02:12.145755+00:00",
+      "hypothesis": "Avoid retaining a redundant paths prefix when consuming a whole pending chunk",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "fresh_ack_us": 1010,
+          "retry_ack_us": 1663,
+          "wall_us": 49425,
+          "cpu_us": 46326,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 39747584
+        },
+        {
+          "fresh_ack_us": 1096,
+          "retry_ack_us": 1802,
+          "wall_us": 50137,
+          "cpu_us": 46646,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 39944192
+        },
+        {
+          "fresh_ack_us": 1006,
+          "retry_ack_us": 1707,
+          "wall_us": 50731,
+          "cpu_us": 47707,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 40501248
+        }
+      ],
+      "candidate": [
+        {
+          "fresh_ack_us": 1064,
+          "retry_ack_us": 1741,
+          "wall_us": 54853,
+          "cpu_us": 51223,
+          "allocated_objects": 4722,
+          "storage_bytes": 609714,
+          "rss_bytes": 39665664
+        },
+        {
+          "fresh_ack_us": 1279,
+          "retry_ack_us": 1617,
+          "wall_us": 52741,
+          "cpu_us": 49623,
+          "allocated_objects": 4722,
+          "storage_bytes": 609714,
+          "rss_bytes": 40124416
+        },
+        {
+          "fresh_ack_us": 1593,
+          "retry_ack_us": 1686,
+          "wall_us": 53919,
+          "cpu_us": 50438,
+          "allocated_objects": 4722,
+          "storage_bytes": 609714,
+          "rss_bytes": 39649280
+        }
+      ],
+      "source": "b99078a189331afca2f3138291ea43722c43a6de81881492d4425fdd50ee1b30",
+      "limit": 4719,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T15:02:13.746739+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:02:13.785041+00:00",
+      "hypothesis": "Parse the mutable leases through JSON file loading",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "fresh_ack_us": 1329,
+          "retry_ack_us": 1859,
+          "wall_us": 51821,
+          "cpu_us": 48525,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 37830656
+        },
+        {
+          "fresh_ack_us": 1115,
+          "retry_ack_us": 1683,
+          "wall_us": 50545,
+          "cpu_us": 47281,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 37634048
+        },
+        {
+          "fresh_ack_us": 1432,
+          "retry_ack_us": 1860,
+          "wall_us": 49963,
+          "cpu_us": 46935,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 40484864
+        }
+      ],
+      "candidate": [
+        {
+          "fresh_ack_us": 1076,
+          "retry_ack_us": 1815,
+          "wall_us": 53643,
+          "cpu_us": 50440,
+          "allocated_objects": 4874,
+          "storage_bytes": 609714,
+          "rss_bytes": 37142528
+        },
+        {
+          "fresh_ack_us": 983,
+          "retry_ack_us": 1633,
+          "wall_us": 49503,
+          "cpu_us": 46465,
+          "allocated_objects": 4874,
+          "storage_bytes": 609714,
+          "rss_bytes": 38256640
+        },
+        {
+          "fresh_ack_us": 1115,
+          "retry_ack_us": 1945,
+          "wall_us": 53141,
+          "cpu_us": 49888,
+          "allocated_objects": 4874,
+          "storage_bytes": 609714,
+          "rss_bytes": 39895040
+        }
+      ],
+      "source": "2ccd346b1cb2f6e7e9d404d15038deef72781ed7a436638356d81a55c2a8a5ef",
+      "limit": 4719,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T15:02:15.487739+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:02:15.707578+00:00",
+      "hypothesis": "Copy the retry index only when counters change",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "fresh_ack_us": 1022,
+          "retry_ack_us": 1821,
+          "wall_us": 49742,
+          "cpu_us": 46630,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 40091648
+        },
+        {
+          "fresh_ack_us": 1046,
+          "retry_ack_us": 1759,
+          "wall_us": 52240,
+          "cpu_us": 48999,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 38256640
+        },
+        {
+          "fresh_ack_us": 1140,
+          "retry_ack_us": 1654,
+          "wall_us": 52718,
+          "cpu_us": 49585,
+          "allocated_objects": 4724,
+          "storage_bytes": 609714,
+          "rss_bytes": 38699008
+        }
+      ],
+      "candidate": [
+        {
+          "fresh_ack_us": 1397,
+          "retry_ack_us": 1823,
+          "wall_us": 57229,
+          "cpu_us": 53778,
+          "allocated_objects": 4712,
+          "storage_bytes": 609714,
+          "rss_bytes": 36536320
+        },
+        {
+          "fresh_ack_us": 1167,
+          "retry_ack_us": 1579,
+          "wall_us": 54250,
+          "cpu_us": 50887,
+          "allocated_objects": 4712,
+          "storage_bytes": 609714,
+          "rss_bytes": 36356096
+        },
+        {
+          "fresh_ack_us": 1027,
+          "retry_ack_us": 1845,
+          "wall_us": 49813,
+          "cpu_us": 46411,
+          "allocated_objects": 4712,
+          "storage_bytes": 609714,
+          "rss_bytes": 35635200
+        }
+      ],
+      "source": "b4f38af63c7a2af9425838903505fd1492b6c81ce9974df2ae5568c25760a066",
+      "limit": 4719,
+      "failures": [],
+      "finished_at": "2026-12-19T15:02:17.440015+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:02:44.646668+00:00",
+      "hypothesis": "Reuse the last published counter snapshot after checking the file bytes",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "fresh_ack_us": 1073,
+          "retry_ack_us": 1690,
+          "wall_us": 49597,
+          "cpu_us": 46338,
+          "allocated_objects": 4712,
+          "storage_bytes": 609714,
+          "rss_bytes": 36913152
+        },
+        {
+          "fresh_ack_us": 1130,
+          "retry_ack_us": 1708,
+          "wall_us": 50546,
+          "cpu_us": 47494,
+          "allocated_objects": 4712,
+          "storage_bytes": 609714,
+          "rss_bytes": 37257216
+        },
+        {
+          "fresh_ack_us": 1281,
+          "retry_ack_us": 1647,
+          "wall_us": 52712,
+          "cpu_us": 49538,
+          "allocated_objects": 4712,
+          "storage_bytes": 609714,
+          "rss_bytes": 35897344
+        }
+      ],
+      "candidate": [
+        {
+          "fresh_ack_us": 1124,
+          "retry_ack_us": 1476,
+          "wall_us": 47833,
+          "cpu_us": 44365,
+          "allocated_objects": 4635,
+          "storage_bytes": 609714,
+          "rss_bytes": 35028992
+        },
+        {
+          "fresh_ack_us": 951,
+          "retry_ack_us": 1438,
+          "wall_us": 48939,
+          "cpu_us": 45840,
+          "allocated_objects": 4635,
+          "storage_bytes": 609714,
+          "rss_bytes": 33718272
+        },
+        {
+          "fresh_ack_us": 1015,
+          "retry_ack_us": 1444,
+          "wall_us": 47189,
+          "cpu_us": 43830,
+          "allocated_objects": 4635,
+          "storage_bytes": 609714,
+          "rss_bytes": 34258944
+        }
+      ],
+      "source": "f0bc28644d033489c3b2c7b072ea28162fe87806191e21b5ed862e942ec39809",
+      "limit": 4707,
+      "failures": [],
+      "finished_at": "2026-12-19T15:02:46.325034+00:00"
+    }
+  ],
+  "source": "ebd49036f9e040c825b5e041070e63a2b944649d0a20b1cb266a21ee613da66b",
+  "calibration": {
+    "calibration": {
+      "fresh_ack_us": 19,
+      "retry_ack_us": 119
+    },
+    "direct": {
+      "fresh_ack_us": 1411,
+      "retry_ack_us": 1427,
+      "wall_us": 54519,
+      "cpu_us": 50725,
+      "allocated_objects": 5477,
+      "storage_bytes": 158130,
+      "digest": "04f30acc1adea26f38e9f23d7fda40948559af4b841accabba7cbdab44ce54aa"
+    },
+    "rss_bytes": 28524544
+  },
+  "baseline": [
+    {
+      "fresh_ack_us": 2202,
+      "retry_ack_us": 1766,
+      "wall_us": 56460,
+      "cpu_us": 50236,
+      "allocated_objects": 5477,
+      "storage_bytes": 158130,
+      "digest": "04f30acc1adea26f38e9f23d7fda40948559af4b841accabba7cbdab44ce54aa",
+      "rss_bytes": 28508160
+    },
+    {
+      "fresh_ack_us": 1363,
+      "retry_ack_us": 1506,
+      "wall_us": 52020,
+      "cpu_us": 47339,
+      "allocated_objects": 5477,
+      "storage_bytes": 158130,
+      "digest": "04f30acc1adea26f38e9f23d7fda40948559af4b841accabba7cbdab44ce54aa",
+      "rss_bytes": 28377088
+    },
+    {
+      "fresh_ack_us": 1622,
+      "retry_ack_us": 2545,
+      "wall_us": 55541,
+      "cpu_us": 49351,
+      "allocated_objects": 5477,
+      "storage_bytes": 158130,
+      "digest": "04f30acc1adea26f38e9f23d7fda40948559af4b841accabba7cbdab44ce54aa",
+      "rss_bytes": 28475392
+    }
+  ],
+  "stress": [
+    {
+      "fresh_ack_us": 1617,
+      "retry_ack_us": 1411,
+      "wall_us": 56471,
+      "cpu_us": 52382,
+      "allocated_objects": 7013,
+      "storage_bytes": 609714,
+      "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+      "rss_bytes": 38191104
+    },
+    {
+      "fresh_ack_us": 1876,
+      "retry_ack_us": 1594,
+      "wall_us": 57126,
+      "cpu_us": 53292,
+      "allocated_objects": 7013,
+      "storage_bytes": 609714,
+      "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+      "rss_bytes": 37437440
+    },
+    {
+      "fresh_ack_us": 1621,
+      "retry_ack_us": 3162,
+      "wall_us": 60011,
+      "cpu_us": 54941,
+      "allocated_objects": 7013,
+      "storage_bytes": 609714,
+      "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+      "rss_bytes": 37945344
+    },
+    {
+      "fresh_ack_us": 1657,
+      "retry_ack_us": 1606,
+      "wall_us": 58296,
+      "cpu_us": 54862,
+      "allocated_objects": 7013,
+      "storage_bytes": 609714,
+      "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+      "rss_bytes": 38387712
+    },
+    {
+      "fresh_ack_us": 1664,
+      "retry_ack_us": 1700,
+      "wall_us": 59327,
+      "cpu_us": 55911,
+      "allocated_objects": 7013,
+      "storage_bytes": 609714,
+      "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+      "rss_bytes": 37814272
+    }
+  ],
+  "ceilings": {
+    "fresh_ack_us": 2157,
+    "retry_ack_us": 3636,
+    "wall_us": 69013,
+    "cpu_us": 64298,
+    "allocated_objects": 4707,
+    "storage_bytes": 701171,
+    "rss_bytes": 44145869
+  },
+  "finished_at": "2026-12-19T15:03:16.602908+00:00",
+  "integrated": [
+    {
+      "fresh_ack_us": 1054,
+      "retry_ack_us": 1439,
+      "wall_us": 46951,
+      "cpu_us": 43381,
+      "allocated_objects": 4635,
+      "storage_bytes": 609714,
+      "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+      "rss_bytes": 35323904
+    },
+    {
+      "fresh_ack_us": 1060,
+      "retry_ack_us": 1581,
+      "wall_us": 49645,
+      "cpu_us": 46170,
+      "allocated_objects": 4635,
+      "storage_bytes": 609714,
+      "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+      "rss_bytes": 36175872
+    },
+    {
+      "fresh_ack_us": 1066,
+      "retry_ack_us": 1705,
+      "wall_us": 55782,
+      "cpu_us": 52213,
+      "allocated_objects": 4635,
+      "storage_bytes": 609714,
+      "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+      "rss_bytes": 37060608
+    },
+    {
+      "fresh_ack_us": 1229,
+      "retry_ack_us": 2295,
+      "wall_us": 49157,
+      "cpu_us": 44638,
+      "allocated_objects": 4635,
+      "storage_bytes": 609714,
+      "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+      "rss_bytes": 35504128
+    },
+    {
+      "fresh_ack_us": 7275,
+      "retry_ack_us": 1434,
+      "wall_us": 60520,
+      "cpu_us": 48253,
+      "allocated_objects": 4635,
+      "storage_bytes": 609714,
+      "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+      "rss_bytes": 35094528
+    }
+  ],
+  "production": "500cf89e4bd3bf733c54a47e484aedd332ebc19cfc15bbba17e4b6853148371d",
+  "failures": [],
+  "gate": {
+    "size": 2048,
+    "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+    "allocated_objects": 4707
+  },
+  "comparison": {
+    "started_at": "2026-12-19T15:04:01.457169+00:00",
+    "before": "e24fe20a931ed742cfd18af31099235dd036dfc83bbab7ec819149af6a2c335d",
+    "after": "500cf89e4bd3bf733c54a47e484aedd332ebc19cfc15bbba17e4b6853148371d",
+    "pairs": [
+      {
+        "size": 0,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "fresh_ack_us": 1091,
+          "retry_ack_us": 1342,
+          "wall_us": 48944,
+          "cpu_us": 45574,
+          "allocated_objects": 4684,
+          "storage_bytes": 7055,
+          "digest": "7d62762f2371d818a2921153e08b3fbddda3ee1aac919b1be7db369c62d171db",
+          "rss_bytes": 24199168,
+          "writes": {
+            "fresh": {
+              "intent.json": 9845
+            },
+            "retried": {
+              "intent.json": 9452,
+              "path_attempts.json": 805
+            }
+          }
+        },
+        "after": {
+          "fresh_ack_us": 1016,
+          "retry_ack_us": 1312,
+          "wall_us": 45747,
+          "cpu_us": 42644,
+          "allocated_objects": 4614,
+          "storage_bytes": 7083,
+          "digest": "7d62762f2371d818a2921153e08b3fbddda3ee1aac919b1be7db369c62d171db",
+          "rss_bytes": 23019520,
+          "writes": {
+            "fresh": {
+              "intent.json": 9845
+            },
+            "retried": {
+              "intent.json": 10122,
+              "path_attempts.json": 805
+            }
+          }
+        }
+      },
+      {
+        "size": 32,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "fresh_ack_us": 968,
+          "retry_ack_us": 1303,
+          "wall_us": 43534,
+          "cpu_us": 40779,
+          "allocated_objects": 4635,
+          "storage_bytes": 17010,
+          "digest": "2d202fc6d72a68be7e12a830ac46d76b383b1c3c07804199b0349de53171236d",
+          "rss_bytes": 23429120,
+          "writes": {
+            "fresh": {
+              "intent.json": 10527
+            },
+            "retried": {
+              "intent.json": 19360,
+              "path_attempts.json": 10020
+            }
+          }
+        },
+        "before": {
+          "fresh_ack_us": 1277,
+          "retry_ack_us": 1367,
+          "wall_us": 47018,
+          "cpu_us": 43598,
+          "allocated_objects": 4947,
+          "storage_bytes": 16982,
+          "digest": "2d202fc6d72a68be7e12a830ac46d76b383b1c3c07804199b0349de53171236d",
+          "rss_bytes": 24100864,
+          "writes": {
+            "fresh": {
+              "intent.json": 19227,
+              "path_attempts.json": 9228
+            },
+            "retried": {
+              "intent.json": 18690,
+              "path_attempts.json": 10020
+            }
+          }
+        }
+      },
+      {
+        "size": 2048,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "fresh_ack_us": 1721,
+          "retry_ack_us": 1368,
+          "wall_us": 53711,
+          "cpu_us": 50147,
+          "allocated_objects": 6988,
+          "storage_bytes": 609686,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 36356096,
+          "writes": {
+            "fresh": {
+              "intent.json": 599883,
+              "path_attempts.json": 589836
+            },
+            "retried": {
+              "intent.json": 599323,
+              "path_attempts.json": 590628
+            }
+          }
+        },
+        "after": {
+          "fresh_ack_us": 1085,
+          "retry_ack_us": 1472,
+          "wall_us": 48016,
+          "cpu_us": 44633,
+          "allocated_objects": 4635,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 34684928,
+          "writes": {
+            "fresh": {
+              "intent.json": 10575
+            },
+            "retried": {
+              "intent.json": 599989,
+              "path_attempts.json": 590628
+            }
+          }
+        }
+      },
+      {
+        "size": 2048,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "fresh_ack_us": 1088,
+          "retry_ack_us": 1385,
+          "wall_us": 47208,
+          "cpu_us": 44130,
+          "allocated_objects": 4635,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 34324480,
+          "writes": {
+            "fresh": {
+              "intent.json": 10575
+            },
+            "retried": {
+              "intent.json": 599989,
+              "path_attempts.json": 590628
+            }
+          }
+        },
+        "before": {
+          "fresh_ack_us": 1535,
+          "retry_ack_us": 1401,
+          "wall_us": 54572,
+          "cpu_us": 51188,
+          "allocated_objects": 6988,
+          "storage_bytes": 609686,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 36716544,
+          "writes": {
+            "fresh": {
+              "intent.json": 599883,
+              "path_attempts.json": 589836
+            },
+            "retried": {
+              "intent.json": 599323,
+              "path_attempts.json": 590628
+            }
+          }
+        }
+      },
+      {
+        "size": 32,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "fresh_ack_us": 1157,
+          "retry_ack_us": 1336,
+          "wall_us": 48232,
+          "cpu_us": 45253,
+          "allocated_objects": 4947,
+          "storage_bytes": 16982,
+          "digest": "2d202fc6d72a68be7e12a830ac46d76b383b1c3c07804199b0349de53171236d",
+          "rss_bytes": 24166400,
+          "writes": {
+            "fresh": {
+              "intent.json": 19227,
+              "path_attempts.json": 9228
+            },
+            "retried": {
+              "intent.json": 18690,
+              "path_attempts.json": 10020
+            }
+          }
+        },
+        "after": {
+          "fresh_ack_us": 1026,
+          "retry_ack_us": 1298,
+          "wall_us": 47273,
+          "cpu_us": 44201,
+          "allocated_objects": 4635,
+          "storage_bytes": 17010,
+          "digest": "2d202fc6d72a68be7e12a830ac46d76b383b1c3c07804199b0349de53171236d",
+          "rss_bytes": 23281664,
+          "writes": {
+            "fresh": {
+              "intent.json": 10527
+            },
+            "retried": {
+              "intent.json": 19360,
+              "path_attempts.json": 10020
+            }
+          }
+        }
+      },
+      {
+        "size": 0,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "fresh_ack_us": 998,
+          "retry_ack_us": 1483,
+          "wall_us": 45537,
+          "cpu_us": 42405,
+          "allocated_objects": 4614,
+          "storage_bytes": 7083,
+          "digest": "7d62762f2371d818a2921153e08b3fbddda3ee1aac919b1be7db369c62d171db",
+          "rss_bytes": 23363584,
+          "writes": {
+            "fresh": {
+              "intent.json": 9845
+            },
+            "retried": {
+              "intent.json": 10122,
+              "path_attempts.json": 805
+            }
+          }
+        },
+        "before": {
+          "fresh_ack_us": 960,
+          "retry_ack_us": 1337,
+          "wall_us": 46493,
+          "cpu_us": 43567,
+          "allocated_objects": 4684,
+          "storage_bytes": 7055,
+          "digest": "7d62762f2371d818a2921153e08b3fbddda3ee1aac919b1be7db369c62d171db",
+          "rss_bytes": 23904256,
+          "writes": {
+            "fresh": {
+              "intent.json": 9845
+            },
+            "retried": {
+              "intent.json": 9452,
+              "path_attempts.json": 805
+            }
+          }
+        }
+      },
+      {
+        "size": 0,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "fresh_ack_us": 1072,
+          "retry_ack_us": 1350,
+          "wall_us": 47289,
+          "cpu_us": 44265,
+          "allocated_objects": 4684,
+          "storage_bytes": 7055,
+          "digest": "7d62762f2371d818a2921153e08b3fbddda3ee1aac919b1be7db369c62d171db",
+          "rss_bytes": 24215552,
+          "writes": {
+            "fresh": {
+              "intent.json": 9845
+            },
+            "retried": {
+              "intent.json": 9452,
+              "path_attempts.json": 805
+            }
+          }
+        },
+        "after": {
+          "fresh_ack_us": 984,
+          "retry_ack_us": 1146,
+          "wall_us": 44119,
+          "cpu_us": 41331,
+          "allocated_objects": 4614,
+          "storage_bytes": 7083,
+          "digest": "7d62762f2371d818a2921153e08b3fbddda3ee1aac919b1be7db369c62d171db",
+          "rss_bytes": 23347200,
+          "writes": {
+            "fresh": {
+              "intent.json": 9845
+            },
+            "retried": {
+              "intent.json": 10122,
+              "path_attempts.json": 805
+            }
+          }
+        }
+      },
+      {
+        "size": 32,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "fresh_ack_us": 1038,
+          "retry_ack_us": 1300,
+          "wall_us": 46956,
+          "cpu_us": 43735,
+          "allocated_objects": 4635,
+          "storage_bytes": 17010,
+          "digest": "2d202fc6d72a68be7e12a830ac46d76b383b1c3c07804199b0349de53171236d",
+          "rss_bytes": 23281664,
+          "writes": {
+            "fresh": {
+              "intent.json": 10527
+            },
+            "retried": {
+              "intent.json": 19360,
+              "path_attempts.json": 10020
+            }
+          }
+        },
+        "before": {
+          "fresh_ack_us": 1155,
+          "retry_ack_us": 1570,
+          "wall_us": 47651,
+          "cpu_us": 44679,
+          "allocated_objects": 4947,
+          "storage_bytes": 16982,
+          "digest": "2d202fc6d72a68be7e12a830ac46d76b383b1c3c07804199b0349de53171236d",
+          "rss_bytes": 24395776,
+          "writes": {
+            "fresh": {
+              "intent.json": 19227,
+              "path_attempts.json": 9228
+            },
+            "retried": {
+              "intent.json": 18690,
+              "path_attempts.json": 10020
+            }
+          }
+        }
+      },
+      {
+        "size": 2048,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "fresh_ack_us": 1739,
+          "retry_ack_us": 1436,
+          "wall_us": 57475,
+          "cpu_us": 53970,
+          "allocated_objects": 6988,
+          "storage_bytes": 609686,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 37289984,
+          "writes": {
+            "fresh": {
+              "intent.json": 599883,
+              "path_attempts.json": 589836
+            },
+            "retried": {
+              "intent.json": 599323,
+              "path_attempts.json": 590628
+            }
+          }
+        },
+        "after": {
+          "fresh_ack_us": 954,
+          "retry_ack_us": 1423,
+          "wall_us": 49378,
+          "cpu_us": 46315,
+          "allocated_objects": 4635,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 34914304,
+          "writes": {
+            "fresh": {
+              "intent.json": 10575
+            },
+            "retried": {
+              "intent.json": 599989,
+              "path_attempts.json": 590628
+            }
+          }
+        }
+      }
+    ],
+    "finished_at": "2026-12-19T15:04:09.301132+00:00"
+  },
+  "resource_check": {
+    "calibration": {
+      "calibration": {
+        "fresh_ack_us": 19,
+        "retry_ack_us": 119
+      },
+      "direct": {
+        "fresh_ack_us": 1189,
+        "retry_ack_us": 1478,
+        "wall_us": 52922,
+        "cpu_us": 49200,
+        "allocated_objects": 4635,
+        "storage_bytes": 609714,
+        "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c"
+      }
+    },
+    "samples": [
+      {
+        "fresh_ack_us": 921,
+        "retry_ack_us": 1470,
+        "wall_us": 47439,
+        "cpu_us": 44265,
+        "allocated_objects": 4635,
+        "storage_bytes": 609714,
+        "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+        "rss_bytes": 35848192
+      },
+      {
+        "fresh_ack_us": 1048,
+        "retry_ack_us": 1464,
+        "wall_us": 47486,
+        "cpu_us": 44255,
+        "allocated_objects": 4635,
+        "storage_bytes": 609714,
+        "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+        "rss_bytes": 35291136
+      },
+      {
+        "fresh_ack_us": 1063,
+        "retry_ack_us": 1498,
+        "wall_us": 48151,
+        "cpu_us": 45039,
+        "allocated_objects": 4635,
+        "storage_bytes": 609714,
+        "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+        "rss_bytes": 34996224
+      }
+    ],
+    "medians": {
+      "fresh_ack_us": 1048,
+      "retry_ack_us": 1470,
+      "wall_us": 47486,
+      "cpu_us": 44265,
+      "allocated_objects": 4635,
+      "storage_bytes": 609714,
+      "rss_bytes": 35291136
+    },
+    "failures": []
+  }
+}

@@ -14,7 +14,7 @@ RSpec.describe "Polyrun mutation operators" do
   def run_mutations(source, assertion, operators)
     File.write(File.join(@root, "lib/account.rb"), source)
     command = [Gem.ruby, "-Ilib", "-raccount", "-e", assertion]
-    Polyrun::Mutation::Runner.new(root: @root, arguments: command, operators: operators).call(["Account.*"])
+    expect_success { Polyrun::Mutation::Runner.new(root: @root, arguments: command, operators: operators).call(["Account.*"]) }
   end
 
   it "changes comparison and arithmetic behavior through the operator family" do

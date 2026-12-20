@@ -42,6 +42,7 @@ module Polyrun
             mutate               opt-in mutation testing (--enable or mutation.enabled); configurable subjects, workers, and CI shards
             measure              opt-in command measurements (--enable or quality settings), optional JSON ceilings
             observe              opt-in Ruby call observation (--enable or quality settings); --output PATH required
+            property             run or replay a named property (opt in with quality.property.enabled or --enable)
             plan                 emit partition manifest JSON
             prepare              run prepare recipe: default | assets (optional prepare.command overrides bin/rails assets:precompile) | shell (prepare.command required)
             merge-coverage       merge SimpleCov JSON fragments (json/lcov/cobertura/console/html/csv/markdown)

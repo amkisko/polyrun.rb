@@ -14,10 +14,12 @@ module Polyrun
 
       # Resolves the parent directory with +File.realpath+ so +/var/...+ and +/private/var/...+ (macOS
       # tmpdirs) and symlink segments map to one key for the same file.
-      def canonical_file_path(abs_path)
+      def canonical_file_path(abs_path, directories = nil)
         dir = File.dirname(abs_path)
-        base = File.basename(abs_path)
-        File.join(File.realpath(dir), base)
+        parent = directories ? (directories[dir] ||= File.realpath(dir)) : File.realpath(dir)
+        return abs_path if directories && parent == dir
+
+        File.join(parent, File.basename(abs_path))
       rescue SystemCallError
         abs_path
       end
@@ -42,16 +44,17 @@ module Polyrun
       end
 
       # Normalize a path or +path:line+ locator relative to +root+ for cost maps and +Plan+ items.
-      def normalize_locator(raw, root, granularity)
-        s = raw.to_s.strip
-        return canonical_file_path(File.expand_path(s, root)) if s.empty?
+      def normalize_locator(raw, root, granularity, directories: nil)
+        s = raw.to_s
+        s = s.strip if s.match?(/\A[\s\x00]|[\s\x00]\z/)
+        return canonical_file_path(File.expand_path(s, root), directories) if s.empty?
 
         if granularity == :example && (m = s.match(/\A(.+):(\d+)\z/)) && m[2].match?(/\A\d+\z/)
-          fp = canonical_file_path(File.expand_path(m[1], root))
+          fp = canonical_file_path(File.expand_path(m[1], root), directories)
           return "#{fp}:#{m[2]}"
         end
 
-        canonical_file_path(File.expand_path(s, root))
+        canonical_file_path(File.expand_path(s, root), directories)
       end
 
       # Loads merged timing JSON (+path => seconds+ or +path:line => seconds+).
@@ -68,10 +71,14 @@ module Polyrun
 
         g = normalize_granularity(granularity)
         root = File.expand_path(root || Dir.pwd)
+        directories = {}
         out = {}
         data.each do |k, v|
-          key = normalize_locator(k.to_s, root, g)
-          fv = Polyrun::Timing::Stats.binpack_weight(v)
+          entry = Polyrun::Timing::Stats.normalize_entry(v)
+          next if entry["runs"].zero?
+
+          key = normalize_locator(k.to_s, root, g, directories: directories)
+          fv = Polyrun::Timing::Stats.normalized_weight(entry)
           if out.key?(key) && out[key] != fv
             Polyrun::Log.warn(
               "polyrun: timing JSON duplicate key #{key.inspect} after normalize (#{out[key]} vs #{fv}); using #{fv}"

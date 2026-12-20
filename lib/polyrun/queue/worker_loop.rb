@@ -15,25 +15,23 @@ module Polyrun
           paths = claim["paths"] || []
           break if paths.empty?
 
-          store.heartbeat!(lease_id: claim["lease_id"], worker_id: worker_id)
-          code = run_batch(cmd, paths)
-          if code == 0
-            store.ack!(lease_id: claim["lease_id"], worker_id: worker_id)
-            batches_ok += 1
-            next
+          lease_id = claim.fetch("lease_id")
+          code = store.with_active_lease(lease_id: lease_id, worker_id: worker_id) do |guard|
+            result = run_batch(cmd, paths, guard)
+            yield result if block_given?
+            if result.zero?
+              batches_ok += 1
+              store.ack!(lease_id: lease_id, worker_id: worker_id)
+            else
+              batches_fail += 1
+              isolate_failed_batch!(store, worker_id, claim, cmd, guard)
+            end
+            result
           end
+          next if code.zero?
 
-          outcome = isolate_failed_batch!(
-            store: store,
-            worker_id: worker_id,
-            lease_id: claim["lease_id"],
-            paths: paths,
-            cmd: cmd,
-            on_failure: on_failure
-          )
-          batches_ok += outcome[:ok]
-          batches_fail += outcome[:fail]
-          return {ok: batches_ok, fail: batches_fail, exit_code: outcome[:exit_code]} if outcome[:stop]
+          store.reclaim_lease!(lease_id) if on_failure.to_s == "requeue"
+          return {ok: batches_ok, fail: batches_fail, exit_code: code}
         end
         {ok: batches_ok, fail: batches_fail, exit_code: 0}
       rescue Polyrun::Error => e
@@ -41,31 +39,24 @@ module Polyrun
         {ok: batches_ok, fail: batches_fail, exit_code: 2}
       end
 
-      def run_batch(cmd, paths)
-        system(*cmd, *paths) ? 0 : ($?.exitstatus || 1)
+      def run_batch(cmd, paths, guard = nil)
+        # Inherit only the read-only lease descriptor so worker death cannot release a live command.
+        options = guard ? {guard => guard} : {}
+        system(*cmd, *paths, options) ? 0 : ($?.exitstatus || 1)
       end
 
-      def isolate_failed_batch!(store:, worker_id:, lease_id:, paths:, cmd:, on_failure:)
-        ok = 0
-        paths.each do |path|
-          store.heartbeat!(lease_id: lease_id, worker_id: worker_id)
-          code = run_batch(cmd, [path])
-          if code == 0
+      # Isolation can release successful paths, but cannot disprove the original failure.
+      def isolate_failed_batch!(store, worker_id, claim, cmd, guard)
+        lease_id = claim.fetch("lease_id")
+        paths = claim.fetch("paths")
+        if paths.size > 1
+          paths.each do |path|
+            store.heartbeat!(lease_id: lease_id, worker_id: worker_id)
+            break unless run_batch(cmd, [path], guard).zero?
+
             store.ack_paths!(lease_id: lease_id, worker_id: worker_id, paths: [path])
-            ok += 1
-            next
           end
-
-          if on_failure.to_s == "requeue"
-            store.reclaim_lease!(lease_id)
-            return {ok: ok, fail: 1, exit_code: 1, stop: true}
-          end
-
-          return {ok: ok, fail: 1, exit_code: code.zero? ? 1 : code, stop: true}
         end
-
-        # Every path passed on the isolating re-run; lease should already be empty.
-        {ok: ok.positive? ? 1 : 0, fail: 0, exit_code: 0, stop: false}
       end
       private_class_method :isolate_failed_batch!
     end

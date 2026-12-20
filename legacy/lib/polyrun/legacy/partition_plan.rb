@@ -10,7 +10,10 @@ module Polyrun
         def initialize(paths, workers, settings)
           @workers = workers
           @costs = timing_costs(settings[:timing])
-          @strategy = settings[:strategy] || (@costs.empty? ? "round_robin" : "cost_binpack")
+          @strategy = settings[:strategy] || (settings[:timing] ? "cost_binpack" : "round_robin")
+          if settings[:timing] && @costs.empty? && HASH_STRATEGIES.include?(@strategy)
+            raise ArgumentError, "timing file has no measured durations"
+          end
           @seed = settings[:seed]
           @default_cost = mean_cost
           @buckets = assign(paths)
@@ -52,9 +55,26 @@ module Polyrun
         def timing_costs(path)
           return {} unless path
 
+          require "pathname"
           costs = {}
-          Timings.read(path).each { |item, stats| costs[File.expand_path(item)] = Timings.weight(stats) }
+          @root = Dir.pwd
+          @directories = {}
+          Timings.read(path).each do |item, stats|
+            costs[timing_key(File.expand_path(item, @root))] = Timings.weight(stats) unless stats["runs"].zero?
+          end
           costs
+        end
+
+        def timing_key(absolute)
+          directory = File.dirname(absolute)
+          parent = @directories[directory] ||= resolve_directory(directory)
+          (directory == parent) ? absolute : File.join(parent, File.basename(absolute))
+        end
+
+        def resolve_directory(directory)
+          Pathname.new(directory).realpath.to_s
+        rescue SystemCallError
+          directory
         end
 
         def mean_cost
@@ -64,7 +84,8 @@ module Polyrun
         end
 
         def cost(path, fallback = @default_cost)
-          @costs.fetch(File.expand_path(path), fallback)
+          absolute = File.expand_path(path, @root)
+          @costs.fetch(absolute) { @costs.fetch(timing_key(absolute), fallback) }
         end
 
         def balance(paths)

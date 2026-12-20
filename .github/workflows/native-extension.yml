@@ -34,7 +34,7 @@ jobs:
         run: make native-extension
 
       - name: Native merge specs
-        run: bundle exec rspec spec/polyrun/coverage/merge_native_spec.rb spec/polyrun/coverage/merge_native_html_spec.rb
+        run: make native-extension-test
 
       - name: Installed coverage merger specs
         env:

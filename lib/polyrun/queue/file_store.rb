@@ -1,4 +1,6 @@
 # rubocop:disable Polyrun/FileLength, Metrics/ClassLength -- file-backed queue chunks + leases
+# frozen_string_literal: true
+
 require "fileutils"
 require "json"
 require "securerandom"
@@ -19,19 +21,22 @@ module Polyrun
       attr_reader :root
 
       def initialize(root)
-        @root = File.expand_path(root)
+        @root = File.expand_path(root).freeze
       end
 
       def init!(items)
-        FileUtils.mkdir_p(@root)
-        raise Polyrun::Error, "queue already exists: #{queue_path}" if File.file?(queue_path)
-
         items = items.map(&:to_s)
-        meta = base_meta(items.size)
-        FileUtils.mkdir_p(pending_dir)
-        write_pending_chunks!(items, meta)
-        atomic_write(queue_path, JSON.generate(meta))
-        atomic_write(ledger_path, "")
+        with_lock do
+          artifacts = [queue_path, ledger_path, leases_path, done_path, failed_path, path_attempts_path]
+          if artifacts.any? { |path| File.exist?(path) } || chunk_names.any?
+            raise Polyrun::Error, "queue already exists: #{@root}"
+          end
+
+          meta = base_meta(items.size)
+          write_pending_chunks!(items, meta)
+          atomic_write(ledger_path, "")
+          write_meta!(meta)
+        end
         true
       end
 
@@ -39,114 +44,48 @@ module Polyrun
         batch_size = Integer(batch_size)
         raise Polyrun::Error, "batch_size must be >= 1" if batch_size < 1
 
-        lease_id = nil
-        batch = []
         with_lock do
           meta = load_meta!
-          batch = take_pending_batch!(meta, batch_size)
-          unless batch.empty?
-            lease_id = SecureRandom.uuid
-            now = Time.now.utc.iso8601
-            write_intent!(
-              "op" => "claim",
-              "lease_id" => lease_id,
-              "worker_id" => worker_id.to_s,
-              "paths" => batch
-            )
-            leases = read_leases
-            leases[lease_id] = {
-              "worker_id" => worker_id.to_s,
-              "paths" => batch,
-              "claimed_at" => now,
-              "heartbeat_at" => now,
-              "attempts" => 0
-            }
-            write_meta!(meta)
-            write_leases!(leases)
-            clear_intent!
-            append_ledger(
-              "CLAIM" => lease_id,
-              "worker_id" => worker_id.to_s,
-              "paths" => batch,
-              "pending_remaining" => meta["pending_count"]
-            )
-          end
+          batch, chunks = pending_batch(meta, batch_size)
+          return {"lease_id" => nil, "paths" => []} if batch.empty?
+
+          lease_id = SecureRandom.uuid
+          now = Time.now.utc.iso8601(9)
+          leases = read_leases
+          leases[lease_id] = {
+            "worker_id" => worker_id.to_s, "paths" => batch,
+            "claimed_at" => now, "heartbeat_at" => now, "attempts" => 0
+          }
+          ledger = log_update(ledger_path, [{
+            "CLAIM" => lease_id, "worker_id" => worker_id.to_s, "at" => now,
+            "paths" => batch, "pending_remaining" => meta["pending_count"] - batch.size
+          }])
+          write_intent!("op" => "claim", "lease_id" => lease_id, "meta" => meta, "chunks" => chunks, "ledger" => ledger)
+          remove_pending!(chunks, batch.size)
+          meta["pending_count"] -= batch.size
+          write_meta!(meta)
+          write_leases!(leases)
+          write_log!(ledger_path, ledger)
+          clear_intent!
+          {"lease_id" => lease_id, "paths" => batch.map!(&:dup)}
         end
-        {"lease_id" => lease_id, "paths" => batch}
       end
 
       def ack!(lease_id:, worker_id:)
-        with_lock do
-          leases = read_leases
-          lease = leases[lease_id]
-          raise Polyrun::Error, "unknown lease: #{lease_id}" unless lease
-
-          if lease["worker_id"].to_s != worker_id.to_s
-            raise Polyrun::Error, "lease worker mismatch"
-          end
-
-          paths = lease["paths"] || []
-          write_intent!(
-            "op" => "ack",
-            "lease_id" => lease_id,
-            "worker_id" => worker_id.to_s,
-            "paths" => paths
-          )
-          # done.jsonl before removing the lease so a crash still has durable completion evidence.
-          append_done_lines!(paths)
-          meta = load_meta!
-          meta["done_count"] = Integer(meta["done_count"]) + paths.size
-          write_meta!(meta)
-          leases.delete(lease_id)
-          write_leases!(leases)
-          clear_intent!
-          append_ledger("ACK" => lease_id, "worker_id" => worker_id.to_s, "paths" => paths)
-        end
-        true
+        acknowledge!(lease_id, worker_id, nil)
       end
 
-      # Marks a subset of a lease's paths done; removes the lease when none remain.
       def ack_paths!(lease_id:, worker_id:, paths:)
         paths = Array(paths).map(&:to_s)
         raise Polyrun::Error, "ack_paths! requires at least one path" if paths.empty?
 
-        with_lock do
-          leases = read_leases
-          lease = leases[lease_id]
-          raise Polyrun::Error, "unknown lease: #{lease_id}" unless lease
-
-          if lease["worker_id"].to_s != worker_id.to_s
-            raise Polyrun::Error, "lease worker mismatch"
-          end
-
-          held = Array(lease["paths"]).map(&:to_s)
-          unknown = paths - held
-          raise Polyrun::Error, "ack_paths! paths not on lease: #{unknown.join(", ")}" unless unknown.empty?
-
-          write_intent!(
-            "op" => "ack_paths",
-            "lease_id" => lease_id,
-            "worker_id" => worker_id.to_s,
-            "paths" => paths
-          )
-          apply_ack_side_effects!(leases, lease_id, lease, paths, worker_id)
-          clear_intent!
-        end
-        true
+        acknowledge!(lease_id, worker_id, paths)
       end
 
       def heartbeat!(lease_id:, worker_id:)
         with_lock do
           leases = read_leases
-          lease = leases[lease_id]
-          raise Polyrun::Error, "unknown lease: #{lease_id}" unless lease
-
-          if lease["worker_id"].to_s != worker_id.to_s
-            raise Polyrun::Error, "lease worker mismatch"
-          end
-
-          lease["heartbeat_at"] = Time.now.utc.iso8601
-          leases[lease_id] = lease
+          owned_lease(leases, lease_id, worker_id)["heartbeat_at"] = Time.now.utc.iso8601(9)
           write_leases!(leases)
         end
         true
@@ -155,11 +94,11 @@ module Polyrun
       def status(detailed: false)
         with_lock do
           meta = load_meta!
-          leases = read_leases
+          leases = read_leases(freeze: true)
           base = {
             "pending" => Integer(meta["pending_count"]),
             "done" => Integer(meta["done_count"]),
-            "leases" => leases.keys.size
+            "leases" => leases.size
           }
           return base unless detailed
 
@@ -168,99 +107,113 @@ module Polyrun
       end
 
       # Reclaim leases older than +older_than+ seconds and/or matching +worker_id+ when set.
-      # @return [Integer] number of paths returned to pending
+      # @return [Integer] number of paths returned to pending or quarantined
       def reclaim!(older_than: nil, worker_id: nil)
-        reclaimed_paths = 0
-        with_lock do
-          meta = load_meta!
-          leases = read_leases
-          keep = {}
-          leases.each do |lease_id, lease|
-            if reclaim_lease?(lease, older_than: older_than, worker_id: worker_id)
-              paths = lease["paths"] || []
-              bumped = lease.merge("attempts" => Integer(lease["attempts"] || 0) + 1)
-              write_intent!(
-                "op" => "reclaim",
-                "lease_id" => lease_id,
-                "worker_id" => lease["worker_id"],
-                "paths" => paths,
-                "attempts" => bumped["attempts"]
-              )
-              quarantine_or_return_paths!(meta, paths, bumped)
-              reclaimed_paths += paths.size
-              append_ledger(
-                "RECLAIM" => lease_id,
-                "worker_id" => lease["worker_id"],
-                "paths" => paths,
-                "attempts" => bumped["attempts"]
-              )
-              clear_intent!
-            else
-              keep[lease_id] = lease
-            end
-          end
-          write_leases!(keep)
-          write_meta!(meta)
+        observed_at = nil
+        reclaim_matching! do |_id, lease|
+          observed_at ||= Time.now if older_than
+          reclaim_lease?(lease, older_than: older_than, worker_id: worker_id, observed_at: observed_at)
         end
-        reclaimed_paths
       end
 
       def reclaim_lease!(lease_id)
-        reclaimed = 0
-        with_lock do
-          leases = read_leases
-          lease = leases[lease_id]
-          return 0 unless lease
-
-          paths = lease["paths"] || []
-          bumped = lease.merge("attempts" => Integer(lease["attempts"] || 0) + 1)
-          write_intent!(
-            "op" => "reclaim_lease",
-            "lease_id" => lease_id,
-            "worker_id" => lease["worker_id"],
-            "paths" => paths,
-            "attempts" => bumped["attempts"]
-          )
-          leases.delete(lease_id)
-          write_leases!(leases)
-          meta = load_meta!
-          quarantine_or_return_paths!(meta, paths, bumped)
-          write_meta!(meta)
-          reclaimed = paths.size
-          append_ledger(
-            "RECLAIM" => lease_id,
-            "worker_id" => lease["worker_id"],
-            "paths" => paths,
-            "attempts" => bumped["attempts"]
-          )
-          clear_intent!
-        end
-        reclaimed
+        reclaim_matching! { |id, _lease| id == lease_id }
       end
 
       private
 
-      def reclaim_lease?(lease, older_than:, worker_id:)
+      def owned_lease(leases, lease_id, worker_id)
+        lease = leases[lease_id]
+        raise Polyrun::Error, "unknown lease: #{lease_id}" unless lease
+        raise Polyrun::Error, "lease worker mismatch" unless lease["worker_id"] == worker_id.to_s
+
+        lease
+      end
+
+      def acknowledge!(lease_id, worker_id, paths)
+        with_lock do
+          leases = read_leases(freeze: true).dup
+          lease = owned_lease(leases, lease_id, worker_id)
+          held = lease.fetch("paths")
+          remaining = remaining_paths(held, paths) if paths
+          paths ||= held
+          if remaining && !remaining.empty?
+            leases[lease_id] = lease.merge("paths" => remaining)
+          else
+            leases.delete(lease_id)
+          end
+          meta = load_meta!
+          meta["done_count"] += paths.size
+          finished = leases.empty? && meta["pending_count"].zero?
+          attempts = read_path_attempts(meta, done: paths, finished: finished)
+          entry = {"ACK" => lease_id, "worker_id" => worker_id.to_s, "paths" => paths}
+          commit!(meta, leases, attempts, [entry], done: paths)
+        end
+        true
+      end
+
+      def remaining_paths(held, paths)
+        requested = (paths.size == 1) ? {paths.first => 1} : paths.tally
+        remaining = held.reject do |path|
+          next false unless requested.key?(path)
+
+          requested.delete(path) if (requested[path] -= 1).zero?
+          true
+        end
+        unless requested.empty?
+          raise Polyrun::Error, "ack_paths! paths not on lease: #{requested.keys.join(", ")}"
+        end
+        remaining
+      end
+
+      def reclaim_matching!(&matches)
+        with_lock do
+          meta = load_meta!
+          leases = read_leases(freeze: true).dup
+          names = nil
+          selected = leases.select do |id, lease|
+            next false unless matches.call(id, lease)
+
+            names ||= Dir.children(@root).each_with_object({}) { |name, found| found[name] = true }
+            !executing?(id, names)
+          end
+          return 0 if selected.empty?
+
+          attempts = read_path_attempts(meta)
+          entries = []
+          failed = []
+          returned = []
+          selected.reverse_each do |id, lease|
+            leases.delete(id)
+            returned.concat(reclaim_paths(id, lease, attempts, entries, failed))
+          end
+          commit!(meta, leases, attempts, entries, failed: failed, chunks: prepended_chunks(meta, returned))
+          returned.size + failed.size
+        end
+      end
+
+      def lease_timestamp(lease)
+        stamp = lease["heartbeat_at"].to_s
+        stamp = lease["claimed_at"].to_s if stamp.empty?
+        Time.iso8601(stamp)
+      end
+
+      def reclaim_lease?(lease, older_than:, worker_id:, observed_at:)
         if worker_id && lease["worker_id"].to_s != worker_id.to_s
           return false
         end
         if older_than
-          stamp = lease["heartbeat_at"].to_s
-          stamp = lease["claimed_at"].to_s if stamp.empty?
-          touched = Time.parse(stamp)
-          return (Time.now - touched) >= older_than
+          return (observed_at - lease_timestamp(lease)) >= older_than
         end
         !!worker_id
       rescue ArgumentError
-        true
+        raise Polyrun::Error, "queue cannot determine lease age: invalid timestamp"
       end
 
       def lease_details(leases)
         now = Time.now
         leases.map do |lease_id, lease|
-          stamp = lease["heartbeat_at"].to_s
-          stamp = lease["claimed_at"].to_s if stamp.empty?
-          touched = Time.parse(stamp)
+          touched = lease_timestamp(lease)
           {
             "lease_id" => lease_id,
             "worker_id" => lease["worker_id"],
@@ -281,52 +234,42 @@ module Polyrun
         end
       end
 
-      def return_paths_to_pending!(meta, paths)
-        return if paths.empty?
-
-        meta["pending_count"] = Integer(meta["pending_count"]) + paths.size
-        files = sorted_chunk_files
-        if files.empty?
-          FileUtils.mkdir_p(pending_dir)
-          atomic_write(File.join(pending_dir, "000001.json"), JSON.generate(paths.map(&:to_s)))
-        else
-          head = files.first
-          chunk = JSON.parse(File.read(head))
-          chunk = paths.map(&:to_s) + chunk
-          atomic_write(head, JSON.generate(chunk))
-        end
-      end
-
       def queue_path
-        File.join(@root, "queue.json")
+        @queue_path ||= File.join(@root, "queue.json").freeze
       end
 
       def leases_path
-        File.join(@root, "leases.json")
+        @leases_path ||= File.join(@root, "leases.json").freeze
       end
 
       def ledger_path
-        File.join(@root, "ledger.jsonl")
+        @ledger_path ||= File.join(@root, "ledger.jsonl").freeze
       end
 
       def lock_path
-        File.join(@root, "lock")
+        @lock_path ||= File.join(@root, "lock").freeze
       end
 
       def pending_dir
-        File.join(@root, "pending")
+        @pending_dir ||= File.join(@root, "pending").freeze
       end
 
       def done_path
-        File.join(@root, "done.jsonl")
+        @done_path ||= File.join(@root, "done.jsonl").freeze
       end
 
       def with_lock
-        FileUtils.mkdir_p(@root)
+        FileUtils.mkdir_p(@root) unless Dir.exist?(@root)
         File.open(lock_path, File::CREAT | File::RDWR) do |f|
           f.flock(File::LOCK_EX)
-          recover_intent!
-          yield
+          begin
+            recover_intent!
+            yield
+          ensure
+            directory = @sync_directory
+            @sync_directory = nil
+            directory&.close
+          end
         end
       end
 
@@ -357,57 +300,63 @@ module Polyrun
         data.is_a?(Hash) &&
           data.key?("pending_count") &&
           data.key?("done_count") &&
-          data.key?("chunk_size")
+          valid_checkpoint_bounds?(data) &&
+          data["chunk_size"].is_a?(Integer) && data["chunk_size"].positive?
       end
 
       def write_pending_chunks!(items, meta)
         chunk_size = meta_chunk_size(meta)
         FileUtils.mkdir_p(pending_dir)
         items.each_slice(chunk_size).with_index(1) do |slice, idx|
-          atomic_write(File.join(pending_dir, format("%06d.json", idx)), JSON.generate(slice))
+          atomic_write(File.join(pending_dir, format("%06d.json", idx)), JSON.generate(slice), pending_dir)
         end
       end
 
-      def write_meta!(meta)
-        atomic_write(queue_path, JSON.generate(meta))
-      end
-
-      def append_done_lines!(paths)
-        return if paths.empty?
-
-        File.open(done_path, "a") do |io|
-          paths.each { |p| io.puts(JSON.generate(p.to_s)) }
+      def write_meta!(meta, checkpoint: false)
+        atomic_write(queue_path, nil) do |file|
+          remember_checkpoint(meta, file.ctime) if checkpoint
+          JSON.generate(meta)
         end
       end
 
-      def read_leases
+      def read_leases(freeze: false)
         return {} unless File.file?(leases_path)
 
-        JSON.parse(File.read(leases_path))
+        JSON.parse(File.read(leases_path), freeze: freeze)
       end
 
       def write_leases!(h)
-        atomic_write(leases_path, JSON.generate(h))
+        atomic_write(leases_path, h.empty? ? "{}" : JSON.generate(h))
       end
 
-      def append_ledger(entry)
-        line = JSON.generate(entry.merge("at" => Time.now.utc.iso8601)) + "\n"
-        File.open(ledger_path, "a") { |f| f.write(line) }
+      def sync_directory(directory)
+        return File.open(directory, &:fsync) unless directory == @root
+
+        # Share the descriptor only within one exclusive lock. Every publication still syncs.
+        (@sync_directory ||= File.open(@root)).fsync
       end
 
-      def atomic_write(path, body, fsync: false)
-        tmp = "#{path}.tmp.#{$$}"
-        File.open(tmp, File::WRONLY | File::CREAT | File::TRUNC) do |io|
-          io.write(body)
-          io.flush
-          io.fsync if fsync
+      def atomic_write(path, body, directory = @root)
+        if @writer_pid != $$
+          @temporary_suffix = ".tmp.#{$$}".freeze
+          @writer_pid = $$
+        end
+        tmp = (path + @temporary_suffix).freeze
+        File.open(tmp, File::WRONLY | File::CREAT | File::TRUNC | File::NOFOLLOW) do |io|
+          io.write(block_given? ? yield(io) : body)
+          io.fsync
         end
         File.rename(tmp, path)
+        sync_directory(directory)
+      rescue SystemCallError
+        File.unlink(tmp) if File.file?(tmp)
+        raise
       end
     end
   end
 end
 
 require_relative "file_store_pending"
+require_relative "file_store_execution"
 require_relative "file_store_intent"
 # rubocop:enable Polyrun/FileLength, Metrics/ClassLength

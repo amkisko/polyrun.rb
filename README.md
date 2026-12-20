@@ -14,7 +14,7 @@ Design changes go through `rfcs/` (RFC 0001).
 
 To check the main gem on another Ruby implementation, set `POLYRUN_ENGINE_RUBY` to the target executable and run `make smoke-engine`. The target builds the Ruby and Java variants of `polyrun` and checks the installed CLI and Bundler's package selection using those local artifacts.
 
-Coverage merging works without native acceleration. If the optional accelerator fails to compile or link, installation continues and the extension build log records that Polyrun will use Ruby to merge coverage. You can see this log during installation with `gem install --verbose polyrun`. Maintainers can run `make native-extension` to require a working accelerator.
+Coverage merging works without native acceleration. If the optional accelerator fails to compile or link, installation continues and the extension build log records that Polyrun will use Ruby to merge coverage. You can see this log during installation with `gem install --verbose polyrun`. Maintainers can run `make native-extension` to require a working accelerator, then `make native-extension-test` for the native merge specs.
 
 JRuby 10.0.8.0 and TruffleRuby Native 40.1.0 collect line coverage. Leave `POLYRUN_COVERAGE_BRANCHES` unset for collection on these releases. You can merge existing branch coverage fragments on either engine.
 
@@ -122,8 +122,11 @@ bin/polyrun hook run before_suite   # run hooks.before_suite from polyrun.yml (m
 
 ### Matrix shards and timing
 
+- With `weighted_hrw`, positive `partition.shard_weights` act as penalties. Increasing one weight can move paths away from that shard. Missing weights default to 1. For example, `[2, 1]` favors the second shard. The weights do not specify a target ratio of execution times.
 - `ci-shard-run` — Pass the command as separate words after `--` (e.g. `ci-shard-run -- bundle exec rspec`). One combined string with spaces is split via `Shellwords`, not a full shell; shell-only quoting does not apply.
 - Timing JSON — Run `plan`, `queue init`, and `merge-timing` from the same repository root (cwd) you use when producing `polyrun_timing.json` so path keys normalize consistently. `Polyrun::Partition::Plan.load_timing_costs` and `TimingKeys.load_costs_json_file` accept `root:` to align keys to a fixed directory.
+- For each path, `merge-timing` weights the mean by run count. The merged `p95` and `last_seconds` are the largest respective values reported by any contributing fragment. A fragment without `p95` uses its maximum. The summaries cannot recover a percentile across all observations or tell which fragment ran last. Treat variance and regression flags as prompts to check individual runs.
+- Use non-negative integer counts for `runs`, `failures` and `timeouts`. A fragment with zero runs contributes event counts only. Planning treats a path with no observations as missing and retains a measured duration of zero. Cost-based planning needs at least one measured path.
 - Per-example timing (`--timing-granularity example`) — Experimental. Cost maps and plan items scale with example count, not file count; expect larger memory use and slower planning than file mode on big suites.
 
 ### Adopting Polyrun (setup profile and scaffolds)
@@ -211,7 +214,27 @@ bin/polyrun quick spec/polyrun_quick/smoke.rb
 
 Shard index and total in CI (`Polyrun::Env::Ci`): when set, `POLYRUN_SHARD_INDEX` and `POLYRUN_SHARD_TOTAL` take precedence. When `CI` is truthy, `CI_NODE_INDEX` / `CI_NODE_TOTAL` and other parallel-job environment variables are read if present. If your runner does not export those, set `POLYRUN_SHARD_*` from the job matrix.
 
-File queue (`polyrun queue …`): batches live on disk under a lock file; paths move from `pending` to `leases` on claim and to `done` on ack. Stale leases can be returned to `pending` with `polyrun queue reclaim --older-than 10m` (or `--worker ID`). Use `polyrun queue status --json` for lease ages. `polyrun run-queue` reclaims a worker's open lease when that worker exits before ack.
+File queue (`polyrun queue …`): batches live on disk under a lock file. Paths move from `pending` to `leases` on claim and to `done` on ack. Stale leases can be returned to `pending` with `polyrun queue reclaim --older-than 10m` (or `--worker ID`). Use `polyrun queue status --json` for lease ages.
+
+`run-queue` counts primary commands in `batches_ok` and `batches_fail`. A failed batch makes the run fail even if every path passes in isolation. For a multi-path failure the worker tries each path separately until the first failure and acknowledges passing paths. A failed singleton needs no diagnostic rerun. A worker that dies before reporting a result makes the run fail and contributes no count for the interrupted command.
+
+The parent waits for all workers to stop and tries once to reclaim their remaining leases. Explicit `--on-failure requeue` allows another worker to retry a reported command failure. Use commands that tolerate retries.
+
+While a `run-queue` worker runs a command, isolates failures or acknowledges paths, it holds a separate lock on that lease. Reclaim skips locked leases even if the heartbeat is old or you specify the worker. Each command inherits a read-only file descriptor for its lease lock. If the worker dies first, the command can keep the lease locked until it exits. Programs that close inherited descriptors can lose this protection. Descendants that retain the descriptor can delay recovery.
+
+After worker loss, check that the command and its descendants have stopped. Inspect their external effects and run `polyrun queue status --json`. If work is still leased and safe to retry, run `polyrun queue reclaim --worker ID`. A command can finish before its worker acknowledges the paths. Manual `queue claim` clients manage their own leases.
+
+Each reclaim increments a counter per path occurrence. At `POLYRUN_QUEUE_MAX_ATTEMPTS` (default 3), the queue records the occurrence in `failed.jsonl` and stops returning it to pending work. Identical paths share a counter. Acknowledging a path clears its counter. A retry already recorded at interruption keeps its original outcome even if the configured limit changes.
+
+Keep the queue directory together when backing up or restoring it. The current retry counts can depend on both `path_attempts.json` and the completions in `done.jsonl` since the last checkpoint. A missing or conflicting checkpoint blocks acknowledgement and reclaim. Preserve the directory and inspect the failure before restoring a consistent backup. Do not truncate the completion log or remove the counters. Stop older workers before upgrading a shared queue.
+
+Use a local filesystem with reliable locking and change timestamps. All writers must use the queue lock. During small acknowledgements, workers can reuse a previous check of the retry counters and completion log, even after reopening the queue. If the recorded file identities, sizes or change timestamps no longer match, the worker rereads the counters and the log since the checkpoint. A reclaim or the last acknowledgement also triggers a full check. Outside writes that preserve file identity, length and timestamps can escape detection until the next full check.
+
+An unreadable lease timestamp prevents age-based recovery and appears as an unknown age in detailed status. Inspect the worker before reclaiming by its ID. Use a local filesystem with working advisory locks, atomic rename and file and directory sync. After an I/O failure, reopen the same queue with `queue status --json` to replay pending updates before deciding what to retry.
+
+`report-junit` accepts RSpec JSON with `examples` or Polyrun JSON with `testcases`. Each case needs a status of `passed`, `failed`, `pending`, `skipped` or `error`. A supplied duration must be finite and nonnegative. For each RSpec input with errors outside examples, the report adds one suite error with the original count in its message. In a merge, the error names the input by position starting at 1. Exit 0 means conversion succeeded, even if the tests failed. An unmatched input pattern, invalid JSON, ambiguous case lists or inconsistent RSpec counts cause exit 2 before the command replaces the report.
+
+Use a fresh input directory for each run. Name each expected input when completeness matters, for example `bin/polyrun report-junit -i tmp/rspec-0.json -i tmp/rspec-1.json -o junit.xml`. A glob can match a partial set. Use a separate output file. Polyrun syncs and closes a temporary file in the destination directory before renaming it. The directory must allow file creation and replacement. A failure before rename preserves the previous report. If the final directory sync fails, the new report is visible but its persistence is uncertain. Only consume the report after exit 0.
 
 ## Examples
 

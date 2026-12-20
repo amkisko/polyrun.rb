@@ -29,7 +29,9 @@ module Polyrun
       def stringify_keys_deep(obj)
         case obj
         when Hash
-          obj.each_with_object({}) { |(k, v), h| h[k.to_s] = stringify_keys_deep(v) }
+          result = {}
+          obj.each_pair { |key, value| result[key.to_s] = stringify_keys_deep(value) }
+          result
         when Array
           obj.map { |e| stringify_keys_deep(e) }
         else

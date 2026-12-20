@@ -19,6 +19,23 @@ RSpec.describe Polyrun::Partition::TimingKeys do
   describe ".normalize_locator" do
     let(:root) { Dir.pwd }
 
+    it "trims boundary whitespace and resolves aliases without carrying cached paths across loads" do
+      Dir.mktmpdir do |dir|
+        file = File.join(dir, "timing.json")
+        link = File.join(dir, "spec")
+        File.write(file, JSON.generate(" \tspec/a b.rb:1\n" => 1, "spec/c.rb:2" => 2))
+        %w[first second].each do |name|
+          destination = File.join(dir, name)
+          Dir.mkdir(destination)
+          File.symlink(destination, link)
+          parent = File.realpath(destination)
+          expect(described_class.load_costs_json_file(file, :example, root: dir))
+            .to eq("#{parent}/a b.rb:1" => 1, "#{parent}/c.rb:2" => 2)
+          File.unlink(link)
+        end
+      end
+    end
+
     it "expands file paths for file granularity" do
       k = described_class.normalize_locator("spec/a_spec.rb", root, :file)
       expect(k).to eq(File.expand_path("spec/a_spec.rb", root))

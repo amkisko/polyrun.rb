@@ -3,6 +3,19 @@ require "json"
 require "tmpdir"
 
 RSpec.describe Polyrun::Timing::Merge do
+  it "rejects a negative run count before replacing the previous timing report" do
+    Dir.mktmpdir do |dir|
+      input = File.join(dir, "bad.json")
+      output = File.join(dir, "timing.json")
+      File.write(input, JSON.generate("a" => {"runs" => -1, "mean" => 5}))
+      File.write(output, JSON.generate("a" => 2))
+      message, status = polyrun("merge-timing", input, "-o", output)
+      expect(status.exitstatus).to eq(2)
+      expect(message).to include("runs")
+      expect(JSON.parse(File.read(output))).to eq("a" => 2)
+    end
+  end
+
   describe ".merge_files" do
     it "merges disjoint paths" do
       Dir.mktmpdir do |dir|
@@ -54,6 +67,20 @@ RSpec.describe Polyrun::Timing::Merge do
   end
 
   describe ".merge_and_write" do
+    it "treats a path without observations as missing while retaining observed zero times" do
+      Dir.mktmpdir do |dir|
+        file = File.join(dir, "fragment.json")
+        output = File.join(dir, "merged.json")
+        File.write(file, JSON.generate("a" => {"runs" => 0, "mean" => 80}, "b" => 4, "c" => 0))
+        described_class.merge_and_write([file], output)
+        costs = Polyrun::Partition::Plan.load_timing_costs(output)
+        expect(costs.size).to eq(2)
+        plan = Polyrun::Partition::Plan.new(items: %w[a b c], total_shards: 2, costs: costs, strategy: "cost_binpack")
+        expect(plan.file_weight("a")).to eq(2)
+        expect(plan.file_weight("c")).to eq(0)
+      end
+    end
+
     it "writes pretty JSON" do
       Dir.mktmpdir do |dir|
         f = File.join(dir, "t.json")

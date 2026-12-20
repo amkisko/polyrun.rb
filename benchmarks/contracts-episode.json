@@ -1,0 +1,1029 @@
+{
+  "started_at": "2026-12-19T08:34:55.634883+00:00",
+  "revision": "85f03750f377fd0b5fe9fff949f862a99cefecc4",
+  "machine": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [arm64-darwin24]",
+  "memory_probe_class": "process_lifetime",
+  "network": "not_in_scope",
+  "primary": "allocated_objects",
+  "headroom": 1.15,
+  "basis": "max, gate on medians",
+  "load": [
+    256,
+    1024
+  ],
+  "iterations": [
+    {
+      "started_at": "2026-12-19T08:35:07.274853+00:00",
+      "hypothesis": "Freeze HRW option and format literals",
+      "primary": "allocated_objects",
+      "ratio": 0.85,
+      "control": [
+        {
+          "assign_us": 23123,
+          "merge_us": 2528,
+          "serialize_us": 2119,
+          "wall_us": 82035,
+          "cpu_us": 81703,
+          "allocated_objects": 623898,
+          "storage_bytes": 0,
+          "rss_bytes": 26378240
+        },
+        {
+          "assign_us": 23307,
+          "merge_us": 2445,
+          "serialize_us": 1623,
+          "wall_us": 81857,
+          "cpu_us": 81763,
+          "allocated_objects": 623898,
+          "storage_bytes": 0,
+          "rss_bytes": 26968064
+        },
+        {
+          "assign_us": 23935,
+          "merge_us": 2519,
+          "serialize_us": 1953,
+          "wall_us": 82062,
+          "cpu_us": 82001,
+          "allocated_objects": 623898,
+          "storage_bytes": 0,
+          "rss_bytes": 26886144
+        }
+      ],
+      "candidate": [
+        {
+          "assign_us": 20703,
+          "merge_us": 2709,
+          "serialize_us": 1935,
+          "wall_us": 77289,
+          "cpu_us": 77005,
+          "allocated_objects": 378138,
+          "storage_bytes": 0,
+          "rss_bytes": 27443200
+        },
+        {
+          "assign_us": 20666,
+          "merge_us": 2045,
+          "serialize_us": 2040,
+          "wall_us": 75621,
+          "cpu_us": 75352,
+          "allocated_objects": 378138,
+          "storage_bytes": 0,
+          "rss_bytes": 27901952
+        },
+        {
+          "assign_us": 20315,
+          "merge_us": 2547,
+          "serialize_us": 1797,
+          "wall_us": 75374,
+          "cpu_us": 75274,
+          "allocated_objects": 378138,
+          "storage_bytes": 0,
+          "rss_bytes": 27590656
+        }
+      ],
+      "source": "8afb09d35a6dd5093ef2644957e0d90a4c69564da52650633c990aa7e8beb239",
+      "limit": 530313,
+      "failures": [
+        "serialize_us"
+      ],
+      "finished_at": "2026-12-19T08:35:08.759704+00:00"
+    },
+    {
+      "started_at": "2026-12-19T08:35:09.088942+00:00",
+      "hypothesis": "Reuse the recognized fast score values",
+      "primary": "allocated_objects",
+      "ratio": 0.97,
+      "control": [
+        {
+          "assign_us": 22876,
+          "merge_us": 2369,
+          "serialize_us": 1625,
+          "wall_us": 82499,
+          "cpu_us": 82375,
+          "allocated_objects": 623898,
+          "storage_bytes": 0,
+          "rss_bytes": 26836992
+        },
+        {
+          "assign_us": 23008,
+          "merge_us": 2575,
+          "serialize_us": 1782,
+          "wall_us": 80671,
+          "cpu_us": 80567,
+          "allocated_objects": 623898,
+          "storage_bytes": 0,
+          "rss_bytes": 26755072
+        },
+        {
+          "assign_us": 22569,
+          "merge_us": 2478,
+          "serialize_us": 1556,
+          "wall_us": 80353,
+          "cpu_us": 80264,
+          "allocated_objects": 623898,
+          "storage_bytes": 0,
+          "rss_bytes": 26804224
+        }
+      ],
+      "candidate": [
+        {
+          "assign_us": 21060,
+          "merge_us": 2071,
+          "serialize_us": 2098,
+          "wall_us": 76197,
+          "cpu_us": 76074,
+          "allocated_objects": 427290,
+          "storage_bytes": 0,
+          "rss_bytes": 28459008
+        },
+        {
+          "assign_us": 20547,
+          "merge_us": 2243,
+          "serialize_us": 1875,
+          "wall_us": 73708,
+          "cpu_us": 73632,
+          "allocated_objects": 427290,
+          "storage_bytes": 0,
+          "rss_bytes": 26804224
+        },
+        {
+          "assign_us": 20705,
+          "merge_us": 2079,
+          "serialize_us": 1951,
+          "wall_us": 75822,
+          "cpu_us": 75743,
+          "allocated_objects": 427290,
+          "storage_bytes": 0,
+          "rss_bytes": 28426240
+        }
+      ],
+      "source": "f944472b4c8a41ad1b51c9d3323a70f410b8f260505376fb8d8eb4a1cf4555f2",
+      "limit": 605181,
+      "failures": [
+        "serialize_us"
+      ],
+      "finished_at": "2026-12-19T08:35:10.444873+00:00"
+    },
+    {
+      "started_at": "2026-12-19T08:35:19.050485+00:00",
+      "hypothesis": "Avoid per-key pair arrays in nested JSON conversion",
+      "primary": "allocated_objects",
+      "ratio": 0.97,
+      "control": [
+        {
+          "assign_us": 22036,
+          "merge_us": 2152,
+          "serialize_us": 1606,
+          "wall_us": 78114,
+          "cpu_us": 77850,
+          "allocated_objects": 623898,
+          "storage_bytes": 0,
+          "rss_bytes": 26443776
+        },
+        {
+          "assign_us": 22647,
+          "merge_us": 2299,
+          "serialize_us": 1554,
+          "wall_us": 79821,
+          "cpu_us": 79526,
+          "allocated_objects": 623898,
+          "storage_bytes": 0,
+          "rss_bytes": 26771456
+        },
+        {
+          "assign_us": 22250,
+          "merge_us": 2255,
+          "serialize_us": 1800,
+          "wall_us": 78829,
+          "cpu_us": 78621,
+          "allocated_objects": 623898,
+          "storage_bytes": 0,
+          "rss_bytes": 26935296
+        }
+      ],
+      "candidate": [
+        {
+          "assign_us": 21712,
+          "merge_us": 2261,
+          "serialize_us": 1127,
+          "wall_us": 75867,
+          "cpu_us": 75604,
+          "allocated_objects": 596247,
+          "storage_bytes": 0,
+          "rss_bytes": 26673152
+        },
+        {
+          "assign_us": 22102,
+          "merge_us": 2237,
+          "serialize_us": 1058,
+          "wall_us": 76186,
+          "cpu_us": 75993,
+          "allocated_objects": 596247,
+          "storage_bytes": 0,
+          "rss_bytes": 27033600
+        },
+        {
+          "assign_us": 20970,
+          "merge_us": 2292,
+          "serialize_us": 1105,
+          "wall_us": 74948,
+          "cpu_us": 74803,
+          "allocated_objects": 596247,
+          "storage_bytes": 0,
+          "rss_bytes": 26918912
+        }
+      ],
+      "source": "649786c946f617cd216b169b3ffd21cae4a16896b6f72cac76da126ecf372299",
+      "limit": 605181,
+      "failures": [],
+      "finished_at": "2026-12-19T08:35:20.321355+00:00"
+    },
+    {
+      "started_at": "2026-12-19T08:35:20.633026+00:00",
+      "hypothesis": "Hoist scoring mode out of the shard loop",
+      "primary": "allocated_objects",
+      "ratio": 0.85,
+      "control": [
+        {
+          "assign_us": 21974,
+          "merge_us": 2167,
+          "serialize_us": 1022,
+          "wall_us": 77546,
+          "cpu_us": 77438,
+          "allocated_objects": 596247,
+          "storage_bytes": 0,
+          "rss_bytes": 27131904
+        },
+        {
+          "assign_us": 21633,
+          "merge_us": 2308,
+          "serialize_us": 1040,
+          "wall_us": 76613,
+          "cpu_us": 76495,
+          "allocated_objects": 596247,
+          "storage_bytes": 0,
+          "rss_bytes": 26853376
+        },
+        {
+          "assign_us": 22013,
+          "merge_us": 2320,
+          "serialize_us": 1065,
+          "wall_us": 77628,
+          "cpu_us": 77438,
+          "allocated_objects": 596247,
+          "storage_bytes": 0,
+          "rss_bytes": 26820608
+        }
+      ],
+      "candidate": [
+        {
+          "assign_us": 16152,
+          "merge_us": 2551,
+          "serialize_us": 1204,
+          "wall_us": 60797,
+          "cpu_us": 60587,
+          "allocated_objects": 381207,
+          "storage_bytes": 0,
+          "rss_bytes": 27836416
+        },
+        {
+          "assign_us": 15993,
+          "merge_us": 2071,
+          "serialize_us": 1422,
+          "wall_us": 59171,
+          "cpu_us": 59098,
+          "allocated_objects": 381207,
+          "storage_bytes": 0,
+          "rss_bytes": 27754496
+        },
+        {
+          "assign_us": 16045,
+          "merge_us": 2343,
+          "serialize_us": 1183,
+          "wall_us": 59554,
+          "cpu_us": 59412,
+          "allocated_objects": 381207,
+          "storage_bytes": 0,
+          "rss_bytes": 27541504
+        }
+      ],
+      "source": "26f3782c33d93b71f5f5b8664a6ceee0e81e34c9fc0f7dc8db16ee96e8dd6b68",
+      "limit": 506809,
+      "failures": [],
+      "finished_at": "2026-12-19T08:35:21.920594+00:00"
+    },
+    {
+      "started_at": "2026-12-19T08:35:33.159774+00:00",
+      "hypothesis": "Encode full scores directly with hexdigest",
+      "primary": "allocated_objects",
+      "ratio": 0.97,
+      "control": [
+        {
+          "assign_us": 15644,
+          "merge_us": 2369,
+          "serialize_us": 1159,
+          "wall_us": 58938,
+          "cpu_us": 58825,
+          "allocated_objects": 381207,
+          "storage_bytes": 0,
+          "rss_bytes": 27492352
+        },
+        {
+          "assign_us": 15727,
+          "merge_us": 2288,
+          "serialize_us": 1140,
+          "wall_us": 58300,
+          "cpu_us": 58245,
+          "allocated_objects": 381207,
+          "storage_bytes": 0,
+          "rss_bytes": 27213824
+        },
+        {
+          "assign_us": 15555,
+          "merge_us": 1932,
+          "serialize_us": 1390,
+          "wall_us": 58334,
+          "cpu_us": 58168,
+          "allocated_objects": 381207,
+          "storage_bytes": 0,
+          "rss_bytes": 27557888
+        }
+      ],
+      "candidate": [
+        {
+          "assign_us": 16217,
+          "merge_us": 2248,
+          "serialize_us": 1313,
+          "wall_us": 60498,
+          "cpu_us": 60347,
+          "allocated_objects": 332055,
+          "storage_bytes": 0,
+          "rss_bytes": 25952256
+        },
+        {
+          "assign_us": 16301,
+          "merge_us": 2117,
+          "serialize_us": 1210,
+          "wall_us": 60398,
+          "cpu_us": 60313,
+          "allocated_objects": 332055,
+          "storage_bytes": 0,
+          "rss_bytes": 25968640
+        },
+        {
+          "assign_us": 15721,
+          "merge_us": 2147,
+          "serialize_us": 2114,
+          "wall_us": 60095,
+          "cpu_us": 59958,
+          "allocated_objects": 332055,
+          "storage_bytes": 0,
+          "rss_bytes": 25673728
+        }
+      ],
+      "source": "f48bbe9caf3f375fcb08bbe6e517ee5812a2bfc36c033679b9607e129ca8831b",
+      "limit": 369770,
+      "failures": [],
+      "finished_at": "2026-12-19T08:35:34.297914+00:00"
+    },
+    {
+      "started_at": "2026-12-19T08:35:34.609847+00:00",
+      "hypothesis": "Validate each branch map without a temporary pair",
+      "primary": "allocated_objects",
+      "ratio": 0.995,
+      "control": [
+        {
+          "assign_us": 15665,
+          "merge_us": 2173,
+          "serialize_us": 2229,
+          "wall_us": 61663,
+          "cpu_us": 61533,
+          "allocated_objects": 332055,
+          "storage_bytes": 0,
+          "rss_bytes": 25673728
+        },
+        {
+          "assign_us": 15794,
+          "merge_us": 2196,
+          "serialize_us": 1264,
+          "wall_us": 59147,
+          "cpu_us": 59054,
+          "allocated_objects": 332055,
+          "storage_bytes": 0,
+          "rss_bytes": 25853952
+        },
+        {
+          "assign_us": 15770,
+          "merge_us": 2136,
+          "serialize_us": 1249,
+          "wall_us": 59086,
+          "cpu_us": 59007,
+          "allocated_objects": 332055,
+          "storage_bytes": 0,
+          "rss_bytes": 25673728
+        }
+      ],
+      "candidate": [
+        {
+          "assign_us": 15156,
+          "merge_us": 2003,
+          "serialize_us": 1218,
+          "wall_us": 56537,
+          "cpu_us": 56408,
+          "allocated_objects": 325911,
+          "storage_bytes": 0,
+          "rss_bytes": 25919488
+        },
+        {
+          "assign_us": 15218,
+          "merge_us": 2135,
+          "serialize_us": 2105,
+          "wall_us": 59356,
+          "cpu_us": 59205,
+          "allocated_objects": 325911,
+          "storage_bytes": 0,
+          "rss_bytes": 25608192
+        },
+        {
+          "assign_us": 15017,
+          "merge_us": 1912,
+          "serialize_us": 2209,
+          "wall_us": 58591,
+          "cpu_us": 58448,
+          "allocated_objects": 325911,
+          "storage_bytes": 0,
+          "rss_bytes": 25591808
+        }
+      ],
+      "source": "fb55d2e4283fc35fbb08429b67fc9deb9f72125dc5f2db0cf253a73dfe695033",
+      "limit": 330394,
+      "failures": [
+        "serialize_us"
+      ],
+      "finished_at": "2026-12-19T08:35:35.746624+00:00"
+    },
+    {
+      "started_at": "2026-12-19T08:35:45.556867+00:00",
+      "hypothesis": "Reuse one digest instance per path",
+      "primary": "allocated_objects",
+      "ratio": 0.9,
+      "control": [
+        {
+          "assign_us": 15944,
+          "merge_us": 2115,
+          "serialize_us": 1380,
+          "wall_us": 59499,
+          "cpu_us": 59429,
+          "allocated_objects": 332055,
+          "storage_bytes": 0,
+          "rss_bytes": 26198016
+        },
+        {
+          "assign_us": 16492,
+          "merge_us": 2374,
+          "serialize_us": 1321,
+          "wall_us": 61747,
+          "cpu_us": 61660,
+          "allocated_objects": 332055,
+          "storage_bytes": 0,
+          "rss_bytes": 26312704
+        },
+        {
+          "assign_us": 16622,
+          "merge_us": 2184,
+          "serialize_us": 1416,
+          "wall_us": 61765,
+          "cpu_us": 61677,
+          "allocated_objects": 332055,
+          "storage_bytes": 0,
+          "rss_bytes": 26066944
+        }
+      ],
+      "candidate": [
+        {
+          "assign_us": 14278,
+          "merge_us": 2148,
+          "serialize_us": 1288,
+          "wall_us": 53440,
+          "cpu_us": 53380,
+          "allocated_objects": 289047,
+          "storage_bytes": 0,
+          "rss_bytes": 27590656
+        },
+        {
+          "assign_us": 14055,
+          "merge_us": 2082,
+          "serialize_us": 1152,
+          "wall_us": 52956,
+          "cpu_us": 52869,
+          "allocated_objects": 289047,
+          "storage_bytes": 0,
+          "rss_bytes": 27459584
+        },
+        {
+          "assign_us": 14221,
+          "merge_us": 2113,
+          "serialize_us": 1077,
+          "wall_us": 52392,
+          "cpu_us": 52314,
+          "allocated_objects": 289047,
+          "storage_bytes": 0,
+          "rss_bytes": 27312128
+        }
+      ],
+      "source": "44456701688a9b39c75c90d150e99093854c4c8a2a423c5510eda8b5e1875a79",
+      "limit": 298849,
+      "failures": [],
+      "finished_at": "2026-12-19T08:35:46.761636+00:00"
+    },
+    {
+      "started_at": "2026-12-19T08:35:47.191564+00:00",
+      "hypothesis": "Freeze per-path option literals after hoisting mode selection",
+      "primary": "allocated_objects",
+      "ratio": 0.94,
+      "control": [
+        {
+          "assign_us": 14179,
+          "merge_us": 2221,
+          "serialize_us": 1162,
+          "wall_us": 53281,
+          "cpu_us": 53200,
+          "allocated_objects": 289047,
+          "storage_bytes": 0,
+          "rss_bytes": 27607040
+        },
+        {
+          "assign_us": 14271,
+          "merge_us": 2090,
+          "serialize_us": 1070,
+          "wall_us": 53536,
+          "cpu_us": 53455,
+          "allocated_objects": 289047,
+          "storage_bytes": 0,
+          "rss_bytes": 27361280
+        },
+        {
+          "assign_us": 14406,
+          "merge_us": 2301,
+          "serialize_us": 1076,
+          "wall_us": 54355,
+          "cpu_us": 54279,
+          "allocated_objects": 289047,
+          "storage_bytes": 0,
+          "rss_bytes": 27639808
+        }
+      ],
+      "candidate": [
+        {
+          "assign_us": 13297,
+          "merge_us": 2538,
+          "serialize_us": 1125,
+          "wall_us": 51475,
+          "cpu_us": 51399,
+          "allocated_objects": 264471,
+          "storage_bytes": 0,
+          "rss_bytes": 27475968
+        },
+        {
+          "assign_us": 13340,
+          "merge_us": 2351,
+          "serialize_us": 1060,
+          "wall_us": 51893,
+          "cpu_us": 51845,
+          "allocated_objects": 264471,
+          "storage_bytes": 0,
+          "rss_bytes": 27426816
+        },
+        {
+          "assign_us": 13399,
+          "merge_us": 2399,
+          "serialize_us": 1127,
+          "wall_us": 52696,
+          "cpu_us": 52641,
+          "allocated_objects": 264471,
+          "storage_bytes": 0,
+          "rss_bytes": 27197440
+        }
+      ],
+      "source": "f86bdee8a89c87e1938e14cb0f2cfa8a828023387342119c9e74a567b99d58ec",
+      "limit": 271704,
+      "failures": [],
+      "finished_at": "2026-12-19T08:35:48.405411+00:00"
+    },
+    {
+      "started_at": "2026-12-19T08:35:57.199054+00:00",
+      "hypothesis": "Use a constant for scoring mode options",
+      "primary": "allocated_objects",
+      "ratio": 0.99,
+      "control": [
+        {
+          "assign_us": 21437,
+          "merge_us": 2408,
+          "serialize_us": 1311,
+          "wall_us": 66266,
+          "cpu_us": 55498,
+          "allocated_objects": 264471,
+          "storage_bytes": 0,
+          "rss_bytes": 27131904
+        },
+        {
+          "assign_us": 17897,
+          "merge_us": 3336,
+          "serialize_us": 1301,
+          "wall_us": 68130,
+          "cpu_us": 58101,
+          "allocated_objects": 264471,
+          "storage_bytes": 0,
+          "rss_bytes": 26836992
+        },
+        {
+          "assign_us": 66807,
+          "merge_us": 52280,
+          "serialize_us": 1187,
+          "wall_us": 191077,
+          "cpu_us": 56623,
+          "allocated_objects": 264471,
+          "storage_bytes": 0,
+          "rss_bytes": 26968064
+        }
+      ],
+      "candidate": [
+        {
+          "assign_us": 74732,
+          "merge_us": 7590,
+          "serialize_us": 62742,
+          "wall_us": 265651,
+          "cpu_us": 64855,
+          "allocated_objects": 258327,
+          "storage_bytes": 0,
+          "rss_bytes": 27361280
+        },
+        {
+          "assign_us": 35874,
+          "merge_us": 5079,
+          "serialize_us": 2008,
+          "wall_us": 104197,
+          "cpu_us": 64880,
+          "allocated_objects": 258327,
+          "storage_bytes": 0,
+          "rss_bytes": 27312128
+        },
+        {
+          "assign_us": 40192,
+          "merge_us": 5780,
+          "serialize_us": 1498,
+          "wall_us": 96531,
+          "cpu_us": 62992,
+          "allocated_objects": 258327,
+          "storage_bytes": 0,
+          "rss_bytes": 27754496
+        }
+      ],
+      "source": "204bc3a9affea2c753883511d4388c51d5589cae5194a6ef1e735824b1dbccf2",
+      "limit": 261826,
+      "failures": [
+        "assign_us",
+        "merge_us",
+        "serialize_us",
+        "wall_us"
+      ],
+      "finished_at": "2026-12-19T08:36:00.574148+00:00"
+    },
+    {
+      "started_at": "2026-12-19T08:36:01.711139+00:00",
+      "hypothesis": "Reduce repeated weight allocations with normalized numeric arrays",
+      "primary": "allocated_objects",
+      "ratio": 0.995,
+      "control": [
+        {
+          "assign_us": 35214,
+          "merge_us": 2812,
+          "serialize_us": 18945,
+          "wall_us": 110462,
+          "cpu_us": 58012,
+          "allocated_objects": 264471,
+          "storage_bytes": 0,
+          "rss_bytes": 27361280
+        },
+        {
+          "assign_us": 46228,
+          "merge_us": 29520,
+          "serialize_us": 1691,
+          "wall_us": 151629,
+          "cpu_us": 58437,
+          "allocated_objects": 264471,
+          "storage_bytes": 0,
+          "rss_bytes": 27590656
+        },
+        {
+          "assign_us": 13937,
+          "merge_us": 2383,
+          "serialize_us": 1143,
+          "wall_us": 54385,
+          "cpu_us": 54263,
+          "allocated_objects": 264471,
+          "storage_bytes": 0,
+          "rss_bytes": 27443200
+        }
+      ],
+      "candidate": [
+        {
+          "assign_us": 103218,
+          "merge_us": 32713,
+          "serialize_us": 1196,
+          "wall_us": 258273,
+          "cpu_us": 58625,
+          "allocated_objects": 264471,
+          "storage_bytes": 0,
+          "rss_bytes": 27394048
+        },
+        {
+          "assign_us": 14745,
+          "merge_us": 2332,
+          "serialize_us": 2389,
+          "wall_us": 57301,
+          "cpu_us": 57232,
+          "allocated_objects": 264471,
+          "storage_bytes": 0,
+          "rss_bytes": 26198016
+        },
+        {
+          "assign_us": 13395,
+          "merge_us": 2292,
+          "serialize_us": 1064,
+          "wall_us": 52217,
+          "cpu_us": 52161,
+          "allocated_objects": 264471,
+          "storage_bytes": 0,
+          "rss_bytes": 27541504
+        }
+      ],
+      "source": "41f0a1dbbdcbb4e3d3f54f03b2177c65adc721d0597a1557d0be37ee4a02cce2",
+      "limit": 263148,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T08:36:04.544742+00:00"
+    },
+    {
+      "started_at": "2026-12-19T08:36:20.190352+00:00",
+      "hypothesis": "Compare initial scores against an integer sentinel",
+      "primary": "allocated_objects",
+      "ratio": 0.995,
+      "control": [
+        {
+          "assign_us": 14294,
+          "merge_us": 2351,
+          "serialize_us": 1087,
+          "wall_us": 54369,
+          "cpu_us": 54092,
+          "allocated_objects": 264471,
+          "storage_bytes": 0,
+          "rss_bytes": 26689536
+        },
+        {
+          "assign_us": 14037,
+          "merge_us": 2379,
+          "serialize_us": 1096,
+          "wall_us": 54191,
+          "cpu_us": 54001,
+          "allocated_objects": 264471,
+          "storage_bytes": 0,
+          "rss_bytes": 26771456
+        },
+        {
+          "assign_us": 14663,
+          "merge_us": 2405,
+          "serialize_us": 1097,
+          "wall_us": 55580,
+          "cpu_us": 54663,
+          "allocated_objects": 264471,
+          "storage_bytes": 0,
+          "rss_bytes": 27181056
+        }
+      ],
+      "candidate": [
+        {
+          "assign_us": 13980,
+          "merge_us": 2375,
+          "serialize_us": 1231,
+          "wall_us": 53915,
+          "cpu_us": 53845,
+          "allocated_objects": 261399,
+          "storage_bytes": 0,
+          "rss_bytes": 26918912
+        },
+        {
+          "assign_us": 13846,
+          "merge_us": 2347,
+          "serialize_us": 1085,
+          "wall_us": 53405,
+          "cpu_us": 53180,
+          "allocated_objects": 261399,
+          "storage_bytes": 0,
+          "rss_bytes": 27197440
+        },
+        {
+          "assign_us": 13868,
+          "merge_us": 2381,
+          "serialize_us": 1084,
+          "wall_us": 53606,
+          "cpu_us": 53544,
+          "allocated_objects": 261399,
+          "storage_bytes": 0,
+          "rss_bytes": 26902528
+        }
+      ],
+      "source": "0ae9458ad90edbf51752acfbeb56e14c35767ed77b339a2b232a3080d79b2912",
+      "limit": 263148,
+      "failures": [],
+      "finished_at": "2026-12-19T08:36:21.611242+00:00"
+    }
+  ],
+  "source": "3dcd044b13029cf4116413e987e31f0c7143a6dbcde584c86e19dcbf39dc3269",
+  "calibration": {
+    "calibration": {
+      "assign_us": 19,
+      "merge_us": 119,
+      "serialize_us": 219
+    },
+    "direct": {
+      "assign_us": 5653,
+      "merge_us": 562,
+      "serialize_us": 386,
+      "wall_us": 19736,
+      "cpu_us": 19666,
+      "allocated_objects": 156186,
+      "storage_bytes": 0,
+      "digest": "e5fe88511f77c1dd595fa6fa4b88c7331a51cb6620c4685aa7252c20ae8d00c4"
+    },
+    "rss_bytes": 22953984
+  },
+  "baseline": [
+    {
+      "assign_us": 5507,
+      "merge_us": 650,
+      "serialize_us": 392,
+      "wall_us": 19610,
+      "cpu_us": 19567,
+      "allocated_objects": 156186,
+      "storage_bytes": 0,
+      "digest": "e5fe88511f77c1dd595fa6fa4b88c7331a51cb6620c4685aa7252c20ae8d00c4",
+      "rss_bytes": 23019520
+    },
+    {
+      "assign_us": 5582,
+      "merge_us": 465,
+      "serialize_us": 389,
+      "wall_us": 19792,
+      "cpu_us": 19764,
+      "allocated_objects": 156186,
+      "storage_bytes": 0,
+      "digest": "e5fe88511f77c1dd595fa6fa4b88c7331a51cb6620c4685aa7252c20ae8d00c4",
+      "rss_bytes": 22593536
+    },
+    {
+      "assign_us": 5742,
+      "merge_us": 634,
+      "serialize_us": 487,
+      "wall_us": 20640,
+      "cpu_us": 20555,
+      "allocated_objects": 156186,
+      "storage_bytes": 0,
+      "digest": "e5fe88511f77c1dd595fa6fa4b88c7331a51cb6620c4685aa7252c20ae8d00c4",
+      "rss_bytes": 23363584
+    }
+  ],
+  "stress": [
+    {
+      "assign_us": 22645,
+      "merge_us": 2195,
+      "serialize_us": 1572,
+      "wall_us": 79571,
+      "cpu_us": 79439,
+      "allocated_objects": 623898,
+      "storage_bytes": 0,
+      "digest": "73145565c2ee45868f4662a05351a1319d248dd478a48f910523400a984faf4f",
+      "rss_bytes": 26624000
+    },
+    {
+      "assign_us": 22623,
+      "merge_us": 2270,
+      "serialize_us": 1659,
+      "wall_us": 81065,
+      "cpu_us": 80809,
+      "allocated_objects": 623898,
+      "storage_bytes": 0,
+      "digest": "73145565c2ee45868f4662a05351a1319d248dd478a48f910523400a984faf4f",
+      "rss_bytes": 26574848
+    },
+    {
+      "assign_us": 22093,
+      "merge_us": 2300,
+      "serialize_us": 1528,
+      "wall_us": 78524,
+      "cpu_us": 78292,
+      "allocated_objects": 623898,
+      "storage_bytes": 0,
+      "digest": "73145565c2ee45868f4662a05351a1319d248dd478a48f910523400a984faf4f",
+      "rss_bytes": 26345472
+    },
+    {
+      "assign_us": 21806,
+      "merge_us": 2264,
+      "serialize_us": 1653,
+      "wall_us": 78036,
+      "cpu_us": 77850,
+      "allocated_objects": 623898,
+      "storage_bytes": 0,
+      "digest": "73145565c2ee45868f4662a05351a1319d248dd478a48f910523400a984faf4f",
+      "rss_bytes": 26673152
+    },
+    {
+      "assign_us": 22103,
+      "merge_us": 2300,
+      "serialize_us": 1518,
+      "wall_us": 78243,
+      "cpu_us": 77959,
+      "allocated_objects": 623898,
+      "storage_bytes": 0,
+      "digest": "73145565c2ee45868f4662a05351a1319d248dd478a48f910523400a984faf4f",
+      "rss_bytes": 26542080
+    }
+  ],
+  "ceilings": {
+    "assign_us": 26042,
+    "merge_us": 2645,
+    "serialize_us": 1908,
+    "wall_us": 93225,
+    "cpu_us": 92930,
+    "allocated_objects": 263148,
+    "storage_bytes": 0,
+    "rss_bytes": 30674125
+  },
+  "finished_at": "2026-12-19T08:42:34.729544+00:00",
+  "integrated": [
+    {
+      "assign_us": 13414,
+      "merge_us": 2268,
+      "serialize_us": 1326,
+      "wall_us": 52142,
+      "cpu_us": 52027,
+      "allocated_objects": 261399,
+      "storage_bytes": 0,
+      "digest": "73145565c2ee45868f4662a05351a1319d248dd478a48f910523400a984faf4f",
+      "rss_bytes": 27017216
+    },
+    {
+      "assign_us": 13425,
+      "merge_us": 2179,
+      "serialize_us": 1116,
+      "wall_us": 52067,
+      "cpu_us": 51858,
+      "allocated_objects": 261399,
+      "storage_bytes": 0,
+      "digest": "73145565c2ee45868f4662a05351a1319d248dd478a48f910523400a984faf4f",
+      "rss_bytes": 27443200
+    },
+    {
+      "assign_us": 13139,
+      "merge_us": 2206,
+      "serialize_us": 1170,
+      "wall_us": 51480,
+      "cpu_us": 51315,
+      "allocated_objects": 261399,
+      "storage_bytes": 0,
+      "digest": "73145565c2ee45868f4662a05351a1319d248dd478a48f910523400a984faf4f",
+      "rss_bytes": 27082752
+    },
+    {
+      "assign_us": 13182,
+      "merge_us": 2174,
+      "serialize_us": 1025,
+      "wall_us": 50867,
+      "cpu_us": 50804,
+      "allocated_objects": 261399,
+      "storage_bytes": 0,
+      "digest": "73145565c2ee45868f4662a05351a1319d248dd478a48f910523400a984faf4f",
+      "rss_bytes": 26918912
+    },
+    {
+      "assign_us": 13303,
+      "merge_us": 2235,
+      "serialize_us": 1033,
+      "wall_us": 51457,
+      "cpu_us": 51297,
+      "allocated_objects": 261399,
+      "storage_bytes": 0,
+      "digest": "73145565c2ee45868f4662a05351a1319d248dd478a48f910523400a984faf4f",
+      "rss_bytes": 26968064
+    }
+  ],
+  "production": "2103694e710a765715fa5d53ce8e706d9d4537f2084f5415196dd68dfff5fcdc",
+  "failures": [],
+  "gate": {
+    "size": 1024,
+    "digest": "73145565c2ee45868f4662a05351a1319d248dd478a48f910523400a984faf4f",
+    "allocated_objects": 263148
+  }
+}

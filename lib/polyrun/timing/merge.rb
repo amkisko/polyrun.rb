@@ -15,11 +15,8 @@ module Polyrun
           data = JSON.parse(File.read(p))
           next unless data.is_a?(Hash)
 
-          data.each do |file, sec|
-            f = file.to_s
-            entry = sec
-            merged[f] = merged.key?(f) ? Stats.merge_entries(merged[f], entry) : Stats.normalize_entry(entry)
-          end
+          data.transform_values! { |value| Stats.normalize_entry(value) }
+          merged.merge!(data) { |_file, left, right| Stats.merge_normalized(left, right) }
         end
         merged
       end

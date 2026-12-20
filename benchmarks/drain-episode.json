@@ -1,0 +1,4567 @@
+{
+  "started_at": "2026-12-19T15:51:06.095306+00:00",
+  "revision": "85f03750f377fd0b5fe9fff949f862a99cefecc4",
+  "machine": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [arm64-darwin24]",
+  "memory_probe_class": "process_lifetime",
+  "network": "not_in_scope",
+  "primary": "allocated_objects",
+  "headroom": 1.15,
+  "basis": "max, gate on medians",
+  "load": [
+    64,
+    256
+  ],
+  "iterations": [
+    {
+      "started_at": "2026-12-19T15:52:06.844692+00:00",
+      "hypothesis": "Fold completed paths into the checkpoint on reclaim or drain instead of every acknowledgement",
+      "primary": "cpu_us",
+      "ratio": 0.99,
+      "control": [
+        {
+          "claim_us": 1375,
+          "ack_us": 1384,
+          "wall_us": 136508,
+          "cpu_us": 127511,
+          "allocated_objects": 12832,
+          "storage_bytes": 44000,
+          "rss_bytes": 27279360
+        },
+        {
+          "claim_us": 1388,
+          "ack_us": 1398,
+          "wall_us": 134898,
+          "cpu_us": 125158,
+          "allocated_objects": 12832,
+          "storage_bytes": 44000,
+          "rss_bytes": 27394048
+        },
+        {
+          "claim_us": 1331,
+          "ack_us": 1347,
+          "wall_us": 131306,
+          "cpu_us": 122281,
+          "allocated_objects": 12832,
+          "storage_bytes": 44000,
+          "rss_bytes": 27082752
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1336,
+          "ack_us": 1123,
+          "wall_us": 120519,
+          "cpu_us": 112455,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26738688
+        },
+        {
+          "claim_us": 1286,
+          "ack_us": 1136,
+          "wall_us": 123874,
+          "cpu_us": 115807,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26673152
+        },
+        {
+          "claim_us": 1355,
+          "ack_us": 1142,
+          "wall_us": 124312,
+          "cpu_us": 116155,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26755072
+        }
+      ],
+      "source": "60cf965c832c5f2340e2fa836a9bc1332f88a6cc56285bea474fdb8990944c07",
+      "limit": 123906,
+      "failures": [],
+      "finished_at": "2026-12-19T15:52:09.349973+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:52:38.800228+00:00",
+      "hypothesis": "Build completion bytes directly without a temporary line array",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1340,
+          "ack_us": 1135,
+          "wall_us": 124645,
+          "cpu_us": 116693,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 27066368
+        },
+        {
+          "claim_us": 1382,
+          "ack_us": 1117,
+          "wall_us": 122776,
+          "cpu_us": 113562,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 27017216
+        },
+        {
+          "claim_us": 1380,
+          "ack_us": 1227,
+          "wall_us": 128426,
+          "cpu_us": 118890,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26705920
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1311,
+          "ack_us": 1092,
+          "wall_us": 117135,
+          "cpu_us": 109089,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26673152
+        },
+        {
+          "claim_us": 1342,
+          "ack_us": 1134,
+          "wall_us": 123422,
+          "cpu_us": 115574,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26574848
+        },
+        {
+          "claim_us": 1413,
+          "ack_us": 1154,
+          "wall_us": 125714,
+          "cpu_us": 117936,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26951680
+        }
+      ],
+      "source": "ff9e25ced9ec2927b38660a97f9be39861ac6bd88d87217a366c208fcc661bda",
+      "limit": 13764,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T15:52:41.214505+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:52:41.251806+00:00",
+      "hypothesis": "Use immutable JSON path values when folding completed lines",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1325,
+          "ack_us": 1127,
+          "wall_us": 121550,
+          "cpu_us": 113655,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26820608
+        },
+        {
+          "claim_us": 1317,
+          "ack_us": 1113,
+          "wall_us": 121073,
+          "cpu_us": 113109,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26673152
+        },
+        {
+          "claim_us": 1585,
+          "ack_us": 1310,
+          "wall_us": 142632,
+          "cpu_us": 132555,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26935296
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1388,
+          "ack_us": 1129,
+          "wall_us": 136648,
+          "cpu_us": 128678,
+          "allocated_objects": 13526,
+          "storage_bytes": 44000,
+          "rss_bytes": 26525696
+        },
+        {
+          "claim_us": 1418,
+          "ack_us": 1195,
+          "wall_us": 133359,
+          "cpu_us": 125020,
+          "allocated_objects": 13526,
+          "storage_bytes": 44000,
+          "rss_bytes": 26624000
+        },
+        {
+          "claim_us": 1596,
+          "ack_us": 1283,
+          "wall_us": 142758,
+          "cpu_us": 132316,
+          "allocated_objects": 13526,
+          "storage_bytes": 44000,
+          "rss_bytes": 26558464
+        }
+      ],
+      "source": "8cb6f279d02555a0311a92356fd94b84b296c0a1e0702c502e2085823b4a9b90",
+      "limit": 13764,
+      "failures": [
+        "cpu_us"
+      ],
+      "finished_at": "2026-12-19T15:52:43.843271+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:52:43.887026+00:00",
+      "hypothesis": "Avoid the separate done file length query outside recovery",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1334,
+          "ack_us": 1158,
+          "wall_us": 131503,
+          "cpu_us": 121737,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26951680
+        },
+        {
+          "claim_us": 1766,
+          "ack_us": 1389,
+          "wall_us": 157402,
+          "cpu_us": 136110,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 27049984
+        },
+        {
+          "claim_us": 1346,
+          "ack_us": 1172,
+          "wall_us": 131379,
+          "cpu_us": 123103,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26869760
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1427,
+          "ack_us": 1194,
+          "wall_us": 130903,
+          "cpu_us": 123276,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26836992
+        },
+        {
+          "claim_us": 1447,
+          "ack_us": 1212,
+          "wall_us": 137484,
+          "cpu_us": 128667,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 27017216
+        },
+        {
+          "claim_us": 2301,
+          "ack_us": 1844,
+          "wall_us": 156049,
+          "cpu_us": 136284,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 27033600
+        }
+      ],
+      "source": "873c61ec8e3e0684112cdf0cb19e737a3cb90437b2203cd3a5f794eace76ebb4",
+      "limit": 13764,
+      "failures": [
+        "cpu_us",
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T15:52:46.542663+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:52:46.580768+00:00",
+      "hypothesis": "Parse the retry checkpoint from the binary source",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1461,
+          "ack_us": 1222,
+          "wall_us": 153251,
+          "cpu_us": 130185,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26902528
+        },
+        {
+          "claim_us": 9266,
+          "ack_us": 7549,
+          "wall_us": 307997,
+          "cpu_us": 145811,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26935296
+        },
+        {
+          "claim_us": 9802,
+          "ack_us": 8456,
+          "wall_us": 298859,
+          "cpu_us": 134601,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26853376
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 8297,
+          "ack_us": 4280,
+          "wall_us": 224541,
+          "cpu_us": 138990,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26624000
+        },
+        {
+          "claim_us": 9358,
+          "ack_us": 8481,
+          "wall_us": 339126,
+          "cpu_us": 158132,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26804224
+        },
+        {
+          "claim_us": 9589,
+          "ack_us": 8369,
+          "wall_us": 344174,
+          "cpu_us": 161489,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26771456
+        }
+      ],
+      "source": "e51dfb6ed986c1a5055f27640e969135a1a2384d1e93097bc852470ec00cd872",
+      "limit": 13764,
+      "failures": [
+        "claim_us",
+        "ack_us",
+        "wall_us",
+        "cpu_us",
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T15:52:50.923684+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:52:50.973331+00:00",
+      "hypothesis": "Skip materializing the pending chunk values array for exhaustion checks",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 9083,
+          "ack_us": 5171,
+          "wall_us": 227645,
+          "cpu_us": 135083,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26755072
+        },
+        {
+          "claim_us": 12298,
+          "ack_us": 9388,
+          "wall_us": 328801,
+          "cpu_us": 148578,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26689536
+        },
+        {
+          "claim_us": 9743,
+          "ack_us": 9315,
+          "wall_us": 327024,
+          "cpu_us": 152598,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26640384
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 9150,
+          "ack_us": 8546,
+          "wall_us": 334834,
+          "cpu_us": 159145,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26705920
+        },
+        {
+          "claim_us": 13092,
+          "ack_us": 8210,
+          "wall_us": 308164,
+          "cpu_us": 140258,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26673152
+        },
+        {
+          "claim_us": 12256,
+          "ack_us": 9915,
+          "wall_us": 349267,
+          "cpu_us": 155104,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26804224
+        }
+      ],
+      "source": "d02b10894e797da1a50e4ac6386f5d2ff57442cfd5eb505c67bd6594bde1adcf",
+      "limit": 13764,
+      "failures": [
+        "claim_us",
+        "ack_us",
+        "wall_us",
+        "cpu_us",
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T15:52:55.604821+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:52:55.648401+00:00",
+      "hypothesis": "Consume the first chunk prefix directly as the working batch",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 8915,
+          "ack_us": 5178,
+          "wall_us": 245593,
+          "cpu_us": 136826,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26673152
+        },
+        {
+          "claim_us": 1304,
+          "ack_us": 1097,
+          "wall_us": 118470,
+          "cpu_us": 111303,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26951680
+        },
+        {
+          "claim_us": 1292,
+          "ack_us": 1062,
+          "wall_us": 117952,
+          "cpu_us": 110704,
+          "allocated_objects": 13778,
+          "storage_bytes": 44000,
+          "rss_bytes": 26525696
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1299,
+          "ack_us": 1109,
+          "wall_us": 117637,
+          "cpu_us": 110418,
+          "allocated_objects": 13714,
+          "storage_bytes": 44000,
+          "rss_bytes": 26624000
+        },
+        {
+          "claim_us": 1300,
+          "ack_us": 1122,
+          "wall_us": 118695,
+          "cpu_us": 111430,
+          "allocated_objects": 13714,
+          "storage_bytes": 44000,
+          "rss_bytes": 26656768
+        },
+        {
+          "claim_us": 1282,
+          "ack_us": 1105,
+          "wall_us": 115473,
+          "cpu_us": 107709,
+          "allocated_objects": 13714,
+          "storage_bytes": 44000,
+          "rss_bytes": 26607616
+        }
+      ],
+      "source": "65acb26578709009f11d0414f47f3b2609ea56cf2d2bbdca7b320e4ca46d4f94",
+      "limit": 13764,
+      "failures": [],
+      "finished_at": "2026-12-19T15:52:58.299404+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:52:58.376476+00:00",
+      "hypothesis": "Duplicate the returned paths in the working batch after durable publication",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1291,
+          "ack_us": 1115,
+          "wall_us": 116772,
+          "cpu_us": 108649,
+          "allocated_objects": 13714,
+          "storage_bytes": 44000,
+          "rss_bytes": 26820608
+        },
+        {
+          "claim_us": 1318,
+          "ack_us": 1195,
+          "wall_us": 126400,
+          "cpu_us": 118648,
+          "allocated_objects": 13714,
+          "storage_bytes": 44000,
+          "rss_bytes": 26738688
+        },
+        {
+          "claim_us": 1344,
+          "ack_us": 1111,
+          "wall_us": 119033,
+          "cpu_us": 111014,
+          "allocated_objects": 13714,
+          "storage_bytes": 44000,
+          "rss_bytes": 26836992
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1925,
+          "ack_us": 1225,
+          "wall_us": 138878,
+          "cpu_us": 114715,
+          "allocated_objects": 13650,
+          "storage_bytes": 44000,
+          "rss_bytes": 26787840
+        },
+        {
+          "claim_us": 1260,
+          "ack_us": 1116,
+          "wall_us": 117799,
+          "cpu_us": 109781,
+          "allocated_objects": 13650,
+          "storage_bytes": 44000,
+          "rss_bytes": 26853376
+        },
+        {
+          "claim_us": 1327,
+          "ack_us": 1082,
+          "wall_us": 118499,
+          "cpu_us": 110497,
+          "allocated_objects": 13650,
+          "storage_bytes": 44000,
+          "rss_bytes": 26673152
+        }
+      ],
+      "source": "fdff7f68072143c7176265332b630a07671fcd288a5faf330db2a354c63be7a4",
+      "limit": 13700,
+      "failures": [],
+      "finished_at": "2026-12-19T15:53:00.728360+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:53:00.809042+00:00",
+      "hypothesis": "Read metadata with immutable values and one mutable index",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1274,
+          "ack_us": 1135,
+          "wall_us": 118239,
+          "cpu_us": 110937,
+          "allocated_objects": 13650,
+          "storage_bytes": 44000,
+          "rss_bytes": 26738688
+        },
+        {
+          "claim_us": 1292,
+          "ack_us": 1126,
+          "wall_us": 125767,
+          "cpu_us": 117518,
+          "allocated_objects": 13650,
+          "storage_bytes": 44000,
+          "rss_bytes": 26869760
+        },
+        {
+          "claim_us": 1442,
+          "ack_us": 1185,
+          "wall_us": 128646,
+          "cpu_us": 117294,
+          "allocated_objects": 13650,
+          "storage_bytes": 44000,
+          "rss_bytes": 26984448
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1307,
+          "ack_us": 1111,
+          "wall_us": 118455,
+          "cpu_us": 110771,
+          "allocated_objects": 13651,
+          "storage_bytes": 44000,
+          "rss_bytes": 26689536
+        },
+        {
+          "claim_us": 1331,
+          "ack_us": 1126,
+          "wall_us": 126839,
+          "cpu_us": 118818,
+          "allocated_objects": 13651,
+          "storage_bytes": 44000,
+          "rss_bytes": 26820608
+        },
+        {
+          "claim_us": 1388,
+          "ack_us": 1135,
+          "wall_us": 128676,
+          "cpu_us": 118101,
+          "allocated_objects": 13651,
+          "storage_bytes": 44000,
+          "rss_bytes": 26902528
+        }
+      ],
+      "source": "2925b69359433374da8f05e5cd953c09de1042d486f3694777602877ddb84603",
+      "limit": 13636,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T15:53:03.273652+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:53:03.312313+00:00",
+      "hypothesis": "Read mutable lease values only for the acknowledgement being consumed",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1498,
+          "ack_us": 1269,
+          "wall_us": 134513,
+          "cpu_us": 124825,
+          "allocated_objects": 13650,
+          "storage_bytes": 44000,
+          "rss_bytes": 26771456
+        },
+        {
+          "claim_us": 1585,
+          "ack_us": 1274,
+          "wall_us": 131581,
+          "cpu_us": 121528,
+          "allocated_objects": 13650,
+          "storage_bytes": 44000,
+          "rss_bytes": 26787840
+        },
+        {
+          "claim_us": 1465,
+          "ack_us": 1258,
+          "wall_us": 126202,
+          "cpu_us": 116300,
+          "allocated_objects": 13650,
+          "storage_bytes": 44000,
+          "rss_bytes": 26574848
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1290,
+          "ack_us": 1122,
+          "wall_us": 120019,
+          "cpu_us": 112450,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26722304
+        },
+        {
+          "claim_us": 1376,
+          "ack_us": 1175,
+          "wall_us": 129675,
+          "cpu_us": 118521,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26624000
+        },
+        {
+          "claim_us": 1404,
+          "ack_us": 1138,
+          "wall_us": 126268,
+          "cpu_us": 116942,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26574848
+        }
+      ],
+      "source": "6636e9f780605dabcd89a9b41120d7abc51eb0e44b4a1edb22f5ea5f99bb37ba",
+      "limit": 13636,
+      "failures": [],
+      "finished_at": "2026-12-19T15:53:05.794356+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:53:05.875952+00:00",
+      "hypothesis": "Generate the transaction timestamp directly in UTC",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1390,
+          "ack_us": 1142,
+          "wall_us": 123056,
+          "cpu_us": 112153,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 27017216
+        },
+        {
+          "claim_us": 1384,
+          "ack_us": 1185,
+          "wall_us": 126651,
+          "cpu_us": 118038,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26591232
+        },
+        {
+          "claim_us": 1407,
+          "ack_us": 1155,
+          "wall_us": 126707,
+          "cpu_us": 118214,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26886144
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1319,
+          "ack_us": 1162,
+          "wall_us": 117955,
+          "cpu_us": 108336,
+          "allocated_objects": 13394,
+          "storage_bytes": 44000,
+          "rss_bytes": 26771456
+        },
+        {
+          "claim_us": 1284,
+          "ack_us": 1117,
+          "wall_us": 118632,
+          "cpu_us": 110116,
+          "allocated_objects": 13394,
+          "storage_bytes": 44000,
+          "rss_bytes": 26836992
+        },
+        {
+          "claim_us": 1344,
+          "ack_us": 1135,
+          "wall_us": 123173,
+          "cpu_us": 114714,
+          "allocated_objects": 13394,
+          "storage_bytes": 44000,
+          "rss_bytes": 26624000
+        }
+      ],
+      "source": "402408dbcdeba2ede0e64b96dbd02f2a4a598724dc65207a6dc8480c84189489",
+      "limit": 13316,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T15:53:08.267926+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:53:08.305807+00:00",
+      "hypothesis": "Use a single explicit write per serialized log entry",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1350,
+          "ack_us": 1131,
+          "wall_us": 127533,
+          "cpu_us": 116863,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26787840
+        },
+        {
+          "claim_us": 1442,
+          "ack_us": 1198,
+          "wall_us": 131706,
+          "cpu_us": 118834,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26886144
+        },
+        {
+          "claim_us": 1473,
+          "ack_us": 1191,
+          "wall_us": 128786,
+          "cpu_us": 117367,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26673152
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1470,
+          "ack_us": 1196,
+          "wall_us": 131823,
+          "cpu_us": 121985,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26820608
+        },
+        {
+          "claim_us": 1483,
+          "ack_us": 1289,
+          "wall_us": 128918,
+          "cpu_us": 119332,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26853376
+        },
+        {
+          "claim_us": 1467,
+          "ack_us": 1208,
+          "wall_us": 130259,
+          "cpu_us": 117509,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26804224
+        }
+      ],
+      "source": "8e52c793c38e4e93f67509a2c0bdb4fce478d3d04c6277e5738ab13107e6dcb8",
+      "limit": 13316,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T15:53:10.814178+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:53:27.540270+00:00",
+      "hypothesis": "Clear the counter set on complete success when there is no quarantine",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 8587,
+          "ack_us": 8202,
+          "wall_us": 291012,
+          "cpu_us": 133150,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26689536
+        },
+        {
+          "claim_us": 1575,
+          "ack_us": 1286,
+          "wall_us": 142659,
+          "cpu_us": 129302,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26836992
+        },
+        {
+          "claim_us": 1348,
+          "ack_us": 1269,
+          "wall_us": 133703,
+          "cpu_us": 123133,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26984448
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 13290,
+          "ack_us": 9231,
+          "wall_us": 357155,
+          "cpu_us": 161380,
+          "allocated_objects": 12069,
+          "storage_bytes": 44000,
+          "rss_bytes": 26705920
+        },
+        {
+          "claim_us": 9498,
+          "ack_us": 7626,
+          "wall_us": 246096,
+          "cpu_us": 140123,
+          "allocated_objects": 12069,
+          "storage_bytes": 44000,
+          "rss_bytes": 26771456
+        },
+        {
+          "claim_us": 1564,
+          "ack_us": 1330,
+          "wall_us": 141230,
+          "cpu_us": 132506,
+          "allocated_objects": 12069,
+          "storage_bytes": 44000,
+          "rss_bytes": 26640384
+        }
+      ],
+      "source": "43efd140868d7aea12d6fcaaa5f3972917f5e6493423a3a5fdb7060bce9006f2",
+      "limit": 13316,
+      "failures": [
+        "claim_us",
+        "ack_us",
+        "wall_us",
+        "cpu_us"
+      ],
+      "finished_at": "2026-12-19T15:53:31.501717+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:53:31.541355+00:00",
+      "hypothesis": "Stream the checksum through each encoded completion without concatenating a payload",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1454,
+          "ack_us": 1241,
+          "wall_us": 133040,
+          "cpu_us": 124744,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 27000832
+        },
+        {
+          "claim_us": 1398,
+          "ack_us": 1204,
+          "wall_us": 131995,
+          "cpu_us": 124459,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26673152
+        },
+        {
+          "claim_us": 1512,
+          "ack_us": 1212,
+          "wall_us": 130954,
+          "cpu_us": 122764,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26968064
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1942,
+          "ack_us": 1355,
+          "wall_us": 142983,
+          "cpu_us": 132828,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26836992
+        },
+        {
+          "claim_us": 1481,
+          "ack_us": 1315,
+          "wall_us": 136007,
+          "cpu_us": 126538,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26689536
+        },
+        {
+          "claim_us": 1418,
+          "ack_us": 1190,
+          "wall_us": 131866,
+          "cpu_us": 124046,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26492928
+        }
+      ],
+      "source": "edef81f196576713a9362e437b08d3a7341e207364a9d2adc758563528b1851d",
+      "limit": 13316,
+      "failures": [
+        "cpu_us",
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T15:53:34.155234+00:00"
+    },
+    {
+      "started_at": "2026-12-19T15:53:43.974964+00:00",
+      "hypothesis": "Five paired samples after wall and CPU overruns. Clear the counter set on complete success when there is no quarantine",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1500,
+          "ack_us": 1184,
+          "wall_us": 133863,
+          "cpu_us": 121157,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26689536
+        },
+        {
+          "claim_us": 1509,
+          "ack_us": 1252,
+          "wall_us": 140019,
+          "cpu_us": 131544,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 27115520
+        },
+        {
+          "claim_us": 1422,
+          "ack_us": 1190,
+          "wall_us": 134659,
+          "cpu_us": 126774,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26820608
+        },
+        {
+          "claim_us": 1429,
+          "ack_us": 1204,
+          "wall_us": 130344,
+          "cpu_us": 122688,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26853376
+        },
+        {
+          "claim_us": 1360,
+          "ack_us": 1188,
+          "wall_us": 123920,
+          "cpu_us": 116617,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26771456
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1393,
+          "ack_us": 1216,
+          "wall_us": 134935,
+          "cpu_us": 127169,
+          "allocated_objects": 12069,
+          "storage_bytes": 44000,
+          "rss_bytes": 26476544
+        },
+        {
+          "claim_us": 1332,
+          "ack_us": 1148,
+          "wall_us": 128012,
+          "cpu_us": 119680,
+          "allocated_objects": 12069,
+          "storage_bytes": 44000,
+          "rss_bytes": 26329088
+        },
+        {
+          "claim_us": 1514,
+          "ack_us": 1266,
+          "wall_us": 137137,
+          "cpu_us": 128884,
+          "allocated_objects": 12069,
+          "storage_bytes": 44000,
+          "rss_bytes": 26558464
+        },
+        {
+          "claim_us": 1462,
+          "ack_us": 1206,
+          "wall_us": 139698,
+          "cpu_us": 131520,
+          "allocated_objects": 12069,
+          "storage_bytes": 44000,
+          "rss_bytes": 26492928
+        },
+        {
+          "claim_us": 1624,
+          "ack_us": 1286,
+          "wall_us": 137320,
+          "cpu_us": 129342,
+          "allocated_objects": 12069,
+          "storage_bytes": 44000,
+          "rss_bytes": 26624000
+        }
+      ],
+      "source": "43efd140868d7aea12d6fcaaa5f3972917f5e6493423a3a5fdb7060bce9006f2",
+      "limit": 13316,
+      "failures": [
+        "cpu_us"
+      ],
+      "finished_at": "2026-12-19T15:53:48.262227+00:00"
+    }
+  ],
+  "source": "bbb6636042de263c858efc4dfdbb487f8ca73a6800e767af8732e42ec6166f79",
+  "calibration": {
+    "calibration": {
+      "claim_us": 19,
+      "ack_us": 119
+    },
+    "direct": {
+      "claim_us": 1275,
+      "ack_us": 1361,
+      "wall_us": 32686,
+      "cpu_us": 30245,
+      "allocated_objects": 3200,
+      "storage_bytes": 11272,
+      "digest": "d2be70bbb705a25a8c3c86718c34c150ecaa0a1f75e48ed920685f08b9cab8d3"
+    },
+    "rss_bytes": 23314432
+  },
+  "baseline": [
+    {
+      "claim_us": 1402,
+      "ack_us": 1418,
+      "wall_us": 36255,
+      "cpu_us": 33429,
+      "allocated_objects": 3200,
+      "storage_bytes": 11272,
+      "digest": "d2be70bbb705a25a8c3c86718c34c150ecaa0a1f75e48ed920685f08b9cab8d3",
+      "rss_bytes": 22970368
+    },
+    {
+      "claim_us": 1264,
+      "ack_us": 1380,
+      "wall_us": 31778,
+      "cpu_us": 29639,
+      "allocated_objects": 3200,
+      "storage_bytes": 11272,
+      "digest": "d2be70bbb705a25a8c3c86718c34c150ecaa0a1f75e48ed920685f08b9cab8d3",
+      "rss_bytes": 23330816
+    },
+    {
+      "claim_us": 1231,
+      "ack_us": 1333,
+      "wall_us": 32735,
+      "cpu_us": 30608,
+      "allocated_objects": 3200,
+      "storage_bytes": 11272,
+      "digest": "d2be70bbb705a25a8c3c86718c34c150ecaa0a1f75e48ed920685f08b9cab8d3",
+      "rss_bytes": 23068672
+    }
+  ],
+  "stress": [
+    {
+      "claim_us": 1361,
+      "ack_us": 1333,
+      "wall_us": 138526,
+      "cpu_us": 128463,
+      "allocated_objects": 12832,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 27131904
+    },
+    {
+      "claim_us": 1355,
+      "ack_us": 1407,
+      "wall_us": 139750,
+      "cpu_us": 128472,
+      "allocated_objects": 12832,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 27131904
+    },
+    {
+      "claim_us": 1378,
+      "ack_us": 1368,
+      "wall_us": 133652,
+      "cpu_us": 125132,
+      "allocated_objects": 12832,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 27033600
+    },
+    {
+      "claim_us": 1429,
+      "ack_us": 1404,
+      "wall_us": 146350,
+      "cpu_us": 134520,
+      "allocated_objects": 12832,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26951680
+    },
+    {
+      "claim_us": 1347,
+      "ack_us": 1346,
+      "wall_us": 137812,
+      "cpu_us": 123682,
+      "allocated_objects": 12832,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 27115520
+    }
+  ],
+  "ceilings": {
+    "claim_us": 1643,
+    "ack_us": 1618,
+    "wall_us": 168302,
+    "cpu_us": 123906,
+    "allocated_objects": 13636,
+    "storage_bytes": 50600,
+    "rss_bytes": 31201690
+  },
+  "finished_at": "2026-12-19T15:54:46.173832+00:00",
+  "integrated": [
+    {
+      "claim_us": 1395,
+      "ack_us": 1197,
+      "wall_us": 128624,
+      "cpu_us": 120717,
+      "allocated_objects": 13330,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26738688
+    },
+    {
+      "claim_us": 1295,
+      "ack_us": 1180,
+      "wall_us": 128038,
+      "cpu_us": 120449,
+      "allocated_objects": 13330,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26689536
+    },
+    {
+      "claim_us": 1333,
+      "ack_us": 1120,
+      "wall_us": 122160,
+      "cpu_us": 114521,
+      "allocated_objects": 13330,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26656768
+    },
+    {
+      "claim_us": 1311,
+      "ack_us": 1156,
+      "wall_us": 125715,
+      "cpu_us": 117161,
+      "allocated_objects": 13330,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26509312
+    },
+    {
+      "claim_us": 1312,
+      "ack_us": 1086,
+      "wall_us": 125018,
+      "cpu_us": 117458,
+      "allocated_objects": 13330,
+      "storage_bytes": 44000,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26787840
+    }
+  ],
+  "production": "2c397cd443d0f090aca6821d700bd4f73bdcd8b1f961883d409f06bb31e3dad4",
+  "failures": [],
+  "gate": {
+    "size": 256,
+    "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+    "allocated_objects": 13636
+  },
+  "comparison": {
+    "started_at": "2026-12-19T15:55:46.729086+00:00",
+    "before": "500cf89e4bd3bf733c54a47e484aedd332ebc19cfc15bbba17e4b6853148371d",
+    "after": "2c397cd443d0f090aca6821d700bd4f73bdcd8b1f961883d409f06bb31e3dad4",
+    "pairs": [
+      {
+        "size": 128,
+        "batch": 1,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 698359,
+          "files": {
+            "intent.json": 473181,
+            "queue.json": 29977,
+            "path_attempts.json": 195201
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        },
+        "after": {
+          "bytes": 316073,
+          "files": {
+            "intent.json": 281276,
+            "queue.json": 34795,
+            "path_attempts.json": 2
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        }
+      },
+      {
+        "size": 128,
+        "batch": 16,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 28922,
+          "files": {
+            "intent.json": 26785,
+            "queue.json": 2135,
+            "path_attempts.json": 2
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        },
+        "before": {
+          "bytes": 49996,
+          "files": {
+            "intent.json": 37364,
+            "queue.json": 1871,
+            "path_attempts.json": 10761
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        }
+      },
+      {
+        "size": 128,
+        "batch": 64,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 17581,
+          "files": {
+            "intent.json": 15577,
+            "queue.json": 465,
+            "path_attempts.json": 1539
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        },
+        "after": {
+          "bytes": 17581,
+          "files": {
+            "intent.json": 15577,
+            "queue.json": 465,
+            "path_attempts.json": 1539
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        }
+      },
+      {
+        "size": 256,
+        "batch": 1,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 993736,
+          "files": {
+            "intent.json": 923674,
+            "queue.json": 70060,
+            "path_attempts.json": 2
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        "before": {
+          "bytes": 2544598,
+          "files": {
+            "intent.json": 1700635,
+            "queue.json": 60346,
+            "path_attempts.json": 783617
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      {
+        "size": 256,
+        "batch": 16,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 171751,
+          "files": {
+            "intent.json": 121886,
+            "queue.json": 3768,
+            "path_attempts.json": 46097
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        "after": {
+          "bytes": 80525,
+          "files": {
+            "intent.json": 76183,
+            "queue.json": 4340,
+            "path_attempts.json": 2
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      {
+        "size": 256,
+        "batch": 64,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 34864,
+          "files": {
+            "intent.json": 33808,
+            "queue.json": 1054,
+            "path_attempts.json": 2
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        "before": {
+          "bytes": 53106,
+          "files": {
+            "intent.json": 42947,
+            "queue.json": 938,
+            "path_attempts.json": 9221
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      {
+        "size": 512,
+        "batch": 1,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 9546311,
+          "files": {
+            "intent.json": 6285074,
+            "queue.json": 121140,
+            "path_attempts.json": 3140097
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 2052,
+          "ack_us": 2042,
+          "wall_us": 1725124,
+          "cpu_us": 1511209,
+          "allocated_objects": 96618,
+          "storage_bytes": 180494,
+          "rss_bytes": 50577408
+        },
+        "after": {
+          "bytes": 3298857,
+          "files": {
+            "intent.json": 3158281,
+            "queue.json": 140574,
+            "path_attempts.json": 2
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 2040,
+          "ack_us": 1667,
+          "wall_us": 1557745,
+          "cpu_us": 1362355,
+          "allocated_objects": 93038,
+          "storage_bytes": 180494,
+          "rss_bytes": 40501248
+        }
+      },
+      {
+        "size": 512,
+        "batch": 16,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 251316,
+          "files": {
+            "intent.json": 242564,
+            "queue.json": 8750,
+            "path_attempts.json": 2
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 5212,
+          "ack_us": 1600,
+          "wall_us": 79296,
+          "cpu_us": 63424,
+          "allocated_objects": 10065,
+          "storage_bytes": 64436,
+          "rss_bytes": 26509312
+        },
+        "before": {
+          "bytes": 630314,
+          "files": {
+            "intent.json": 432249,
+            "queue.json": 7568,
+            "path_attempts.json": 190497
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 1372,
+          "ack_us": 1526,
+          "wall_us": 74097,
+          "cpu_us": 69631,
+          "allocated_objects": 7975,
+          "storage_bytes": 64436,
+          "rss_bytes": 26984448
+        }
+      },
+      {
+        "size": 512,
+        "batch": 64,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 177938,
+          "files": {
+            "intent.json": 133031,
+            "queue.json": 1890,
+            "path_attempts.json": 43017
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 1336,
+          "ack_us": 1469,
+          "wall_us": 18627,
+          "cpu_us": 17499,
+          "allocated_objects": 3541,
+          "storage_bytes": 58633,
+          "rss_bytes": 24707072
+        },
+        "after": {
+          "bytes": 92364,
+          "files": {
+            "intent.json": 90202,
+            "queue.json": 2160,
+            "path_attempts.json": 2
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 1648,
+          "ack_us": 1380,
+          "wall_us": 21081,
+          "cpu_us": 19982,
+          "allocated_objects": 5631,
+          "storage_bytes": 58633,
+          "rss_bytes": 24412160
+        }
+      },
+      {
+        "size": 1024,
+        "batch": 1,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 6603273,
+          "files": {
+            "intent.json": 6321588,
+            "queue.json": 281683,
+            "path_attempts.json": 2
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        "before": {
+          "bytes": 31681227,
+          "files": {
+            "intent.json": 18866703,
+            "queue.json": 242875,
+            "path_attempts.json": 12571649
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        }
+      },
+      {
+        "size": 1024,
+        "batch": 16,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 2044658,
+          "files": {
+            "intent.json": 1255264,
+            "queue.json": 15185,
+            "path_attempts.json": 774209
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        "after": {
+          "bytes": 500252,
+          "files": {
+            "intent.json": 482683,
+            "queue.json": 17567,
+            "path_attempts.json": 2
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        }
+      },
+      {
+        "size": 1024,
+        "batch": 64,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 186923,
+          "files": {
+            "intent.json": 182558,
+            "queue.json": 4363,
+            "path_attempts.json": 2
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        "before": {
+          "bytes": 554637,
+          "files": {
+            "intent.json": 366505,
+            "queue.json": 3795,
+            "path_attempts.json": 184337
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        }
+      },
+      {
+        "size": 1024,
+        "batch": 64,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 554637,
+          "files": {
+            "intent.json": 366505,
+            "queue.json": 3795,
+            "path_attempts.json": 184337
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        "after": {
+          "bytes": 186923,
+          "files": {
+            "intent.json": 182558,
+            "queue.json": 4363,
+            "path_attempts.json": 2
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        }
+      },
+      {
+        "size": 1024,
+        "batch": 16,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 500252,
+          "files": {
+            "intent.json": 482683,
+            "queue.json": 17567,
+            "path_attempts.json": 2
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        "before": {
+          "bytes": 2044658,
+          "files": {
+            "intent.json": 1255264,
+            "queue.json": 15185,
+            "path_attempts.json": 774209
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        }
+      },
+      {
+        "size": 1024,
+        "batch": 1,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 31681227,
+          "files": {
+            "intent.json": 18866703,
+            "queue.json": 242875,
+            "path_attempts.json": 12571649
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        "after": {
+          "bytes": 6603273,
+          "files": {
+            "intent.json": 6321588,
+            "queue.json": 281683,
+            "path_attempts.json": 2
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        }
+      },
+      {
+        "size": 512,
+        "batch": 64,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 92364,
+          "files": {
+            "intent.json": 90202,
+            "queue.json": 2160,
+            "path_attempts.json": 2
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 1183,
+          "ack_us": 1267,
+          "wall_us": 15513,
+          "cpu_us": 14473,
+          "allocated_objects": 5631,
+          "storage_bytes": 58633,
+          "rss_bytes": 24674304
+        },
+        "before": {
+          "bytes": 177938,
+          "files": {
+            "intent.json": 133031,
+            "queue.json": 1890,
+            "path_attempts.json": 43017
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 2086,
+          "ack_us": 1296,
+          "wall_us": 17773,
+          "cpu_us": 16660,
+          "allocated_objects": 3541,
+          "storage_bytes": 58633,
+          "rss_bytes": 25509888
+        }
+      },
+      {
+        "size": 512,
+        "batch": 16,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 630314,
+          "files": {
+            "intent.json": 432249,
+            "queue.json": 7568,
+            "path_attempts.json": 190497
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 1341,
+          "ack_us": 1387,
+          "wall_us": 70043,
+          "cpu_us": 65477,
+          "allocated_objects": 7975,
+          "storage_bytes": 64436,
+          "rss_bytes": 26296320
+        },
+        "after": {
+          "bytes": 251316,
+          "files": {
+            "intent.json": 242564,
+            "queue.json": 8750,
+            "path_attempts.json": 2
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 1436,
+          "ack_us": 1258,
+          "wall_us": 67145,
+          "cpu_us": 59812,
+          "allocated_objects": 10065,
+          "storage_bytes": 64436,
+          "rss_bytes": 26132480
+        }
+      },
+      {
+        "size": 512,
+        "batch": 1,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 3298857,
+          "files": {
+            "intent.json": 3158281,
+            "queue.json": 140574,
+            "path_attempts.json": 2
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 1371,
+          "ack_us": 1120,
+          "wall_us": 1002381,
+          "cpu_us": 934598,
+          "allocated_objects": 93038,
+          "storage_bytes": 180494,
+          "rss_bytes": 40452096
+        },
+        "before": {
+          "bytes": 9546311,
+          "files": {
+            "intent.json": 6285074,
+            "queue.json": 121140,
+            "path_attempts.json": 3140097
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 1324,
+          "ack_us": 1339,
+          "wall_us": 1105397,
+          "cpu_us": 1035158,
+          "allocated_objects": 96619,
+          "storage_bytes": 180494,
+          "rss_bytes": 50659328
+        }
+      },
+      {
+        "size": 256,
+        "batch": 64,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 53106,
+          "files": {
+            "intent.json": 42947,
+            "queue.json": 938,
+            "path_attempts.json": 9221
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        "after": {
+          "bytes": 34864,
+          "files": {
+            "intent.json": 33808,
+            "queue.json": 1054,
+            "path_attempts.json": 2
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      {
+        "size": 256,
+        "batch": 16,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 80525,
+          "files": {
+            "intent.json": 76183,
+            "queue.json": 4340,
+            "path_attempts.json": 2
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        "before": {
+          "bytes": 171751,
+          "files": {
+            "intent.json": 121886,
+            "queue.json": 3768,
+            "path_attempts.json": 46097
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      {
+        "size": 256,
+        "batch": 1,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 2544598,
+          "files": {
+            "intent.json": 1700635,
+            "queue.json": 60346,
+            "path_attempts.json": 783617
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        "after": {
+          "bytes": 993736,
+          "files": {
+            "intent.json": 923674,
+            "queue.json": 70060,
+            "path_attempts.json": 2
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      {
+        "size": 128,
+        "batch": 64,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 17581,
+          "files": {
+            "intent.json": 15577,
+            "queue.json": 465,
+            "path_attempts.json": 1539
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        },
+        "before": {
+          "bytes": 17581,
+          "files": {
+            "intent.json": 15577,
+            "queue.json": 465,
+            "path_attempts.json": 1539
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        }
+      },
+      {
+        "size": 128,
+        "batch": 16,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 49996,
+          "files": {
+            "intent.json": 37364,
+            "queue.json": 1871,
+            "path_attempts.json": 10761
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        },
+        "after": {
+          "bytes": 28922,
+          "files": {
+            "intent.json": 26785,
+            "queue.json": 2135,
+            "path_attempts.json": 2
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        }
+      },
+      {
+        "size": 128,
+        "batch": 1,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 316073,
+          "files": {
+            "intent.json": 281276,
+            "queue.json": 34795,
+            "path_attempts.json": 2
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        },
+        "before": {
+          "bytes": 698359,
+          "files": {
+            "intent.json": 473181,
+            "queue.json": 29977,
+            "path_attempts.json": 195201
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        }
+      },
+      {
+        "size": 128,
+        "batch": 1,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 698359,
+          "files": {
+            "intent.json": 473181,
+            "queue.json": 29977,
+            "path_attempts.json": 195201
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        },
+        "after": {
+          "bytes": 316073,
+          "files": {
+            "intent.json": 281276,
+            "queue.json": 34795,
+            "path_attempts.json": 2
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        }
+      },
+      {
+        "size": 128,
+        "batch": 16,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 28922,
+          "files": {
+            "intent.json": 26785,
+            "queue.json": 2135,
+            "path_attempts.json": 2
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        },
+        "before": {
+          "bytes": 49996,
+          "files": {
+            "intent.json": 37364,
+            "queue.json": 1871,
+            "path_attempts.json": 10761
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        }
+      },
+      {
+        "size": 128,
+        "batch": 64,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 17581,
+          "files": {
+            "intent.json": 15577,
+            "queue.json": 465,
+            "path_attempts.json": 1539
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        },
+        "after": {
+          "bytes": 17581,
+          "files": {
+            "intent.json": 15577,
+            "queue.json": 465,
+            "path_attempts.json": 1539
+          },
+          "digest": "d3ff8441611ad8c635b9e1637e429e67bb85119e6c1de9b32103b15fe38b6f5e"
+        }
+      },
+      {
+        "size": 256,
+        "batch": 1,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 993736,
+          "files": {
+            "intent.json": 923674,
+            "queue.json": 70060,
+            "path_attempts.json": 2
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        "before": {
+          "bytes": 2544598,
+          "files": {
+            "intent.json": 1700635,
+            "queue.json": 60346,
+            "path_attempts.json": 783617
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      {
+        "size": 256,
+        "batch": 16,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 171751,
+          "files": {
+            "intent.json": 121886,
+            "queue.json": 3768,
+            "path_attempts.json": 46097
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        "after": {
+          "bytes": 80525,
+          "files": {
+            "intent.json": 76183,
+            "queue.json": 4340,
+            "path_attempts.json": 2
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      {
+        "size": 256,
+        "batch": 64,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 34864,
+          "files": {
+            "intent.json": 33808,
+            "queue.json": 1054,
+            "path_attempts.json": 2
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        "before": {
+          "bytes": 53106,
+          "files": {
+            "intent.json": 42947,
+            "queue.json": 938,
+            "path_attempts.json": 9221
+          },
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      {
+        "size": 512,
+        "batch": 1,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 9546311,
+          "files": {
+            "intent.json": 6285074,
+            "queue.json": 121140,
+            "path_attempts.json": 3140097
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 1725,
+          "ack_us": 1654,
+          "wall_us": 1349446,
+          "cpu_us": 1234404,
+          "allocated_objects": 96623,
+          "storage_bytes": 180494,
+          "rss_bytes": 47480832
+        },
+        "after": {
+          "bytes": 3298857,
+          "files": {
+            "intent.json": 3158281,
+            "queue.json": 140574,
+            "path_attempts.json": 2
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 1333,
+          "ack_us": 1095,
+          "wall_us": 1049653,
+          "cpu_us": 981249,
+          "allocated_objects": 93040,
+          "storage_bytes": 180494,
+          "rss_bytes": 40550400
+        }
+      },
+      {
+        "size": 512,
+        "batch": 16,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 251316,
+          "files": {
+            "intent.json": 242564,
+            "queue.json": 8750,
+            "path_attempts.json": 2
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 1309,
+          "ack_us": 1125,
+          "wall_us": 64133,
+          "cpu_us": 60163,
+          "allocated_objects": 10065,
+          "storage_bytes": 64436,
+          "rss_bytes": 26099712
+        },
+        "before": {
+          "bytes": 630314,
+          "files": {
+            "intent.json": 432249,
+            "queue.json": 7568,
+            "path_attempts.json": 190497
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 1391,
+          "ack_us": 1416,
+          "wall_us": 74341,
+          "cpu_us": 70160,
+          "allocated_objects": 7975,
+          "storage_bytes": 64436,
+          "rss_bytes": 26640384
+        }
+      },
+      {
+        "size": 512,
+        "batch": 64,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 177938,
+          "files": {
+            "intent.json": 133031,
+            "queue.json": 1890,
+            "path_attempts.json": 43017
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 1322,
+          "ack_us": 1387,
+          "wall_us": 18398,
+          "cpu_us": 17303,
+          "allocated_objects": 3541,
+          "storage_bytes": 58633,
+          "rss_bytes": 24707072
+        },
+        "after": {
+          "bytes": 92364,
+          "files": {
+            "intent.json": 90202,
+            "queue.json": 2160,
+            "path_attempts.json": 2
+          },
+          "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e",
+          "claim_us": 1410,
+          "ack_us": 1249,
+          "wall_us": 17564,
+          "cpu_us": 16465,
+          "allocated_objects": 5631,
+          "storage_bytes": 58633,
+          "rss_bytes": 24363008
+        }
+      },
+      {
+        "size": 1024,
+        "batch": 1,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 6603273,
+          "files": {
+            "intent.json": 6321588,
+            "queue.json": 281683,
+            "path_attempts.json": 2
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        "before": {
+          "bytes": 31681227,
+          "files": {
+            "intent.json": 18866703,
+            "queue.json": 242875,
+            "path_attempts.json": 12571649
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        }
+      },
+      {
+        "size": 1024,
+        "batch": 16,
+        "order": [
+          "before",
+          "after"
+        ],
+        "before": {
+          "bytes": 2044658,
+          "files": {
+            "intent.json": 1255264,
+            "queue.json": 15185,
+            "path_attempts.json": 774209
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        "after": {
+          "bytes": 500252,
+          "files": {
+            "intent.json": 482683,
+            "queue.json": 17567,
+            "path_attempts.json": 2
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        }
+      },
+      {
+        "size": 1024,
+        "batch": 64,
+        "order": [
+          "after",
+          "before"
+        ],
+        "after": {
+          "bytes": 186923,
+          "files": {
+            "intent.json": 182558,
+            "queue.json": 4363,
+            "path_attempts.json": 2
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        },
+        "before": {
+          "bytes": 554637,
+          "files": {
+            "intent.json": 366505,
+            "queue.json": 3795,
+            "path_attempts.json": 184337
+          },
+          "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+        }
+      }
+    ],
+    "finished_at": "2026-12-19T15:56:46.082328+00:00"
+  },
+  "resource_checks": [
+    {
+      "drain": {
+        "medians": {
+          "claim_us": 1998,
+          "ack_us": 1678,
+          "wall_us": 195839,
+          "cpu_us": 171576,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26755072
+        },
+        "failures": [
+          "claim_us",
+          "ack_us",
+          "wall_us",
+          "cpu_us"
+        ]
+      },
+      "backlog": {
+        "medians": {
+          "claim_us": 1856,
+          "ack_us": 1598,
+          "wall_us": 70074,
+          "cpu_us": 60803,
+          "allocated_objects": 4302,
+          "storage_bytes": 191613,
+          "rss_bytes": 28065792
+        },
+        "failures": [
+          "claim_us",
+          "wall_us"
+        ]
+      },
+      "retries": {
+        "medians": {
+          "fresh_ack_us": 1600,
+          "retry_ack_us": 1789,
+          "wall_us": 76472,
+          "cpu_us": 65565,
+          "allocated_objects": 4505,
+          "storage_bytes": 609714,
+          "rss_bytes": 31522816
+        },
+        "failures": [
+          "wall_us",
+          "cpu_us"
+        ]
+      },
+      "leases": {
+        "medians": {
+          "status_us": 5317,
+          "reclaim_us": 14910,
+          "claim_us": 2479,
+          "wall_us": 69123,
+          "cpu_us": 57202,
+          "allocated_objects": 124058,
+          "storage_bytes": 1679768,
+          "rss_bytes": 32260096
+        },
+        "failures": [
+          "status_us",
+          "claim_us"
+        ]
+      }
+    },
+    {
+      "drain": {
+        "medians": {
+          "claim_us": 1265,
+          "ack_us": 1060,
+          "wall_us": 118284,
+          "cpu_us": 109627,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26624000
+        },
+        "failures": []
+      },
+      "backlog": {
+        "medians": {
+          "claim_us": 1275,
+          "ack_us": 1101,
+          "wall_us": 43725,
+          "cpu_us": 40644,
+          "allocated_objects": 4302,
+          "storage_bytes": 191613,
+          "rss_bytes": 28196864
+        },
+        "failures": []
+      },
+      "retries": {
+        "medians": {
+          "fresh_ack_us": 1042,
+          "retry_ack_us": 1245,
+          "wall_us": 48117,
+          "cpu_us": 44157,
+          "allocated_objects": 4505,
+          "storage_bytes": 609714,
+          "rss_bytes": 31391744
+        },
+        "failures": []
+      },
+      "leases": {
+        "medians": {
+          "status_us": 3335,
+          "reclaim_us": 9106,
+          "claim_us": 1820,
+          "wall_us": 44745,
+          "cpu_us": 43802,
+          "allocated_objects": 124058,
+          "storage_bytes": 1679768,
+          "rss_bytes": 32587776
+        },
+        "failures": []
+      }
+    },
+    {
+      "drain": {
+        "medians": {
+          "claim_us": 1302,
+          "ack_us": 1077,
+          "wall_us": 118888,
+          "cpu_us": 111437,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26689536
+        },
+        "failures": []
+      },
+      "backlog": {
+        "medians": {
+          "claim_us": 1275,
+          "ack_us": 1084,
+          "wall_us": 44474,
+          "cpu_us": 41532,
+          "allocated_objects": 4302,
+          "storage_bytes": 191613,
+          "rss_bytes": 27918336
+        },
+        "failures": []
+      },
+      "retries": {
+        "medians": {
+          "fresh_ack_us": 957,
+          "retry_ack_us": 1219,
+          "wall_us": 47271,
+          "cpu_us": 44271,
+          "allocated_objects": 4505,
+          "storage_bytes": 609714,
+          "rss_bytes": 31604736
+        },
+        "failures": []
+      },
+      "leases": {
+        "medians": {
+          "status_us": 3233,
+          "reclaim_us": 9158,
+          "claim_us": 1559,
+          "wall_us": 44322,
+          "cpu_us": 43044,
+          "allocated_objects": 124058,
+          "storage_bytes": 1679768,
+          "rss_bytes": 32620544
+        },
+        "failures": []
+      }
+    },
+    {
+      "drain": {
+        "medians": {
+          "claim_us": 1279,
+          "ack_us": 1100,
+          "wall_us": 119474,
+          "cpu_us": 112123,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "rss_bytes": 26525696
+        },
+        "failures": []
+      },
+      "backlog": {
+        "medians": {
+          "claim_us": 1358,
+          "ack_us": 1098,
+          "wall_us": 46205,
+          "cpu_us": 43153,
+          "allocated_objects": 4302,
+          "storage_bytes": 191613,
+          "rss_bytes": 27803648
+        },
+        "failures": []
+      },
+      "retries": {
+        "medians": {
+          "fresh_ack_us": 1099,
+          "retry_ack_us": 1125,
+          "wall_us": 47866,
+          "cpu_us": 44529,
+          "allocated_objects": 4505,
+          "storage_bytes": 609714,
+          "rss_bytes": 31031296
+        },
+        "failures": []
+      },
+      "leases": {
+        "medians": {
+          "status_us": 3157,
+          "reclaim_us": 8920,
+          "claim_us": 1694,
+          "wall_us": 43766,
+          "cpu_us": 42705,
+          "allocated_objects": 124058,
+          "storage_bytes": 1679768,
+          "rss_bytes": 32899072
+        },
+        "failures": []
+      }
+    }
+  ],
+  "growth": [
+    {
+      "size": 512,
+      "batch": 16,
+      "bytes": 289013,
+      "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+    },
+    {
+      "size": 1024,
+      "batch": 16,
+      "bytes": 575290,
+      "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+    }
+  ],
+  "read_checks": {
+    "before": [
+      {
+        "size": 512,
+        "batch": 1,
+        "replacements": {
+          "intent.json": 6285074,
+          "queue.json": 121140,
+          "path_attempts.json": 3140097
+        },
+        "bytes": 9546311,
+        "reads": {
+          "path_attempts.json": 3152384
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 512,
+        "batch": 16,
+        "replacements": {
+          "intent.json": 432249,
+          "queue.json": 7568,
+          "path_attempts.json": 190497
+        },
+        "bytes": 630314,
+        "reads": {
+          "path_attempts.json": 202784
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 512,
+        "batch": 64,
+        "replacements": {
+          "intent.json": 133031,
+          "queue.json": 1890,
+          "path_attempts.json": 43017
+        },
+        "bytes": 177938,
+        "reads": {
+          "path_attempts.json": 55304
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 1024,
+        "batch": 1,
+        "replacements": {
+          "intent.json": 18866703,
+          "queue.json": 242875,
+          "path_attempts.json": 12571649
+        },
+        "bytes": 31681227,
+        "reads": {
+          "path_attempts.json": 12596224
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      },
+      {
+        "size": 1024,
+        "batch": 16,
+        "replacements": {
+          "intent.json": 1255264,
+          "queue.json": 15185,
+          "path_attempts.json": 774209
+        },
+        "bytes": 2044658,
+        "reads": {
+          "path_attempts.json": 798784
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      },
+      {
+        "size": 1024,
+        "batch": 64,
+        "replacements": {
+          "intent.json": 366505,
+          "queue.json": 3795,
+          "path_attempts.json": 184337
+        },
+        "bytes": 554637,
+        "reads": {
+          "path_attempts.json": 208912
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      },
+      {
+        "size": 512,
+        "batch": 1,
+        "replacements": {
+          "intent.json": 6285074,
+          "queue.json": 121140,
+          "path_attempts.json": 3140097
+        },
+        "bytes": 9546311,
+        "reads": {
+          "path_attempts.json": 3152384
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 512,
+        "batch": 16,
+        "replacements": {
+          "intent.json": 432249,
+          "queue.json": 7568,
+          "path_attempts.json": 190497
+        },
+        "bytes": 630314,
+        "reads": {
+          "path_attempts.json": 202784
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 512,
+        "batch": 64,
+        "replacements": {
+          "intent.json": 133031,
+          "queue.json": 1890,
+          "path_attempts.json": 43017
+        },
+        "bytes": 177938,
+        "reads": {
+          "path_attempts.json": 55304
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 1024,
+        "batch": 1,
+        "replacements": {
+          "intent.json": 18866703,
+          "queue.json": 242875,
+          "path_attempts.json": 12571649
+        },
+        "bytes": 31681227,
+        "reads": {
+          "path_attempts.json": 12596224
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      },
+      {
+        "size": 1024,
+        "batch": 16,
+        "replacements": {
+          "intent.json": 1255264,
+          "queue.json": 15185,
+          "path_attempts.json": 774209
+        },
+        "bytes": 2044658,
+        "reads": {
+          "path_attempts.json": 798784
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      },
+      {
+        "size": 1024,
+        "batch": 64,
+        "replacements": {
+          "intent.json": 366505,
+          "queue.json": 3795,
+          "path_attempts.json": 184337
+        },
+        "bytes": 554637,
+        "reads": {
+          "path_attempts.json": 208912
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      },
+      {
+        "size": 512,
+        "batch": 1,
+        "replacements": {
+          "intent.json": 6285074,
+          "queue.json": 121140,
+          "path_attempts.json": 3140097
+        },
+        "bytes": 9546311,
+        "reads": {
+          "path_attempts.json": 3152384
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 512,
+        "batch": 16,
+        "replacements": {
+          "intent.json": 432249,
+          "queue.json": 7568,
+          "path_attempts.json": 190497
+        },
+        "bytes": 630314,
+        "reads": {
+          "path_attempts.json": 202784
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 512,
+        "batch": 64,
+        "replacements": {
+          "intent.json": 133031,
+          "queue.json": 1890,
+          "path_attempts.json": 43017
+        },
+        "bytes": 177938,
+        "reads": {
+          "path_attempts.json": 55304
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 1024,
+        "batch": 1,
+        "replacements": {
+          "intent.json": 18866703,
+          "queue.json": 242875,
+          "path_attempts.json": 12571649
+        },
+        "bytes": 31681227,
+        "reads": {
+          "path_attempts.json": 12596224
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      },
+      {
+        "size": 1024,
+        "batch": 16,
+        "replacements": {
+          "intent.json": 1255264,
+          "queue.json": 15185,
+          "path_attempts.json": 774209
+        },
+        "bytes": 2044658,
+        "reads": {
+          "path_attempts.json": 798784
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      },
+      {
+        "size": 1024,
+        "batch": 64,
+        "replacements": {
+          "intent.json": 366505,
+          "queue.json": 3795,
+          "path_attempts.json": 184337
+        },
+        "bytes": 554637,
+        "reads": {
+          "path_attempts.json": 208912
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      }
+    ],
+    "after": [
+      {
+        "size": 512,
+        "batch": 1,
+        "replacements": {
+          "intent.json": 3158281,
+          "queue.json": 140574,
+          "path_attempts.json": 2
+        },
+        "bytes": 3298857,
+        "reads": {
+          "path_attempts.json": 6291968,
+          "done.jsonl": 2877952
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 512,
+        "batch": 16,
+        "replacements": {
+          "intent.json": 242564,
+          "queue.json": 8750,
+          "path_attempts.json": 2
+        },
+        "bytes": 251316,
+        "reads": {
+          "path_attempts.json": 393248,
+          "done.jsonl": 174592
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 512,
+        "batch": 64,
+        "replacements": {
+          "intent.json": 90202,
+          "queue.json": 2160,
+          "path_attempts.json": 2
+        },
+        "bytes": 92364,
+        "reads": {
+          "path_attempts.json": 98312,
+          "done.jsonl": 39424
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 1024,
+        "batch": 1,
+        "replacements": {
+          "intent.json": 6321588,
+          "queue.json": 281683,
+          "path_attempts.json": 2
+        },
+        "bytes": 6603273,
+        "reads": {
+          "path_attempts.json": 25166848,
+          "done.jsonl": 11523072
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      },
+      {
+        "size": 1024,
+        "batch": 16,
+        "replacements": {
+          "intent.json": 482683,
+          "queue.json": 17567,
+          "path_attempts.json": 2
+        },
+        "bytes": 500252,
+        "reads": {
+          "path_attempts.json": 1572928,
+          "done.jsonl": 709632
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      },
+      {
+        "size": 1024,
+        "batch": 64,
+        "replacements": {
+          "intent.json": 182558,
+          "queue.json": 4363,
+          "path_attempts.json": 2
+        },
+        "bytes": 186923,
+        "reads": {
+          "path_attempts.json": 393232,
+          "done.jsonl": 168960
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      },
+      {
+        "size": 512,
+        "batch": 1,
+        "replacements": {
+          "intent.json": 3158281,
+          "queue.json": 140574,
+          "path_attempts.json": 2
+        },
+        "bytes": 3298857,
+        "reads": {
+          "path_attempts.json": 6291968,
+          "done.jsonl": 2877952
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 512,
+        "batch": 16,
+        "replacements": {
+          "intent.json": 242564,
+          "queue.json": 8750,
+          "path_attempts.json": 2
+        },
+        "bytes": 251316,
+        "reads": {
+          "path_attempts.json": 393248,
+          "done.jsonl": 174592
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 512,
+        "batch": 64,
+        "replacements": {
+          "intent.json": 90202,
+          "queue.json": 2160,
+          "path_attempts.json": 2
+        },
+        "bytes": 92364,
+        "reads": {
+          "path_attempts.json": 98312,
+          "done.jsonl": 39424
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 1024,
+        "batch": 1,
+        "replacements": {
+          "intent.json": 6321588,
+          "queue.json": 281683,
+          "path_attempts.json": 2
+        },
+        "bytes": 6603273,
+        "reads": {
+          "path_attempts.json": 25166848,
+          "done.jsonl": 11523072
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      },
+      {
+        "size": 1024,
+        "batch": 16,
+        "replacements": {
+          "intent.json": 482683,
+          "queue.json": 17567,
+          "path_attempts.json": 2
+        },
+        "bytes": 500252,
+        "reads": {
+          "path_attempts.json": 1572928,
+          "done.jsonl": 709632
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      },
+      {
+        "size": 1024,
+        "batch": 64,
+        "replacements": {
+          "intent.json": 182558,
+          "queue.json": 4363,
+          "path_attempts.json": 2
+        },
+        "bytes": 186923,
+        "reads": {
+          "path_attempts.json": 393232,
+          "done.jsonl": 168960
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      },
+      {
+        "size": 512,
+        "batch": 1,
+        "replacements": {
+          "intent.json": 3158281,
+          "queue.json": 140574,
+          "path_attempts.json": 2
+        },
+        "bytes": 3298857,
+        "reads": {
+          "path_attempts.json": 6291968,
+          "done.jsonl": 2877952
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 512,
+        "batch": 16,
+        "replacements": {
+          "intent.json": 242564,
+          "queue.json": 8750,
+          "path_attempts.json": 2
+        },
+        "bytes": 251316,
+        "reads": {
+          "path_attempts.json": 393248,
+          "done.jsonl": 174592
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 512,
+        "batch": 64,
+        "replacements": {
+          "intent.json": 90202,
+          "queue.json": 2160,
+          "path_attempts.json": 2
+        },
+        "bytes": 92364,
+        "reads": {
+          "path_attempts.json": 98312,
+          "done.jsonl": 39424
+        },
+        "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+      },
+      {
+        "size": 1024,
+        "batch": 1,
+        "replacements": {
+          "intent.json": 6321588,
+          "queue.json": 281683,
+          "path_attempts.json": 2
+        },
+        "bytes": 6603273,
+        "reads": {
+          "path_attempts.json": 25166848,
+          "done.jsonl": 11523072
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      },
+      {
+        "size": 1024,
+        "batch": 16,
+        "replacements": {
+          "intent.json": 482683,
+          "queue.json": 17567,
+          "path_attempts.json": 2
+        },
+        "bytes": 500252,
+        "reads": {
+          "path_attempts.json": 1572928,
+          "done.jsonl": 709632
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      },
+      {
+        "size": 1024,
+        "batch": 64,
+        "replacements": {
+          "intent.json": 182558,
+          "queue.json": 4363,
+          "path_attempts.json": 2
+        },
+        "bytes": 186923,
+        "reads": {
+          "path_attempts.json": 393232,
+          "done.jsonl": 168960
+        },
+        "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+      }
+    ]
+  },
+  "follow_up": {
+    "balance": {
+      "started_at": "2026-12-19T16:01:12.416674+00:00",
+      "primary": "read_bytes",
+      "basis": "512 paths in groups of 16, cap at 99 percent of initial median, retain all existing ceilings",
+      "samples": [
+        {
+          "label": "current",
+          "measurement": {
+            "claim_us": 1524,
+            "ack_us": 1264,
+            "wall_us": 138476,
+            "cpu_us": 130275,
+            "allocated_objects": 13330,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26820608
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 242564,
+                "queue.json": 8750,
+                "path_attempts.json": 2
+              },
+              "bytes": 251316,
+              "reads": {
+                "path_attempts.json": 393248,
+                "done.jsonl": 174592
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 482683,
+                "queue.json": 17567,
+                "path_attempts.json": 2
+              },
+              "bytes": 500252,
+              "reads": {
+                "path_attempts.json": 1572928,
+                "done.jsonl": 709632
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "half",
+          "measurement": {
+            "claim_us": 1466,
+            "ack_us": 1389,
+            "wall_us": 148536,
+            "cpu_us": 139783,
+            "allocated_objects": 13288,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26591232
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 249098,
+                "queue.json": 8730,
+                "path_attempts.json": 6532
+              },
+              "bytes": 264360,
+              "reads": {
+                "path_attempts.json": 284576,
+                "done.jsonl": 74976
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 498930,
+                "queue.json": 17647,
+                "path_attempts.json": 16133
+              },
+              "bytes": 532710,
+              "reads": {
+                "path_attempts.json": 1104832,
+                "done.jsonl": 280544
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "third",
+          "measurement": {
+            "claim_us": 8777,
+            "ack_us": 11092,
+            "wall_us": 275911,
+            "cpu_us": 147185,
+            "allocated_objects": 13260,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26591232
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 257109,
+                "queue.json": 8638,
+                "path_attempts.json": 14599
+              },
+              "bytes": 280346,
+              "reads": {
+                "path_attempts.json": 250400,
+                "done.jsonl": 43648
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 515450,
+                "queue.json": 17629,
+                "path_attempts.json": 32647
+              },
+              "bytes": 565726,
+              "reads": {
+                "path_attempts.json": 986560,
+                "done.jsonl": 172128
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "half",
+          "measurement": {
+            "claim_us": 9130,
+            "ack_us": 5995,
+            "wall_us": 217957,
+            "cpu_us": 139943,
+            "allocated_objects": 13288,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26558464
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 249098,
+                "queue.json": 8730,
+                "path_attempts.json": 6532
+              },
+              "bytes": 264360,
+              "reads": {
+                "path_attempts.json": 284576,
+                "done.jsonl": 74976
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 498930,
+                "queue.json": 17647,
+                "path_attempts.json": 16133
+              },
+              "bytes": 532710,
+              "reads": {
+                "path_attempts.json": 1104832,
+                "done.jsonl": 280544
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "third",
+          "measurement": {
+            "claim_us": 8448,
+            "ack_us": 5265,
+            "wall_us": 228527,
+            "cpu_us": 142944,
+            "allocated_objects": 13260,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26820608
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 257109,
+                "queue.json": 8638,
+                "path_attempts.json": 14599
+              },
+              "bytes": 280346,
+              "reads": {
+                "path_attempts.json": 250400,
+                "done.jsonl": 43648
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 515450,
+                "queue.json": 17629,
+                "path_attempts.json": 32647
+              },
+              "bytes": 565726,
+              "reads": {
+                "path_attempts.json": 986560,
+                "done.jsonl": 172128
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "current",
+          "measurement": {
+            "claim_us": 11922,
+            "ack_us": 5143,
+            "wall_us": 257027,
+            "cpu_us": 148168,
+            "allocated_objects": 13330,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26476544
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 242564,
+                "queue.json": 8750,
+                "path_attempts.json": 2
+              },
+              "bytes": 251316,
+              "reads": {
+                "path_attempts.json": 393248,
+                "done.jsonl": 174592
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 482683,
+                "queue.json": 17567,
+                "path_attempts.json": 2
+              },
+              "bytes": 500252,
+              "reads": {
+                "path_attempts.json": 1572928,
+                "done.jsonl": 709632
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "third",
+          "measurement": {
+            "claim_us": 62829,
+            "ack_us": 55085,
+            "wall_us": 1708324,
+            "cpu_us": 187574,
+            "allocated_objects": 13260,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26624000
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 257109,
+                "queue.json": 8638,
+                "path_attempts.json": 14599
+              },
+              "bytes": 280346,
+              "reads": {
+                "path_attempts.json": 250400,
+                "done.jsonl": 43648
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 515450,
+                "queue.json": 17629,
+                "path_attempts.json": 32647
+              },
+              "bytes": 565726,
+              "reads": {
+                "path_attempts.json": 986560,
+                "done.jsonl": 172128
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "current",
+          "measurement": {
+            "claim_us": 5791,
+            "ack_us": 5768,
+            "wall_us": 239096,
+            "cpu_us": 142982,
+            "allocated_objects": 13330,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26787840
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 242564,
+                "queue.json": 8750,
+                "path_attempts.json": 2
+              },
+              "bytes": 251316,
+              "reads": {
+                "path_attempts.json": 393248,
+                "done.jsonl": 174592
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 482683,
+                "queue.json": 17567,
+                "path_attempts.json": 2
+              },
+              "bytes": 500252,
+              "reads": {
+                "path_attempts.json": 1572928,
+                "done.jsonl": 709632
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "half",
+          "measurement": {
+            "claim_us": 1504,
+            "ack_us": 1317,
+            "wall_us": 143489,
+            "cpu_us": 135279,
+            "allocated_objects": 13288,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26968064
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 249098,
+                "queue.json": 8730,
+                "path_attempts.json": 6532
+              },
+              "bytes": 264360,
+              "reads": {
+                "path_attempts.json": 284576,
+                "done.jsonl": 74976
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 498930,
+                "queue.json": 17647,
+                "path_attempts.json": 16133
+              },
+              "bytes": 532710,
+              "reads": {
+                "path_attempts.json": 1104832,
+                "done.jsonl": 280544
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "current",
+          "measurement": {
+            "claim_us": 1625,
+            "ack_us": 1405,
+            "wall_us": 151250,
+            "cpu_us": 142676,
+            "allocated_objects": 13330,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26591232
+          },
+          "io": []
+        },
+        {
+          "label": "half",
+          "measurement": {
+            "claim_us": 1605,
+            "ack_us": 1374,
+            "wall_us": 158467,
+            "cpu_us": 149711,
+            "allocated_objects": 13288,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26607616
+          },
+          "io": []
+        },
+        {
+          "label": "third",
+          "measurement": {
+            "claim_us": 1531,
+            "ack_us": 1373,
+            "wall_us": 148605,
+            "cpu_us": 140263,
+            "allocated_objects": 13260,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26542080
+          },
+          "io": []
+        },
+        {
+          "label": "half",
+          "measurement": {
+            "claim_us": 1563,
+            "ack_us": 1284,
+            "wall_us": 149166,
+            "cpu_us": 140619,
+            "allocated_objects": 13288,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 27017216
+          },
+          "io": []
+        },
+        {
+          "label": "third",
+          "measurement": {
+            "claim_us": 1584,
+            "ack_us": 1383,
+            "wall_us": 153454,
+            "cpu_us": 142231,
+            "allocated_objects": 13260,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26787840
+          },
+          "io": []
+        },
+        {
+          "label": "current",
+          "measurement": {
+            "claim_us": 1467,
+            "ack_us": 1280,
+            "wall_us": 151152,
+            "cpu_us": 142130,
+            "allocated_objects": 13330,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26411008
+          },
+          "io": []
+        }
+      ],
+      "summary": {
+        "current": {
+          "medians": {
+            "claim_us": 1625,
+            "ack_us": 1405,
+            "wall_us": 151250,
+            "cpu_us": 142676,
+            "allocated_objects": 13330,
+            "storage_bytes": 44000,
+            "rss_bytes": 26591232
+          },
+          "reads": [
+            567840,
+            2282560
+          ],
+          "writes": [
+            251316,
+            500252
+          ],
+          "failures": [
+            "cpu_us"
+          ]
+        },
+        "half": {
+          "medians": {
+            "claim_us": 1563,
+            "ack_us": 1374,
+            "wall_us": 149166,
+            "cpu_us": 139943,
+            "allocated_objects": 13288,
+            "storage_bytes": 44000,
+            "rss_bytes": 26607616
+          },
+          "reads": [
+            359552,
+            1385376
+          ],
+          "writes": [
+            264360,
+            532710
+          ],
+          "failures": [
+            "cpu_us"
+          ]
+        },
+        "third": {
+          "medians": {
+            "claim_us": 8448,
+            "ack_us": 5265,
+            "wall_us": 228527,
+            "cpu_us": 142944,
+            "allocated_objects": 13260,
+            "storage_bytes": 44000,
+            "rss_bytes": 26624000
+          },
+          "reads": [
+            294048,
+            1158688
+          ],
+          "writes": [
+            280346,
+            565726
+          ],
+          "failures": [
+            "claim_us",
+            "ack_us",
+            "wall_us",
+            "cpu_us"
+          ]
+        }
+      },
+      "finished_at": "2026-12-19T16:01:29.080344+00:00"
+    },
+    "confirmation": {
+      "started_at": "2026-12-19T16:01:34.687515+00:00",
+      "primary": "read_bytes",
+      "basis": "512 paths in groups of 16, cap at 99 percent of initial median, retain all existing ceilings",
+      "samples": [
+        {
+          "label": "third",
+          "measurement": {
+            "claim_us": 9933,
+            "ack_us": 8301,
+            "wall_us": 278440,
+            "cpu_us": 164317,
+            "allocated_objects": 13260,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 27066368
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 257109,
+                "queue.json": 8638,
+                "path_attempts.json": 14599
+              },
+              "bytes": 280346,
+              "reads": {
+                "path_attempts.json": 250400,
+                "done.jsonl": 43648
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 515450,
+                "queue.json": 17629,
+                "path_attempts.json": 32647
+              },
+              "bytes": 565726,
+              "reads": {
+                "path_attempts.json": 986560,
+                "done.jsonl": 172128
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "half",
+          "measurement": {
+            "claim_us": 1554,
+            "ack_us": 1322,
+            "wall_us": 149032,
+            "cpu_us": 140422,
+            "allocated_objects": 13288,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26591232
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 249098,
+                "queue.json": 8730,
+                "path_attempts.json": 6532
+              },
+              "bytes": 264360,
+              "reads": {
+                "path_attempts.json": 284576,
+                "done.jsonl": 74976
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 498930,
+                "queue.json": 17647,
+                "path_attempts.json": 16133
+              },
+              "bytes": 532710,
+              "reads": {
+                "path_attempts.json": 1104832,
+                "done.jsonl": 280544
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "current",
+          "measurement": {
+            "claim_us": 1708,
+            "ack_us": 1509,
+            "wall_us": 156436,
+            "cpu_us": 142823,
+            "allocated_objects": 13330,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26771456
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 242564,
+                "queue.json": 8750,
+                "path_attempts.json": 2
+              },
+              "bytes": 251316,
+              "reads": {
+                "path_attempts.json": 393248,
+                "done.jsonl": 174592
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 482683,
+                "queue.json": 17567,
+                "path_attempts.json": 2
+              },
+              "bytes": 500252,
+              "reads": {
+                "path_attempts.json": 1572928,
+                "done.jsonl": 709632
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "half",
+          "measurement": {
+            "claim_us": 1625,
+            "ack_us": 1405,
+            "wall_us": 157324,
+            "cpu_us": 148237,
+            "allocated_objects": 13288,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26689536
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 249098,
+                "queue.json": 8730,
+                "path_attempts.json": 6532
+              },
+              "bytes": 264360,
+              "reads": {
+                "path_attempts.json": 284576,
+                "done.jsonl": 74976
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 498930,
+                "queue.json": 17647,
+                "path_attempts.json": 16133
+              },
+              "bytes": 532710,
+              "reads": {
+                "path_attempts.json": 1104832,
+                "done.jsonl": 280544
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "current",
+          "measurement": {
+            "claim_us": 1571,
+            "ack_us": 1481,
+            "wall_us": 160096,
+            "cpu_us": 149748,
+            "allocated_objects": 13330,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26755072
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 242564,
+                "queue.json": 8750,
+                "path_attempts.json": 2
+              },
+              "bytes": 251316,
+              "reads": {
+                "path_attempts.json": 393248,
+                "done.jsonl": 174592
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 482683,
+                "queue.json": 17567,
+                "path_attempts.json": 2
+              },
+              "bytes": 500252,
+              "reads": {
+                "path_attempts.json": 1572928,
+                "done.jsonl": 709632
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "third",
+          "measurement": {
+            "claim_us": 2429,
+            "ack_us": 1480,
+            "wall_us": 205071,
+            "cpu_us": 155597,
+            "allocated_objects": 13260,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26509312
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 257109,
+                "queue.json": 8638,
+                "path_attempts.json": 14599
+              },
+              "bytes": 280346,
+              "reads": {
+                "path_attempts.json": 250400,
+                "done.jsonl": 43648
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 515450,
+                "queue.json": 17629,
+                "path_attempts.json": 32647
+              },
+              "bytes": 565726,
+              "reads": {
+                "path_attempts.json": 986560,
+                "done.jsonl": 172128
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "current",
+          "measurement": {
+            "claim_us": 1685,
+            "ack_us": 1465,
+            "wall_us": 189411,
+            "cpu_us": 153085,
+            "allocated_objects": 13330,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26460160
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 242564,
+                "queue.json": 8750,
+                "path_attempts.json": 2
+              },
+              "bytes": 251316,
+              "reads": {
+                "path_attempts.json": 393248,
+                "done.jsonl": 174592
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 482683,
+                "queue.json": 17567,
+                "path_attempts.json": 2
+              },
+              "bytes": 500252,
+              "reads": {
+                "path_attempts.json": 1572928,
+                "done.jsonl": 709632
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "third",
+          "measurement": {
+            "claim_us": 5285,
+            "ack_us": 8217,
+            "wall_us": 221394,
+            "cpu_us": 141123,
+            "allocated_objects": 13260,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26705920
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 257109,
+                "queue.json": 8638,
+                "path_attempts.json": 14599
+              },
+              "bytes": 280346,
+              "reads": {
+                "path_attempts.json": 250400,
+                "done.jsonl": 43648
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 515450,
+                "queue.json": 17629,
+                "path_attempts.json": 32647
+              },
+              "bytes": 565726,
+              "reads": {
+                "path_attempts.json": 986560,
+                "done.jsonl": 172128
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "half",
+          "measurement": {
+            "claim_us": 2300,
+            "ack_us": 5300,
+            "wall_us": 220787,
+            "cpu_us": 148181,
+            "allocated_objects": 13288,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26689536
+          },
+          "io": [
+            {
+              "size": 512,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 249098,
+                "queue.json": 8730,
+                "path_attempts.json": 6532
+              },
+              "bytes": 264360,
+              "reads": {
+                "path_attempts.json": 284576,
+                "done.jsonl": 74976
+              },
+              "digest": "ef1e991bd4b5f41a836b5ff63563d687013c4a20a23d8cde0429a31021ef1d5e"
+            },
+            {
+              "size": 1024,
+              "batch": 16,
+              "replacements": {
+                "intent.json": 498930,
+                "queue.json": 17647,
+                "path_attempts.json": 16133
+              },
+              "bytes": 532710,
+              "reads": {
+                "path_attempts.json": 1104832,
+                "done.jsonl": 280544
+              },
+              "digest": "3c43cc1bcb5ef64cd6b5d7841a4ba690e193c492fe8983223ec2e49535bebc49"
+            }
+          ]
+        },
+        {
+          "label": "third",
+          "measurement": {
+            "claim_us": 10509,
+            "ack_us": 6792,
+            "wall_us": 561623,
+            "cpu_us": 190042,
+            "allocated_objects": 13260,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26820608
+          },
+          "io": []
+        },
+        {
+          "label": "half",
+          "measurement": {
+            "claim_us": 1723,
+            "ack_us": 1394,
+            "wall_us": 192772,
+            "cpu_us": 151235,
+            "allocated_objects": 13288,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26689536
+          },
+          "io": []
+        },
+        {
+          "label": "current",
+          "measurement": {
+            "claim_us": 1728,
+            "ack_us": 1277,
+            "wall_us": 174808,
+            "cpu_us": 145504,
+            "allocated_objects": 13330,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26722304
+          },
+          "io": []
+        },
+        {
+          "label": "half",
+          "measurement": {
+            "claim_us": 6069,
+            "ack_us": 5348,
+            "wall_us": 228694,
+            "cpu_us": 144783,
+            "allocated_objects": 13288,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26656768
+          },
+          "io": []
+        },
+        {
+          "label": "current",
+          "measurement": {
+            "claim_us": 1875,
+            "ack_us": 1483,
+            "wall_us": 187446,
+            "cpu_us": 145667,
+            "allocated_objects": 13330,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26542080
+          },
+          "io": []
+        },
+        {
+          "label": "third",
+          "measurement": {
+            "claim_us": 8328,
+            "ack_us": 4911,
+            "wall_us": 258368,
+            "cpu_us": 159036,
+            "allocated_objects": 13260,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26918912
+          },
+          "io": []
+        },
+        {
+          "label": "current",
+          "measurement": {
+            "claim_us": 1631,
+            "ack_us": 1466,
+            "wall_us": 175625,
+            "cpu_us": 148221,
+            "allocated_objects": 13330,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 27033600
+          },
+          "io": []
+        },
+        {
+          "label": "third",
+          "measurement": {
+            "claim_us": 1529,
+            "ack_us": 1343,
+            "wall_us": 149321,
+            "cpu_us": 139775,
+            "allocated_objects": 13260,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26951680
+          },
+          "io": []
+        },
+        {
+          "label": "half",
+          "measurement": {
+            "claim_us": 2003,
+            "ack_us": 1562,
+            "wall_us": 205976,
+            "cpu_us": 150803,
+            "allocated_objects": 13288,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26820608
+          },
+          "io": []
+        },
+        {
+          "label": "third",
+          "measurement": {
+            "claim_us": 13075,
+            "ack_us": 8688,
+            "wall_us": 373560,
+            "cpu_us": 156911,
+            "allocated_objects": 13260,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 27033600
+          },
+          "io": []
+        },
+        {
+          "label": "half",
+          "measurement": {
+            "claim_us": 1560,
+            "ack_us": 1374,
+            "wall_us": 177691,
+            "cpu_us": 143012,
+            "allocated_objects": 13288,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26624000
+          },
+          "io": []
+        },
+        {
+          "label": "current",
+          "measurement": {
+            "claim_us": 1855,
+            "ack_us": 1486,
+            "wall_us": 184196,
+            "cpu_us": 150898,
+            "allocated_objects": 13330,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26869760
+          },
+          "io": []
+        },
+        {
+          "label": "half",
+          "measurement": {
+            "claim_us": 13059,
+            "ack_us": 21058,
+            "wall_us": 449080,
+            "cpu_us": 154784,
+            "allocated_objects": 13288,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26738688
+          },
+          "io": []
+        },
+        {
+          "label": "current",
+          "measurement": {
+            "claim_us": 1838,
+            "ack_us": 1667,
+            "wall_us": 186587,
+            "cpu_us": 152269,
+            "allocated_objects": 13330,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26640384
+          },
+          "io": []
+        },
+        {
+          "label": "third",
+          "measurement": {
+            "claim_us": 4843,
+            "ack_us": 5810,
+            "wall_us": 223889,
+            "cpu_us": 152279,
+            "allocated_objects": 13260,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26968064
+          },
+          "io": []
+        },
+        {
+          "label": "current",
+          "measurement": {
+            "claim_us": 21248,
+            "ack_us": 13970,
+            "wall_us": 573306,
+            "cpu_us": 187910,
+            "allocated_objects": 13330,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26591232
+          },
+          "io": []
+        },
+        {
+          "label": "third",
+          "measurement": {
+            "claim_us": 1622,
+            "ack_us": 1536,
+            "wall_us": 158965,
+            "cpu_us": 149088,
+            "allocated_objects": 13260,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26804224
+          },
+          "io": []
+        },
+        {
+          "label": "half",
+          "measurement": {
+            "claim_us": 1649,
+            "ack_us": 1560,
+            "wall_us": 161458,
+            "cpu_us": 149196,
+            "allocated_objects": 13288,
+            "storage_bytes": 44000,
+            "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+            "rss_bytes": 26902528
+          },
+          "io": []
+        }
+      ],
+      "summary": {
+        "current": {
+          "medians": {
+            "claim_us": 1728,
+            "ack_us": 1483,
+            "wall_us": 184196,
+            "cpu_us": 149748,
+            "allocated_objects": 13330,
+            "storage_bytes": 44000,
+            "rss_bytes": 26722304
+          },
+          "reads": [
+            567840,
+            2282560
+          ],
+          "writes": [
+            251316,
+            500252
+          ],
+          "failures": [
+            "claim_us",
+            "wall_us",
+            "cpu_us"
+          ]
+        },
+        "half": {
+          "medians": {
+            "claim_us": 1723,
+            "ack_us": 1560,
+            "wall_us": 192772,
+            "cpu_us": 148237,
+            "allocated_objects": 13288,
+            "storage_bytes": 44000,
+            "rss_bytes": 26689536
+          },
+          "reads": [
+            359552,
+            1385376
+          ],
+          "writes": [
+            264360,
+            532710
+          ],
+          "failures": [
+            "claim_us",
+            "wall_us",
+            "cpu_us"
+          ]
+        },
+        "third": {
+          "medians": {
+            "claim_us": 5285,
+            "ack_us": 5810,
+            "wall_us": 223889,
+            "cpu_us": 155597,
+            "allocated_objects": 13260,
+            "storage_bytes": 44000,
+            "rss_bytes": 26918912
+          },
+          "reads": [
+            294048,
+            1158688
+          ],
+          "writes": [
+            280346,
+            565726
+          ],
+          "failures": [
+            "claim_us",
+            "ack_us",
+            "wall_us",
+            "cpu_us"
+          ]
+        }
+      },
+      "finished_at": "2026-12-19T16:02:00.059158+00:00"
+    },
+    "control_check": {
+      "started_at": "2026-12-19T16:02:08.621928+00:00",
+      "before": [
+        {
+          "claim_us": 14385,
+          "ack_us": 14626,
+          "wall_us": 447577,
+          "cpu_us": 192371,
+          "allocated_objects": 12832,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 27049984
+        },
+        {
+          "claim_us": 1749,
+          "ack_us": 1811,
+          "wall_us": 178096,
+          "cpu_us": 166676,
+          "allocated_objects": 12832,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 27131904
+        },
+        {
+          "claim_us": 2596,
+          "ack_us": 4975,
+          "wall_us": 225942,
+          "cpu_us": 168800,
+          "allocated_objects": 12832,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 27115520
+        },
+        {
+          "claim_us": 1886,
+          "ack_us": 1864,
+          "wall_us": 187546,
+          "cpu_us": 176132,
+          "allocated_objects": 12832,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 27115520
+        },
+        {
+          "claim_us": 2197,
+          "ack_us": 1922,
+          "wall_us": 214887,
+          "cpu_us": 195817,
+          "allocated_objects": 12832,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 27049984
+        },
+        {
+          "claim_us": 35804,
+          "ack_us": 44697,
+          "wall_us": 1263739,
+          "cpu_us": 249511,
+          "allocated_objects": 12832,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 27328512
+        },
+        {
+          "claim_us": 12177,
+          "ack_us": 9993,
+          "wall_us": 348306,
+          "cpu_us": 183860,
+          "allocated_objects": 12832,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 27688960
+        }
+      ],
+      "after": [
+        {
+          "claim_us": 1686,
+          "ack_us": 1305,
+          "wall_us": 160266,
+          "cpu_us": 142878,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 26787840
+        },
+        {
+          "claim_us": 17395,
+          "ack_us": 1641,
+          "wall_us": 522110,
+          "cpu_us": 166715,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 26705920
+        },
+        {
+          "claim_us": 1617,
+          "ack_us": 1307,
+          "wall_us": 159721,
+          "cpu_us": 149759,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 26574848
+        },
+        {
+          "claim_us": 1744,
+          "ack_us": 1379,
+          "wall_us": 165870,
+          "cpu_us": 156021,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 26836992
+        },
+        {
+          "claim_us": 10421,
+          "ack_us": 9264,
+          "wall_us": 285137,
+          "cpu_us": 156954,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 26689536
+        },
+        {
+          "claim_us": 20453,
+          "ack_us": 16199,
+          "wall_us": 674200,
+          "cpu_us": 202716,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 27082752
+        },
+        {
+          "claim_us": 1932,
+          "ack_us": 1556,
+          "wall_us": 188670,
+          "cpu_us": 155360,
+          "allocated_objects": 13330,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 26705920
+        }
+      ],
+      "finished_at": "2026-12-19T16:02:21.000469+00:00"
+    }
+  }
+}

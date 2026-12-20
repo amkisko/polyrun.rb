@@ -27,7 +27,16 @@ require_relative "support/benchmark_profile"
 require_relative "support/benchmark_profiler"
 require_relative "support/junit_formatter"
 
+module SuccessExpectations
+  def expect_success
+    result = nil
+    expect { result = yield }.not_to raise_error
+    result
+  end
+end
+
 RSpec.configure do |config|
+  config.include SuccessExpectations
   # run-shards may set POLYRUN_SHARD_*; most examples assume a clean env. Collector keeps
   # shard_total_at_start from start! so clearing here does not break worker coverage gates.
   config.before do

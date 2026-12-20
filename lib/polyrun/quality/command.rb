@@ -24,8 +24,11 @@ module Polyrun
       rescue Errno::ENOENT => e
         {"stdout" => "", "stderr" => e.message, "exitstatus" => 127, "wall_s" => monotonic - started}
       ensure
-        terminate(pid) if pid
-        streams&.flatten&.each { |stream| stream.close unless stream.closed? }
+        begin
+          terminate(pid) if pid
+        ensure
+          streams&.flatten&.each { |stream| stream.close unless stream.closed? }
+        end
       end
       # rubocop:enable Metrics/AbcSize
 
@@ -64,15 +67,20 @@ module Polyrun
       end
 
       def terminate(pid)
-        Process.kill("KILL", -pid)
-      rescue Errno::ESRCH
-        nil
-      ensure
         begin
-          Process.waitpid(pid)
-        rescue Errno::ECHILD
-          nil
+          Process.kill("KILL", -pid)
+        rescue Errno::EPERM
+          # Darwin can deny a group signal while its last member awaits collection.
+          raise unless Process.detach(pid).join(0.1)
+
+          Process.kill(0, -pid)
+          raise
+        rescue Errno::ESRCH
+          # The group may already have exited.
         end
+        Process.waitpid(pid)
+      rescue Errno::ESRCH, Errno::ECHILD
+        nil
       end
 
       def monotonic

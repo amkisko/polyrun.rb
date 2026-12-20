@@ -54,11 +54,10 @@ module Polyrun
       def mutation_subjects(settings)
         subjects = settings["subjects"].dup
         subjects.concat(mutation_file_subjects(settings)) if settings["subjects_file"]
-        if settings["plan"] || !settings["observed"].empty?
+        if settings["plan"]
           require_relative "../mutation/subjects"
           graph = mutation_graph_settings(settings["root"])
-          subjects.concat(Mutation::Subjects.from_plan(settings["root"], settings["plan"], settings: graph)) if settings["plan"]
-          settings["observed"].each { |path| subjects.concat(Mutation::Subjects.from_observation(File.expand_path(path, settings["root"]), max_bytes: settings["max_artifact_bytes"])) }
+          subjects.concat(Mutation::Subjects.from_plan(settings["root"], settings["plan"], settings: graph))
         end
         subjects
       end

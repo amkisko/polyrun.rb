@@ -1,4 +1,4 @@
-.PHONY: trunk-fmt trunk-check lint native-extension release release-legacy test test-coverage smoke-legacy smoke-engine smoke-spinel bench-load graph mutate observe measure quality-self clean
+.PHONY: trunk-fmt trunk-check lint native-extension native-extension-test release release-legacy test test-coverage smoke-legacy smoke-engine smoke-spinel bench-load graph mutate observe measure quality-self clean
 
 # macOS Xcode linkers can reject arm64e.x1 stubs in newer MacOSX SDKs; prefer CLT when present.
 # Override with DEVELOPER_DIR=... or NATIVE_EXTENSION_MAKE=... when a different toolchain is required.
@@ -23,6 +23,15 @@ lint:
 native-extension:
 	cd ext/polyrun_coverage_merge && ruby extconf.rb --enable-required-native && $(NATIVE_EXTENSION_MAKE) clean && $(NATIVE_EXTENSION_MAKE)
 	bundle exec ruby -r polyrun/coverage/merge -e 'abort("native extension failed to load") unless Polyrun::Coverage::Merge.native_acceleration?'
+
+NATIVE_EXTENSION_SPECS := \
+	spec/polyrun/coverage/merge_native_spec.rb \
+	spec/polyrun/coverage/merge_native_html_spec.rb \
+	spec/polyrun/coverage/native_integer_contract_spec.rb \
+	spec/polyrun/coverage/branch_contract_spec.rb
+
+native-extension-test:
+	bundle exec rspec $(NATIVE_EXTENSION_SPECS)
 
 release:
 	ruby usr/bin/release.rb

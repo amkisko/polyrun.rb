@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "digest"
 
 module Polyrun
@@ -8,16 +10,23 @@ module Polyrun
 
       # @return [Integer] shard index in 0...m
       def shard_for(path:, total_shards:, seed: "")
-        pick_shard(path: path, total_shards: total_shards, seed: seed) { |p, j, salt| score(p, j, salt) }
+        fast = fast_score?
+        digest = Digest::SHA256.new
+        pick_shard(path: path, total_shards: total_shards, seed: seed) { |p, j, salt| score(p, j, salt, fast, digest) }
       end
 
-      # Per-shard weights (heterogeneous nodes). Uniform weights match +shard_for+.
+      # Positive weights are penalties. Keep the ordering when division overflows Float.
       def weighted_shard_for(path:, total_shards:, seed: "", shard_weights: nil)
+        fast = fast_score?
+        digest = Digest::SHA256.new
         weights = normalize_shard_weights(shard_weights, total_shards)
         pick_shard(path: path, total_shards: total_shards, seed: seed) do |p, j, salt|
-          base = score(p, j, salt).to_f
+          base = score(p, j, salt, fast, digest)
           w = weights[j]
-          w.positive? ? base / w : base
+          next base unless w.positive?
+
+          quotient = base / w
+          quotient.finite? ? quotient : base / w.to_r
         end
       end
 
@@ -39,7 +48,7 @@ module Polyrun
         raise Polyrun::Error, "total_shards must be >= 1" if m < 1
 
         best_j = 0
-        best = -1.0
+        best = -1
         salt = seed.to_s
         p = path.to_s
         m.times do |j|
@@ -52,13 +61,9 @@ module Polyrun
         best_j
       end
 
-      def score(path, shard_index, salt)
-        digest = Digest::SHA256.digest("#{salt}\n#{path}\n#{shard_index}")
-        if fast_score?
-          digest.unpack1("Q>")
-        else
-          digest.unpack1("H*").hex
-        end
+      def score(path, shard_index, salt, fast = fast_score?, digest = Digest::SHA256.new)
+        input = "#{salt}\n#{path}\n#{shard_index}"
+        fast ? digest.digest(input).unpack1("Q>") : digest.hexdigest(input).hex
       end
 
       def fast_score?

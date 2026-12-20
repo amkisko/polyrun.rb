@@ -55,6 +55,22 @@ Dir.mktmpdir("polyrun-legacy-smoke") do |directory|
   File.write(timing, '{"demo.rb":1.5}')
   slow_files = run(interpreter, bin, "report-timing", "-i", timing)
   abort "Unexpected timing summary" unless slow_files.include?("demo.rb  1.5000")
+
+  samples = File.join(directory, "samples")
+  Dir.mkdir(samples)
+  link = File.join(directory, "alias")
+  File.symlink(samples, link)
+  File.write(timing, JSON.generate(File.realpath(samples) + "/heavy" => 10, "light" => 2,
+    "unmeasured" => {"runs" => 0, "last_seconds" => 80}))
+  plan = JSON.parse(run(interpreter, bin, "-c", config, "plan", "--total", "1", "--timing", timing,
+    File.join(link, "heavy"), "unmeasured"))
+  abort "Unexpected duration estimate" unless plan["shard_seconds"] == [16.0]
+
+  rspec = File.join(directory, "rspec.json")
+  File.write(rspec, '{"examples":[],"summary":{"example_count":0,"errors_outside_of_examples_count":1}}')
+  junit = File.join(directory, "junit.xml")
+  run(interpreter, bin, "report-junit", "-i", rspec, "-o", junit)
+  abort "Missing RSpec suite error" unless File.read(junit).include?('errors="1"')
 end
 
 puts "Legacy smoke passed on #{version}."

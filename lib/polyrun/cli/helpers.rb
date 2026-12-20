@@ -97,27 +97,21 @@ module Polyrun
       end
 
       def load_partition_constraints(pc, constraints_path)
-        if constraints_path
-          path = File.expand_path(constraints_path.to_s, Dir.pwd)
-          unless File.file?(path)
-            Polyrun::Log.warn "polyrun: constraints file not found: #{path}"
-            return nil
-          end
-          h = YAML.safe_load_file(path, permitted_classes: [Symbol], aliases: true)
-          return Polyrun::Partition::Constraints.from_hash(h, root: Dir.pwd)
-        end
-        if pc["constraints"].is_a?(Hash)
-          return Polyrun::Partition::Constraints.from_hash(pc["constraints"], root: Dir.pwd)
-        end
-        cf = pc["constraints_file"] || pc[:constraints_file]
-        if cf
-          path = File.expand_path(cf.to_s, Dir.pwd)
-          return nil unless File.file?(path)
+        inline = pc["constraints"] || pc[:constraints]
+        file = constraints_path || pc["constraints_file"] || pc[:constraints_file]
+        if constraints_path || (!inline && file)
+          path = File.expand_path(file.to_s)
+          raise Polyrun::Error, "constraints file not found: #{path}" unless File.file?(path)
 
-          h = YAML.safe_load_file(path, permitted_classes: [Symbol], aliases: true)
-          return Polyrun::Partition::Constraints.from_hash(h, root: Dir.pwd)
+          inline = YAML.safe_load_file(path, permitted_classes: [Symbol], aliases: true)
+        elsif !inline
+          return
         end
-        nil
+        raise Polyrun::Error, "expected a constraints mapping in #{path || "partition.constraints"}" unless inline.is_a?(Hash)
+
+        Polyrun::Partition::Constraints.from_hash(inline, root: Dir.pwd)
+      rescue Psych::Exception, ArgumentError, TypeError, SystemCallError
+        raise Polyrun::Error, "invalid constraints in #{path || "partition.constraints"}"
       end
 
       # +default_weight+ should be precomputed when sorting many paths (e.g. +queue init+), matching

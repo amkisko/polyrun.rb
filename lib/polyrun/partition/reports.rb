@@ -54,7 +54,7 @@ module Polyrun
         slow_paths = plan.shard(slow_idx)
         slow_total = totals[slow_idx]
         if slow_total.positive? && slow_paths.any?
-          top = plan.shard_file_weights(slow_idx).first
+          top = plan.shard_file_weights(slow_idx, limit: 1).first
           if top
             _path, w = top
             pct = (w / slow_total) * 100.0
@@ -66,7 +66,7 @@ module Polyrun
         end
 
         plan.total_shards.times do |i|
-          top5 = plan.shard_file_weights(i).first(5)
+          top5 = plan.shard_file_weights(i, limit: 5)
           next if top5.empty?
 
           lines << "  shard #{i} top files:"

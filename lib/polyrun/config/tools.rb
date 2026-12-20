@@ -1,4 +1,6 @@
 require_relative "tool_validation"
+require_relative "property"
+require_relative "faults"
 
 module Polyrun
   class Config
@@ -84,7 +86,9 @@ module Polyrun
       def validate_quality(quality)
         return ["quality must be a mapping"] unless quality.is_a?(Hash)
 
-        errors = ToolValidation.check(quality.except("observe", "measure", "spec_quality"), ToolDefaults::COMMON.slice(*ToolDefaults::EXECUTION, "max_artifact_bytes"), "quality")
+        errors = ToolValidation.check(quality.except("observe", "measure", "spec_quality", "property", "faults"), ToolDefaults::COMMON.slice(*ToolDefaults::EXECUTION, "max_artifact_bytes"), "quality")
+        errors << "invalid quality.faults" if quality.key?("faults") && !Faults.valid?(quality["faults"])
+        errors.concat(Property.errors(quality["property"])) if quality.key?("property")
         %w[observe measure].each do |feature|
           errors.concat(ToolValidation.check(quality[feature], ToolDefaults.for(feature), "quality.#{feature}")) if quality.key?(feature)
         end

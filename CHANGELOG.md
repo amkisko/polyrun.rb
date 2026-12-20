@@ -1,5 +1,36 @@
 # CHANGELOG
 
+## 3.3.0 (2026-12-19)
+
+- Add experimental `polyrun property run` checks for explicit examples and seeded inputs in trusted Ruby files.
+- Replay a case by seed and index without storing inputs. Use `property replay --report` to verify a failure against declared revisions and public fixtures.
+- Save original and reduced failing inputs privately when enabled. Replay them after a fix with `--case` and `--mode regression`.
+- Keep private `.polyrun-case.json` files out of staged project copies.
+- Use `--shrink` to look for smaller inputs that fail the same assertion. Keep the original seed and index for replay.
+- Check command sequences against a model and verify that rejected commands leave the observed state unchanged.
+- Test recovery from scheduled exceptions on disposable fixtures with a separate fault injection setting.
+- Select the active `module_function` export or later singleton definition in `mutate --observed`. Reject ambiguous matches and treat operator names literally.
+- Require direct RSpec mutation checks to run the same nonempty set of examples. Exclude setup and teardown errors from detected mutations.
+- Finish outstanding operations and stop all writers before upgrading a shared file queue. Keep the entire queue directory together, including `done.jsonl`.
+- Recover interrupted claims, acknowledgements and reclaims without counting any occurrence of a repeated path twice.
+- Preserve recorded retry decisions across changes to the retry limit.
+- Stop recovery on conflicting records or incompatible acknowledgements and reclaims interrupted before the upgrade.
+- Wait the full configured interval before reclaiming stale leases and skip leases locked by running commands.
+- Reject acknowledgements and heartbeats for replaced leases.
+- Keep queues separate when directory names contain pattern characters.
+- Reduce repeated reads of retry counters and completed paths across workers on filesystems with distinct change timestamps.
+- Reduce memory allocations when acknowledging individual paths and reclaiming unfinished work.
+- Fail `run-queue` when a batch fails even if every isolated rerun passes. Count primary commands across workers, including the last partial batch.
+- Apply current pin and serial rules to saved assignments. Honor relative pins for example locations under symlinked project roots.
+- Reject missing, unreadable or malformed constraint files.
+- Preserve shard ordering with very small positive `weighted_hrw` weights.
+- Reduce repeated work when planning large suites and sort equal-weight files by path in partition reports.
+- Keep event counts from zero-run timing fragments and distinguish missing timings from measured zero durations.
+- Merge branch counts across workers for each decision and outcome, including separate decisions on the same line.
+- Include RSpec errors outside individual examples in JUnit XML, CSV and Markdown reports.
+- Reject empty input sets, inconsistent results, unmatched patterns and output paths that overwrite an input in `report-junit`.
+- Preserve the previous report if conversion fails.
+
 ## 3.2.2 (2026-12-09)
 
 - Pass database URLs from `polyrun.yml` to single-process `ci-shard-run`, `ci-shard-rspec`, and `ci-shard-sus` jobs when hooks are absent or disabled.

@@ -1,0 +1,3029 @@
+{
+  "started_at": "2026-12-19T21:04:13.571197+00:00",
+  "revision": "85f03750f377fd0b5fe9fff949f862a99cefecc4",
+  "machine": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [arm64-darwin24]",
+  "memory_probe_class": "process_lifetime",
+  "network": "not_in_scope",
+  "primary": "allocated_objects",
+  "headroom": 1.15,
+  "basis": "max, gate on medians",
+  "load": [
+    64,
+    256
+  ],
+  "iterations": [
+    {
+      "started_at": "2026-12-19T21:04:48.255848+00:00",
+      "hypothesis": "Reuse unchanged counter bytes across handoffs and verify the full suffix",
+      "primary": "read_bytes",
+      "ratio": 0.05,
+      "control": [
+        {
+          "claim_us": 1344,
+          "ack_us": 1319,
+          "wall_us": 136184,
+          "cpu_us": 125700,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 26918912,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1289,
+          "ack_us": 1212,
+          "wall_us": 126277,
+          "cpu_us": 113795,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 26689536,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1323,
+          "ack_us": 1231,
+          "wall_us": 127306,
+          "cpu_us": 119128,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 26836992,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1258,
+          "ack_us": 1051,
+          "wall_us": 120912,
+          "cpu_us": 112675,
+          "allocated_objects": 11556,
+          "storage_bytes": 44640,
+          "rss_bytes": 25821184,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1260,
+          "ack_us": 1070,
+          "wall_us": 120307,
+          "cpu_us": 109946,
+          "allocated_objects": 11556,
+          "storage_bytes": 44640,
+          "rss_bytes": 26050560,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1334,
+          "ack_us": 1110,
+          "wall_us": 123545,
+          "cpu_us": 115349,
+          "allocated_objects": 11556,
+          "storage_bytes": 44640,
+          "rss_bytes": 26001408,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "source": "4a6314967f3771ea95f3273cd2ae727a1f6f9ca9d416246c1cefcde8bc152190",
+      "limit": 19664,
+      "failures": [],
+      "finished_at": "2026-12-19T21:04:52.409158+00:00"
+    },
+    {
+      "started_at": "2026-12-19T21:05:29.583543+00:00",
+      "hypothesis": "Encode completions once for both the incremental checksum and fresh log append",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1302,
+          "ack_us": 1113,
+          "wall_us": 120160,
+          "cpu_us": 112317,
+          "allocated_objects": 11556,
+          "storage_bytes": 44640,
+          "rss_bytes": 26591232,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1320,
+          "ack_us": 1163,
+          "wall_us": 122673,
+          "cpu_us": 114826,
+          "allocated_objects": 11556,
+          "storage_bytes": 44640,
+          "rss_bytes": 26116096,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1384,
+          "ack_us": 1127,
+          "wall_us": 119737,
+          "cpu_us": 112412,
+          "allocated_objects": 11556,
+          "storage_bytes": 44640,
+          "rss_bytes": 26509312,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1362,
+          "ack_us": 1157,
+          "wall_us": 122998,
+          "cpu_us": 114953,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 25706496,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1377,
+          "ack_us": 1096,
+          "wall_us": 126648,
+          "cpu_us": 118016,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26099712,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1288,
+          "ack_us": 1083,
+          "wall_us": 123294,
+          "cpu_us": 115495,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26099712,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "source": "2515d4e667360f94923aa69cca0999ebdbded971bf158657591b30c54956f758",
+      "limit": 11544,
+      "failures": [],
+      "finished_at": "2026-12-19T21:05:33.732357+00:00"
+    },
+    {
+      "started_at": "2026-12-19T21:05:33.775084+00:00",
+      "hypothesis": "Normalize verified completion delimiters in place and avoid suffix copies",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1337,
+          "ack_us": 1125,
+          "wall_us": 125452,
+          "cpu_us": 117713,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26165248,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1264,
+          "ack_us": 1112,
+          "wall_us": 122316,
+          "cpu_us": 114889,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26361856,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1306,
+          "ack_us": 1119,
+          "wall_us": 120093,
+          "cpu_us": 112499,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26329088,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1471,
+          "ack_us": 1139,
+          "wall_us": 124427,
+          "cpu_us": 116583,
+          "allocated_objects": 11113,
+          "storage_bytes": 44640,
+          "rss_bytes": 26034176,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1392,
+          "ack_us": 1155,
+          "wall_us": 124792,
+          "cpu_us": 117100,
+          "allocated_objects": 11113,
+          "storage_bytes": 44640,
+          "rss_bytes": 26116096,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1522,
+          "ack_us": 1237,
+          "wall_us": 131806,
+          "cpu_us": 121104,
+          "allocated_objects": 11113,
+          "storage_bytes": 44640,
+          "rss_bytes": 25935872,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "source": "fa5d67954d9217d13e6e2a2716f18ce3320a91c8f78b915b743b6d9181210a9c",
+      "limit": 11103,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T21:05:37.935140+00:00"
+    },
+    {
+      "started_at": "2026-12-19T21:05:37.975874+00:00",
+      "hypothesis": "Parse verified counter snapshots with immutable path strings and no duplicate keys",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 2254,
+          "ack_us": 1473,
+          "wall_us": 153935,
+          "cpu_us": 122491,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26312704,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1438,
+          "ack_us": 1175,
+          "wall_us": 127193,
+          "cpu_us": 118076,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26869760,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1478,
+          "ack_us": 1236,
+          "wall_us": 133760,
+          "cpu_us": 122618,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26574848,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1908,
+          "ack_us": 1315,
+          "wall_us": 135471,
+          "cpu_us": 118805,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26099712,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1385,
+          "ack_us": 1247,
+          "wall_us": 128752,
+          "cpu_us": 119865,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26066944,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1453,
+          "ack_us": 1197,
+          "wall_us": 133175,
+          "cpu_us": 124687,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 25853952,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "source": "b347601fb527e247d9bd4120f369063796dacee3ea49bb8f3ad26888e88579b6",
+      "limit": 11103,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T21:05:42.701598+00:00"
+    },
+    {
+      "started_at": "2026-12-19T21:05:42.743131+00:00",
+      "hypothesis": "Read lease JSON as bytes without text conversion on handoff",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1401,
+          "ack_us": 1226,
+          "wall_us": 132307,
+          "cpu_us": 119772,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26345472,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1460,
+          "ack_us": 1200,
+          "wall_us": 125399,
+          "cpu_us": 112775,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26296320,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 3337,
+          "ack_us": 2085,
+          "wall_us": 186276,
+          "cpu_us": 135651,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26214400,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1296,
+          "ack_us": 1075,
+          "wall_us": 121216,
+          "cpu_us": 112379,
+          "allocated_objects": 11371,
+          "storage_bytes": 44640,
+          "rss_bytes": 25935872,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1455,
+          "ack_us": 1227,
+          "wall_us": 131024,
+          "cpu_us": 118970,
+          "allocated_objects": 11371,
+          "storage_bytes": 44640,
+          "rss_bytes": 25886720,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1380,
+          "ack_us": 1160,
+          "wall_us": 126231,
+          "cpu_us": 116316,
+          "allocated_objects": 11371,
+          "storage_bytes": 44640,
+          "rss_bytes": 25837568,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "source": "5e05cf2a0ce53b16ab5df60a5809afd0ed518ba995c4589c98e56d5bff825fdb",
+      "limit": 11103,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T21:05:47.105440+00:00"
+    },
+    {
+      "started_at": "2026-12-19T21:05:47.143794+00:00",
+      "hypothesis": "Read the mutable queue metadata as binary JSON",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1317,
+          "ack_us": 1135,
+          "wall_us": 124998,
+          "cpu_us": 114285,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26378240,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1359,
+          "ack_us": 1201,
+          "wall_us": 127505,
+          "cpu_us": 118793,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26247168,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1375,
+          "ack_us": 1075,
+          "wall_us": 124036,
+          "cpu_us": 115806,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26361856,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1372,
+          "ack_us": 1131,
+          "wall_us": 125001,
+          "cpu_us": 115849,
+          "allocated_objects": 11371,
+          "storage_bytes": 44640,
+          "rss_bytes": 26165248,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1803,
+          "ack_us": 1409,
+          "wall_us": 144193,
+          "cpu_us": 131573,
+          "allocated_objects": 11371,
+          "storage_bytes": 44640,
+          "rss_bytes": 26181632,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1294,
+          "ack_us": 1113,
+          "wall_us": 123520,
+          "cpu_us": 114413,
+          "allocated_objects": 11371,
+          "storage_bytes": 44640,
+          "rss_bytes": 25919488,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "source": "9b8981a4b8a32dbee0af02be35ccd5547089d0f94f793dcf7f07b0885d8d2a2c",
+      "limit": 11103,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T21:05:51.409887+00:00"
+    },
+    {
+      "started_at": "2026-12-19T21:05:51.445745+00:00",
+      "hypothesis": "Use a binary read for the pending paths decoded with immutable values",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1363,
+          "ack_us": 1167,
+          "wall_us": 121566,
+          "cpu_us": 111009,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26525696,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1333,
+          "ack_us": 1072,
+          "wall_us": 118873,
+          "cpu_us": 109621,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26460160,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1308,
+          "ack_us": 1156,
+          "wall_us": 140133,
+          "cpu_us": 113967,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26230784,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1310,
+          "ack_us": 1090,
+          "wall_us": 120836,
+          "cpu_us": 112012,
+          "allocated_objects": 11243,
+          "storage_bytes": 44640,
+          "rss_bytes": 25870336,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1392,
+          "ack_us": 1090,
+          "wall_us": 121206,
+          "cpu_us": 111848,
+          "allocated_objects": 11243,
+          "storage_bytes": 44640,
+          "rss_bytes": 26050560,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1328,
+          "ack_us": 1140,
+          "wall_us": 117019,
+          "cpu_us": 109421,
+          "allocated_objects": 11243,
+          "storage_bytes": 44640,
+          "rss_bytes": 25755648,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "source": "23a9e311b26bb49d4fd57f3cd7b06eeddc57a947b80fc0cc7ccc6f0f22f8c198",
+      "limit": 11103,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T21:05:55.394962+00:00"
+    },
+    {
+      "started_at": "2026-12-19T21:05:55.432030+00:00",
+      "hypothesis": "Build a line buffer by appending into generated path strings",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1358,
+          "ack_us": 1115,
+          "wall_us": 121461,
+          "cpu_us": 113546,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26263552,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1287,
+          "ack_us": 1135,
+          "wall_us": 122456,
+          "cpu_us": 114967,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26427392,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1377,
+          "ack_us": 1116,
+          "wall_us": 120714,
+          "cpu_us": 111620,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26558464,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1581,
+          "ack_us": 1256,
+          "wall_us": 127477,
+          "cpu_us": 118820,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26017792,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1532,
+          "ack_us": 1305,
+          "wall_us": 130490,
+          "cpu_us": 120630,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 25804800,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1438,
+          "ack_us": 1239,
+          "wall_us": 126364,
+          "cpu_us": 118094,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26116096,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "source": "3e0dede0eeef27f943b60cb78d65da04f39c590f3f833b13dc51024a1870d42a",
+      "limit": 11103,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T21:05:59.543871+00:00"
+    },
+    {
+      "started_at": "2026-12-19T21:05:59.582800+00:00",
+      "hypothesis": "Cache the temporary file suffix once for each writing process",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1315,
+          "ack_us": 1092,
+          "wall_us": 120077,
+          "cpu_us": 112355,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26378240,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1379,
+          "ack_us": 1202,
+          "wall_us": 130557,
+          "cpu_us": 122108,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26345472,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1529,
+          "ack_us": 1299,
+          "wall_us": 139429,
+          "cpu_us": 130088,
+          "allocated_objects": 11115,
+          "storage_bytes": 44640,
+          "rss_bytes": 26411008,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1371,
+          "ack_us": 1129,
+          "wall_us": 130181,
+          "cpu_us": 120531,
+          "allocated_objects": 10671,
+          "storage_bytes": 44640,
+          "rss_bytes": 26050560,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1314,
+          "ack_us": 1056,
+          "wall_us": 123525,
+          "cpu_us": 115852,
+          "allocated_objects": 10671,
+          "storage_bytes": 44640,
+          "rss_bytes": 25804800,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1358,
+          "ack_us": 1135,
+          "wall_us": 119377,
+          "cpu_us": 111916,
+          "allocated_objects": 10671,
+          "storage_bytes": 44640,
+          "rss_bytes": 25968640,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "source": "999386317c979a57474760255bb89ab44b93aba3fa989d62b5f5c0065378cb98",
+      "limit": 11103,
+      "failures": [],
+      "finished_at": "2026-12-19T21:06:03.786955+00:00"
+    },
+    {
+      "started_at": "2026-12-19T21:06:03.826261+00:00",
+      "hypothesis": "Pass one reusable filename pattern to chunk path validation",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1326,
+          "ack_us": 1125,
+          "wall_us": 124156,
+          "cpu_us": 116100,
+          "allocated_objects": 10671,
+          "storage_bytes": 44640,
+          "rss_bytes": 26345472,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1344,
+          "ack_us": 1207,
+          "wall_us": 127028,
+          "cpu_us": 118969,
+          "allocated_objects": 10671,
+          "storage_bytes": 44640,
+          "rss_bytes": 26394624,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1465,
+          "ack_us": 1166,
+          "wall_us": 128566,
+          "cpu_us": 119352,
+          "allocated_objects": 10671,
+          "storage_bytes": 44640,
+          "rss_bytes": 26443776,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1384,
+          "ack_us": 1321,
+          "wall_us": 129556,
+          "cpu_us": 120924,
+          "allocated_objects": 10735,
+          "storage_bytes": 44640,
+          "rss_bytes": 25985024,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 2814,
+          "ack_us": 1745,
+          "wall_us": 155701,
+          "cpu_us": 136786,
+          "allocated_objects": 10735,
+          "storage_bytes": 44640,
+          "rss_bytes": 25837568,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1298,
+          "ack_us": 1171,
+          "wall_us": 125202,
+          "cpu_us": 114473,
+          "allocated_objects": 10735,
+          "storage_bytes": 44640,
+          "rss_bytes": 25952256,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "source": "438b1292569a8505cc9d0e99f0263a8bf47e65b35e4d084d78d647c198f20124",
+      "limit": 10660,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T21:06:08.090547+00:00"
+    },
+    {
+      "started_at": "2026-12-19T21:06:08.130451+00:00",
+      "hypothesis": "Avoid the temporary two-value array for bounded pending batches",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1301,
+          "ack_us": 1109,
+          "wall_us": 114290,
+          "cpu_us": 106390,
+          "allocated_objects": 10671,
+          "storage_bytes": 44640,
+          "rss_bytes": 26607616,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1324,
+          "ack_us": 1107,
+          "wall_us": 123197,
+          "cpu_us": 115233,
+          "allocated_objects": 10671,
+          "storage_bytes": 44640,
+          "rss_bytes": 26394624,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1400,
+          "ack_us": 1223,
+          "wall_us": 129984,
+          "cpu_us": 121959,
+          "allocated_objects": 10671,
+          "storage_bytes": 44640,
+          "rss_bytes": 26263552,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1269,
+          "ack_us": 1096,
+          "wall_us": 118170,
+          "cpu_us": 110052,
+          "allocated_objects": 10671,
+          "storage_bytes": 44640,
+          "rss_bytes": 26001408,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1349,
+          "ack_us": 1318,
+          "wall_us": 126838,
+          "cpu_us": 118496,
+          "allocated_objects": 10671,
+          "storage_bytes": 44640,
+          "rss_bytes": 26198016,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1371,
+          "ack_us": 1184,
+          "wall_us": 126535,
+          "cpu_us": 118549,
+          "allocated_objects": 10671,
+          "storage_bytes": 44640,
+          "rss_bytes": 25722880,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "source": "418b28a4d0afe42f4d5c4fa50217d51215e3671ed5da8dd9bc29447d2e12a823",
+      "limit": 10660,
+      "failures": [
+        "allocated_objects"
+      ],
+      "finished_at": "2026-12-19T21:06:12.279328+00:00"
+    },
+    {
+      "started_at": "2026-12-19T21:06:12.318391+00:00",
+      "hypothesis": "Use a dedicated empty leases payload after the final active lease is acknowledged",
+      "primary": "allocated_objects",
+      "ratio": 0.999,
+      "control": [
+        {
+          "claim_us": 1477,
+          "ack_us": 1338,
+          "wall_us": 135597,
+          "cpu_us": 127158,
+          "allocated_objects": 10671,
+          "storage_bytes": 44640,
+          "rss_bytes": 26329088,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1434,
+          "ack_us": 1188,
+          "wall_us": 128885,
+          "cpu_us": 120614,
+          "allocated_objects": 10671,
+          "storage_bytes": 44640,
+          "rss_bytes": 26279936,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1473,
+          "ack_us": 1467,
+          "wall_us": 133714,
+          "cpu_us": 118836,
+          "allocated_objects": 10671,
+          "storage_bytes": 44640,
+          "rss_bytes": 26558464,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 1375,
+          "ack_us": 1289,
+          "wall_us": 126466,
+          "cpu_us": 118006,
+          "allocated_objects": 10607,
+          "storage_bytes": 44640,
+          "rss_bytes": 25903104,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1396,
+          "ack_us": 1110,
+          "wall_us": 122272,
+          "cpu_us": 114312,
+          "allocated_objects": 10607,
+          "storage_bytes": 44640,
+          "rss_bytes": 26148864,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1458,
+          "ack_us": 1246,
+          "wall_us": 127975,
+          "cpu_us": 119426,
+          "allocated_objects": 10607,
+          "storage_bytes": 44640,
+          "rss_bytes": 26001408,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "source": "523ffbf48b31f03fd33e9e08d02149d3d25baac988083ad52c89d95c3fb47c88",
+      "limit": 10660,
+      "failures": [],
+      "finished_at": "2026-12-19T21:06:16.620947+00:00"
+    },
+    {
+      "started_at": "2026-12-19T21:10:17.604045+00:00",
+      "hypothesis": "Carry the already checked counter file status across a locked append",
+      "primary": "cpu_us",
+      "ratio": 0.99,
+      "control": [
+        {
+          "claim_us": 1448,
+          "ack_us": 1350,
+          "wall_us": 147572,
+          "cpu_us": 138178,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 26214400,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 9473,
+          "ack_us": 4798,
+          "wall_us": 234151,
+          "cpu_us": 140721,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 26296320,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1484,
+          "ack_us": 1308,
+          "wall_us": 150425,
+          "cpu_us": 135125,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 26279936,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 8611,
+          "ack_us": 8518,
+          "wall_us": 277250,
+          "cpu_us": 136669,
+          "allocated_objects": 10544,
+          "storage_bytes": 44640,
+          "rss_bytes": 25755648,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1360,
+          "ack_us": 1204,
+          "wall_us": 142123,
+          "cpu_us": 133496,
+          "allocated_objects": 10544,
+          "storage_bytes": 44640,
+          "rss_bytes": 25722880,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1312,
+          "ack_us": 1145,
+          "wall_us": 127215,
+          "cpu_us": 119727,
+          "allocated_objects": 10544,
+          "storage_bytes": 44640,
+          "rss_bytes": 26361856,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "source": "9fd31c8f375a698948878d4f825b270d5ada7037f59c174fd1764b57703b7973",
+      "limit": 133284,
+      "failures": [
+        "cpu_us"
+      ],
+      "finished_at": "2026-12-19T21:10:23.160271+00:00"
+    },
+    {
+      "started_at": "2026-12-19T21:10:23.201664+00:00",
+      "hypothesis": "Resume the counter checksum when only the completion suffix changed",
+      "primary": "cpu_us",
+      "ratio": 0.99,
+      "control": [
+        {
+          "claim_us": 8249,
+          "ack_us": 8214,
+          "wall_us": 273928,
+          "cpu_us": 130828,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 26460160,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 7816,
+          "ack_us": 9703,
+          "wall_us": 370283,
+          "cpu_us": 144273,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 26345472,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 9164,
+          "ack_us": 8741,
+          "wall_us": 271510,
+          "cpu_us": 149301,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 26230784,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "candidate": [
+        {
+          "claim_us": 8454,
+          "ack_us": 8152,
+          "wall_us": 303794,
+          "cpu_us": 142848,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 25739264,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 8576,
+          "ack_us": 7867,
+          "wall_us": 272023,
+          "cpu_us": 133792,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 25739264,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 11918,
+          "ack_us": 7664,
+          "wall_us": 284042,
+          "cpu_us": 141710,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 25870336,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "source": "6c89af39f65648e6a3ba2a768b5c0584dc5b040f7695b2e7d1e8a7e410bf8ef3",
+      "limit": 133284,
+      "failures": [
+        "claim_us",
+        "ack_us",
+        "wall_us",
+        "cpu_us"
+      ],
+      "finished_at": "2026-12-19T21:10:30.166418+00:00"
+    }
+  ],
+  "source": "d20951583eb29a11b0091f71610bbb1f0628b2611ce86f9734d87b4a8c03909a",
+  "calibration": {
+    "calibration": {
+      "claim_us": 19,
+      "ack_us": 119
+    },
+    "direct": {
+      "claim_us": 1275,
+      "ack_us": 1269,
+      "wall_us": 29882,
+      "cpu_us": 27805,
+      "allocated_objects": 2916,
+      "storage_bytes": 11432,
+      "digest": "d2be70bbb705a25a8c3c86718c34c150ecaa0a1f75e48ed920685f08b9cab8d3"
+    },
+    "rss_bytes": 23166976
+  },
+  "baseline": [
+    {
+      "claim_us": 1392,
+      "ack_us": 1305,
+      "wall_us": 29868,
+      "cpu_us": 27862,
+      "allocated_objects": 2916,
+      "storage_bytes": 11432,
+      "digest": "d2be70bbb705a25a8c3c86718c34c150ecaa0a1f75e48ed920685f08b9cab8d3",
+      "rss_bytes": 23019520,
+      "read_bytes": 24592,
+      "suffix_bytes": 10560,
+      "replacement_bytes": 31963
+    },
+    {
+      "claim_us": 1320,
+      "ack_us": 1189,
+      "wall_us": 29860,
+      "cpu_us": 27553,
+      "allocated_objects": 2916,
+      "storage_bytes": 11432,
+      "digest": "d2be70bbb705a25a8c3c86718c34c150ecaa0a1f75e48ed920685f08b9cab8d3",
+      "rss_bytes": 23347200,
+      "read_bytes": 24592,
+      "suffix_bytes": 10560,
+      "replacement_bytes": 31963
+    },
+    {
+      "claim_us": 1234,
+      "ack_us": 1510,
+      "wall_us": 30118,
+      "cpu_us": 28309,
+      "allocated_objects": 2916,
+      "storage_bytes": 11432,
+      "digest": "d2be70bbb705a25a8c3c86718c34c150ecaa0a1f75e48ed920685f08b9cab8d3",
+      "rss_bytes": 23166976,
+      "read_bytes": 24592,
+      "suffix_bytes": 10560,
+      "replacement_bytes": 31963
+    }
+  ],
+  "stress": [
+    {
+      "claim_us": 1405,
+      "ack_us": 1278,
+      "wall_us": 130109,
+      "cpu_us": 115899,
+      "allocated_objects": 11495,
+      "storage_bytes": 44640,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26804224,
+      "read_bytes": 393280,
+      "suffix_bytes": 177408,
+      "replacement_bytes": 263807
+    },
+    {
+      "claim_us": 1331,
+      "ack_us": 1159,
+      "wall_us": 120359,
+      "cpu_us": 112507,
+      "allocated_objects": 11495,
+      "storage_bytes": 44640,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26148864,
+      "read_bytes": 393280,
+      "suffix_bytes": 177408,
+      "replacement_bytes": 263807
+    },
+    {
+      "claim_us": 1355,
+      "ack_us": 1100,
+      "wall_us": 123469,
+      "cpu_us": 111047,
+      "allocated_objects": 11495,
+      "storage_bytes": 44640,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26296320,
+      "read_bytes": 393280,
+      "suffix_bytes": 177408,
+      "replacement_bytes": 263807
+    },
+    {
+      "claim_us": 1223,
+      "ack_us": 1054,
+      "wall_us": 121852,
+      "cpu_us": 112882,
+      "allocated_objects": 11495,
+      "storage_bytes": 44640,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26394624,
+      "read_bytes": 393280,
+      "suffix_bytes": 177408,
+      "replacement_bytes": 263807
+    },
+    {
+      "claim_us": 1287,
+      "ack_us": 1125,
+      "wall_us": 119510,
+      "cpu_us": 111066,
+      "allocated_objects": 11495,
+      "storage_bytes": 44640,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26411008,
+      "read_bytes": 393280,
+      "suffix_bytes": 177408,
+      "replacement_bytes": 263807
+    }
+  ],
+  "ceilings": {
+    "claim_us": 1616,
+    "ack_us": 1470,
+    "wall_us": 149625,
+    "cpu_us": 133284,
+    "allocated_objects": 10660,
+    "storage_bytes": 51336,
+    "rss_bytes": 30824858
+  },
+  "finished_at": "2026-12-19T21:14:09.358961+00:00",
+  "fold": {
+    "memory_probe_class": "process_lifetime",
+    "baseline": [
+      {
+        "wall_us": 3496,
+        "cpu_us": 3327,
+        "allocated_objects": 3326,
+        "peak_rss_bytes": 26312704,
+        "size": 2048,
+        "width": 128,
+        "suffix_bytes": 201216,
+        "digest": "4b98c6e9d7f1b579e27bf11f2e311feac8db937a369f2974799a0e5f87614873"
+      },
+      {
+        "wall_us": 3461,
+        "cpu_us": 3308,
+        "allocated_objects": 3326,
+        "peak_rss_bytes": 26148864,
+        "size": 2048,
+        "width": 128,
+        "suffix_bytes": 201216,
+        "digest": "4b98c6e9d7f1b579e27bf11f2e311feac8db937a369f2974799a0e5f87614873"
+      },
+      {
+        "wall_us": 3601,
+        "cpu_us": 3147,
+        "allocated_objects": 3326,
+        "peak_rss_bytes": 26247168,
+        "size": 2048,
+        "width": 128,
+        "suffix_bytes": 201216,
+        "digest": "4b98c6e9d7f1b579e27bf11f2e311feac8db937a369f2974799a0e5f87614873"
+      },
+      {
+        "wall_us": 19323,
+        "cpu_us": 16318,
+        "allocated_objects": 3326,
+        "peak_rss_bytes": 55902208,
+        "size": 2048,
+        "width": 2048,
+        "suffix_bytes": 3150336,
+        "digest": "43bf08db6d766af3f192c0ab4d8f0ce680184cd26b3cc006c971fbfb3e998037"
+      },
+      {
+        "wall_us": 18833,
+        "cpu_us": 16643,
+        "allocated_objects": 3326,
+        "peak_rss_bytes": 57982976,
+        "size": 2048,
+        "width": 2048,
+        "suffix_bytes": 3150336,
+        "digest": "43bf08db6d766af3f192c0ab4d8f0ce680184cd26b3cc006c971fbfb3e998037"
+      },
+      {
+        "wall_us": 20393,
+        "cpu_us": 17131,
+        "allocated_objects": 3326,
+        "peak_rss_bytes": 56606720,
+        "size": 2048,
+        "width": 2048,
+        "suffix_bytes": 3150336,
+        "digest": "43bf08db6d766af3f192c0ab4d8f0ce680184cd26b3cc006c971fbfb3e998037"
+      }
+    ],
+    "comparisons": {
+      "unbounded": [
+        {
+          "wall_us": 5482,
+          "cpu_us": 4550,
+          "allocated_objects": 3326,
+          "peak_rss_bytes": 26509312,
+          "size": 2048,
+          "width": 128,
+          "suffix_bytes": 201216,
+          "digest": "4b98c6e9d7f1b579e27bf11f2e311feac8db937a369f2974799a0e5f87614873"
+        },
+        {
+          "wall_us": 5797,
+          "cpu_us": 4442,
+          "allocated_objects": 3326,
+          "peak_rss_bytes": 26722304,
+          "size": 2048,
+          "width": 128,
+          "suffix_bytes": 201216,
+          "digest": "4b98c6e9d7f1b579e27bf11f2e311feac8db937a369f2974799a0e5f87614873"
+        },
+        {
+          "wall_us": 4984,
+          "cpu_us": 4379,
+          "allocated_objects": 3326,
+          "peak_rss_bytes": 26509312,
+          "size": 2048,
+          "width": 128,
+          "suffix_bytes": 201216,
+          "digest": "4b98c6e9d7f1b579e27bf11f2e311feac8db937a369f2974799a0e5f87614873"
+        },
+        {
+          "wall_us": 24185,
+          "cpu_us": 20702,
+          "allocated_objects": 3326,
+          "peak_rss_bytes": 57819136,
+          "size": 2048,
+          "width": 2048,
+          "suffix_bytes": 3150336,
+          "digest": "43bf08db6d766af3f192c0ab4d8f0ce680184cd26b3cc006c971fbfb3e998037"
+        },
+        {
+          "wall_us": 25696,
+          "cpu_us": 21429,
+          "allocated_objects": 3326,
+          "peak_rss_bytes": 57180160,
+          "size": 2048,
+          "width": 2048,
+          "suffix_bytes": 3150336,
+          "digest": "43bf08db6d766af3f192c0ab4d8f0ce680184cd26b3cc006c971fbfb3e998037"
+        },
+        {
+          "wall_us": 27223,
+          "cpu_us": 22508,
+          "allocated_objects": 3326,
+          "peak_rss_bytes": 56573952,
+          "size": 2048,
+          "width": 2048,
+          "suffix_bytes": 3150336,
+          "digest": "43bf08db6d766af3f192c0ab4d8f0ce680184cd26b3cc006c971fbfb3e998037"
+        }
+      ],
+      "inplace": [
+        {
+          "wall_us": 5515,
+          "cpu_us": 4534,
+          "allocated_objects": 3325,
+          "peak_rss_bytes": 26001408,
+          "size": 2048,
+          "width": 128,
+          "suffix_bytes": 201216,
+          "digest": "4b98c6e9d7f1b579e27bf11f2e311feac8db937a369f2974799a0e5f87614873"
+        },
+        {
+          "wall_us": 5061,
+          "cpu_us": 4124,
+          "allocated_objects": 3325,
+          "peak_rss_bytes": 25821184,
+          "size": 2048,
+          "width": 128,
+          "suffix_bytes": 201216,
+          "digest": "4b98c6e9d7f1b579e27bf11f2e311feac8db937a369f2974799a0e5f87614873"
+        },
+        {
+          "wall_us": 6600,
+          "cpu_us": 4665,
+          "allocated_objects": 3325,
+          "peak_rss_bytes": 26378240,
+          "size": 2048,
+          "width": 128,
+          "suffix_bytes": 201216,
+          "digest": "4b98c6e9d7f1b579e27bf11f2e311feac8db937a369f2974799a0e5f87614873"
+        },
+        {
+          "wall_us": 25863,
+          "cpu_us": 20704,
+          "allocated_objects": 3325,
+          "peak_rss_bytes": 48119808,
+          "size": 2048,
+          "width": 2048,
+          "suffix_bytes": 3150336,
+          "digest": "43bf08db6d766af3f192c0ab4d8f0ce680184cd26b3cc006c971fbfb3e998037"
+        },
+        {
+          "wall_us": 26306,
+          "cpu_us": 21368,
+          "allocated_objects": 3325,
+          "peak_rss_bytes": 47693824,
+          "size": 2048,
+          "width": 2048,
+          "suffix_bytes": 3150336,
+          "digest": "43bf08db6d766af3f192c0ab4d8f0ce680184cd26b3cc006c971fbfb3e998037"
+        },
+        {
+          "wall_us": 23714,
+          "cpu_us": 20068,
+          "allocated_objects": 3325,
+          "peak_rss_bytes": 48381952,
+          "size": 2048,
+          "width": 2048,
+          "suffix_bytes": 3150336,
+          "digest": "43bf08db6d766af3f192c0ab4d8f0ce680184cd26b3cc006c971fbfb3e998037"
+        }
+      ],
+      "lines": [
+        {
+          "wall_us": 5274,
+          "cpu_us": 4645,
+          "allocated_objects": 9462,
+          "peak_rss_bytes": 26492928,
+          "size": 2048,
+          "width": 128,
+          "suffix_bytes": 201216,
+          "digest": "4b98c6e9d7f1b579e27bf11f2e311feac8db937a369f2974799a0e5f87614873"
+        },
+        {
+          "wall_us": 5203,
+          "cpu_us": 4678,
+          "allocated_objects": 9462,
+          "peak_rss_bytes": 26394624,
+          "size": 2048,
+          "width": 128,
+          "suffix_bytes": 201216,
+          "digest": "4b98c6e9d7f1b579e27bf11f2e311feac8db937a369f2974799a0e5f87614873"
+        },
+        {
+          "wall_us": 5247,
+          "cpu_us": 4560,
+          "allocated_objects": 9462,
+          "peak_rss_bytes": 26705920,
+          "size": 2048,
+          "width": 128,
+          "suffix_bytes": 201216,
+          "digest": "4b98c6e9d7f1b579e27bf11f2e311feac8db937a369f2974799a0e5f87614873"
+        },
+        {
+          "wall_us": 26082,
+          "cpu_us": 19666,
+          "allocated_objects": 10997,
+          "peak_rss_bytes": 50774016,
+          "size": 2048,
+          "width": 2048,
+          "suffix_bytes": 3150336,
+          "digest": "43bf08db6d766af3f192c0ab4d8f0ce680184cd26b3cc006c971fbfb3e998037"
+        },
+        {
+          "wall_us": 22753,
+          "cpu_us": 19012,
+          "allocated_objects": 10997,
+          "peak_rss_bytes": 49348608,
+          "size": 2048,
+          "width": 2048,
+          "suffix_bytes": 3150336,
+          "digest": "43bf08db6d766af3f192c0ab4d8f0ce680184cd26b3cc006c971fbfb3e998037"
+        },
+        {
+          "wall_us": 23045,
+          "cpu_us": 19202,
+          "allocated_objects": 10997,
+          "peak_rss_bytes": 50315264,
+          "size": 2048,
+          "width": 2048,
+          "suffix_bytes": 3150336,
+          "digest": "43bf08db6d766af3f192c0ab4d8f0ce680184cd26b3cc006c971fbfb3e998037"
+        }
+      ],
+      "buffer": [
+        {
+          "wall_us": 6324,
+          "cpu_us": 4944,
+          "allocated_objects": 3330,
+          "peak_rss_bytes": 25706496,
+          "size": 2048,
+          "width": 128,
+          "suffix_bytes": 201216,
+          "digest": "4b98c6e9d7f1b579e27bf11f2e311feac8db937a369f2974799a0e5f87614873"
+        },
+        {
+          "wall_us": 5219,
+          "cpu_us": 4244,
+          "allocated_objects": 3330,
+          "peak_rss_bytes": 26820608,
+          "size": 2048,
+          "width": 128,
+          "suffix_bytes": 201216,
+          "digest": "4b98c6e9d7f1b579e27bf11f2e311feac8db937a369f2974799a0e5f87614873"
+        },
+        {
+          "wall_us": 4902,
+          "cpu_us": 4310,
+          "allocated_objects": 3330,
+          "peak_rss_bytes": 26083328,
+          "size": 2048,
+          "width": 128,
+          "suffix_bytes": 201216,
+          "digest": "4b98c6e9d7f1b579e27bf11f2e311feac8db937a369f2974799a0e5f87614873"
+        },
+        {
+          "wall_us": 28012,
+          "cpu_us": 21756,
+          "allocated_objects": 3330,
+          "peak_rss_bytes": 50446336,
+          "size": 2048,
+          "width": 2048,
+          "suffix_bytes": 3150336,
+          "digest": "43bf08db6d766af3f192c0ab4d8f0ce680184cd26b3cc006c971fbfb3e998037"
+        },
+        {
+          "wall_us": 24323,
+          "cpu_us": 20373,
+          "allocated_objects": 3330,
+          "peak_rss_bytes": 52002816,
+          "size": 2048,
+          "width": 2048,
+          "suffix_bytes": 3150336,
+          "digest": "43bf08db6d766af3f192c0ab4d8f0ce680184cd26b3cc006c971fbfb3e998037"
+        },
+        {
+          "wall_us": 24737,
+          "cpu_us": 20373,
+          "allocated_objects": 3330,
+          "peak_rss_bytes": 51134464,
+          "size": 2048,
+          "width": 2048,
+          "suffix_bytes": 3150336,
+          "digest": "43bf08db6d766af3f192c0ab4d8f0ce680184cd26b3cc006c971fbfb3e998037"
+        }
+      ]
+    },
+    "gate": {
+      "size": 2048,
+      "width": 2048,
+      "digest": "43bf08db6d766af3f192c0ab4d8f0ce680184cd26b3cc006c971fbfb3e998037",
+      "peak_rss_bytes": 55639245
+    },
+    "initial_gate": {
+      "control": [
+        56541184,
+        55640064,
+        57147392
+      ],
+      "after": [
+        47202304,
+        48562176,
+        47742976
+      ]
+    },
+    "final_gate": {
+      "samples": [
+        46612480,
+        45875200,
+        45645824
+      ],
+      "limit": 55639245
+    }
+  },
+  "production": "25851da72d2ed08256d8e26ddac1108a880e74fdf871b4e8301d11d2794b40b4",
+  "paired": [
+    {
+      "before": [
+        {
+          "claim_us": 1446,
+          "ack_us": 1236,
+          "wall_us": 141592,
+          "cpu_us": 133167,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 26755072,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1578,
+          "ack_us": 1352,
+          "wall_us": 149589,
+          "cpu_us": 134556,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 26656768,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1541,
+          "ack_us": 1444,
+          "wall_us": 146392,
+          "cpu_us": 135499,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 26787840,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 2713,
+          "ack_us": 2074,
+          "wall_us": 191012,
+          "cpu_us": 166184,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 26722304,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1584,
+          "ack_us": 1382,
+          "wall_us": 145934,
+          "cpu_us": 137139,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 26836992,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1380,
+          "ack_us": 1211,
+          "wall_us": 134812,
+          "cpu_us": 125728,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 26902528,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 11789,
+          "ack_us": 5701,
+          "wall_us": 287574,
+          "cpu_us": 151719,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 27017216,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "after": [
+        {
+          "claim_us": 1474,
+          "ack_us": 1315,
+          "wall_us": 139430,
+          "cpu_us": 130939,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 25772032,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1608,
+          "ack_us": 1306,
+          "wall_us": 150742,
+          "cpu_us": 138915,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 25952256,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1659,
+          "ack_us": 1365,
+          "wall_us": 159798,
+          "cpu_us": 148708,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 25772032,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 3004,
+          "ack_us": 2826,
+          "wall_us": 185070,
+          "cpu_us": 158851,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 26001408,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1599,
+          "ack_us": 1397,
+          "wall_us": 155043,
+          "cpu_us": 145344,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 26001408,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1893,
+          "ack_us": 1638,
+          "wall_us": 163498,
+          "cpu_us": 151620,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 25935872,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 9649,
+          "ack_us": 9393,
+          "wall_us": 339563,
+          "cpu_us": 165744,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 26050560,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ]
+    },
+    {
+      "before": [
+        {
+          "claim_us": 1325,
+          "ack_us": 1176,
+          "wall_us": 128543,
+          "cpu_us": 120851,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 26918912,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1366,
+          "ack_us": 1155,
+          "wall_us": 123657,
+          "cpu_us": 115633,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 26984448,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1410,
+          "ack_us": 1195,
+          "wall_us": 121127,
+          "cpu_us": 112836,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 26722304,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1311,
+          "ack_us": 1135,
+          "wall_us": 121496,
+          "cpu_us": 114325,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 27148288,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1346,
+          "ack_us": 1157,
+          "wall_us": 135873,
+          "cpu_us": 119177,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 26755072,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1339,
+          "ack_us": 1178,
+          "wall_us": 136160,
+          "cpu_us": 119975,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 27066368,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1524,
+          "ack_us": 1304,
+          "wall_us": 139559,
+          "cpu_us": 129847,
+          "allocated_objects": 11495,
+          "storage_bytes": 44640,
+          "rss_bytes": 26853376,
+          "read_bytes": 393280,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ],
+      "after": [
+        {
+          "claim_us": 1317,
+          "ack_us": 1133,
+          "wall_us": 121429,
+          "cpu_us": 113010,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 26034176,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1279,
+          "ack_us": 1137,
+          "wall_us": 124772,
+          "cpu_us": 116350,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 26329088,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1313,
+          "ack_us": 1147,
+          "wall_us": 126354,
+          "cpu_us": 118192,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 25739264,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1343,
+          "ack_us": 1132,
+          "wall_us": 119708,
+          "cpu_us": 112439,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 25853952,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1394,
+          "ack_us": 1292,
+          "wall_us": 148069,
+          "cpu_us": 121963,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 25837568,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1324,
+          "ack_us": 1142,
+          "wall_us": 122897,
+          "cpu_us": 115019,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 25903104,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        },
+        {
+          "claim_us": 1281,
+          "ack_us": 1076,
+          "wall_us": 125700,
+          "cpu_us": 117351,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "rss_bytes": 26099712,
+          "read_bytes": 18435,
+          "suffix_bytes": 177408,
+          "replacement_bytes": 263807
+        }
+      ]
+    }
+  ],
+  "matrix": [
+    {
+      "mode": "writes",
+      "size": 256,
+      "batch": 16,
+      "workers": 2,
+      "counter_bytes": [
+        18435,
+        18435,
+        18435
+      ],
+      "limit": 18435,
+      "suffix_bytes": 42240
+    },
+    {
+      "mode": "processes",
+      "size": 256,
+      "batch": 16,
+      "workers": 2,
+      "counter_bytes": [
+        18435,
+        18435,
+        18435
+      ],
+      "limit": 18435,
+      "suffix_bytes": 42240
+    },
+    {
+      "mode": "writes",
+      "size": 512,
+      "batch": 16,
+      "workers": 2,
+      "counter_bytes": [
+        36867,
+        36867,
+        36867
+      ],
+      "limit": 36867,
+      "suffix_bytes": 174592
+    },
+    {
+      "mode": "processes",
+      "size": 512,
+      "batch": 16,
+      "workers": 2,
+      "counter_bytes": [
+        36867,
+        36867,
+        36867
+      ],
+      "limit": 36867,
+      "suffix_bytes": 174592
+    },
+    {
+      "mode": "writes",
+      "size": 1024,
+      "batch": 16,
+      "workers": 2,
+      "counter_bytes": [
+        73731,
+        73731,
+        73731
+      ],
+      "limit": 73731,
+      "suffix_bytes": 709632
+    },
+    {
+      "mode": "processes",
+      "size": 1024,
+      "batch": 16,
+      "workers": 2,
+      "counter_bytes": [
+        73731,
+        73731,
+        73731
+      ],
+      "limit": 73731,
+      "suffix_bytes": 709632
+    },
+    {
+      "mode": "writes",
+      "size": 256,
+      "batch": 16,
+      "workers": 4,
+      "counter_bytes": [
+        30725,
+        30725,
+        30725
+      ],
+      "limit": 30725,
+      "suffix_bytes": 42240
+    },
+    {
+      "mode": "processes",
+      "size": 256,
+      "batch": 16,
+      "workers": 4,
+      "counter_bytes": [
+        30725,
+        30725,
+        30725
+      ],
+      "limit": 30725,
+      "suffix_bytes": 42240
+    },
+    {
+      "mode": "writes",
+      "size": 512,
+      "batch": 16,
+      "workers": 4,
+      "counter_bytes": [
+        61445,
+        61445,
+        61445
+      ],
+      "limit": 61445,
+      "suffix_bytes": 174592
+    },
+    {
+      "mode": "processes",
+      "size": 512,
+      "batch": 16,
+      "workers": 4,
+      "counter_bytes": [
+        61445,
+        61445,
+        61445
+      ],
+      "limit": 61445,
+      "suffix_bytes": 174592
+    },
+    {
+      "mode": "writes",
+      "size": 1024,
+      "batch": 16,
+      "workers": 4,
+      "counter_bytes": [
+        122885,
+        122885,
+        122885
+      ],
+      "limit": 122885,
+      "suffix_bytes": 709632
+    },
+    {
+      "mode": "processes",
+      "size": 1024,
+      "batch": 16,
+      "workers": 4,
+      "counter_bytes": [
+        122885,
+        122885,
+        122885
+      ],
+      "limit": 122885,
+      "suffix_bytes": 709632
+    },
+    {
+      "mode": "writes",
+      "size": 256,
+      "batch": 16,
+      "workers": 8,
+      "counter_bytes": [
+        55305,
+        55305,
+        55305
+      ],
+      "limit": 55305,
+      "suffix_bytes": 42240
+    },
+    {
+      "mode": "processes",
+      "size": 256,
+      "batch": 16,
+      "workers": 8,
+      "counter_bytes": [
+        55305,
+        55305,
+        55305
+      ],
+      "limit": 55305,
+      "suffix_bytes": 42240
+    },
+    {
+      "mode": "writes",
+      "size": 512,
+      "batch": 16,
+      "workers": 8,
+      "counter_bytes": [
+        110601,
+        110601,
+        110601
+      ],
+      "limit": 110601,
+      "suffix_bytes": 174592
+    },
+    {
+      "mode": "processes",
+      "size": 512,
+      "batch": 16,
+      "workers": 8,
+      "counter_bytes": [
+        110601,
+        110601,
+        110601
+      ],
+      "limit": 110601,
+      "suffix_bytes": 174592
+    },
+    {
+      "mode": "writes",
+      "size": 1024,
+      "batch": 16,
+      "workers": 8,
+      "counter_bytes": [
+        221193,
+        221193,
+        221193
+      ],
+      "limit": 221193,
+      "suffix_bytes": 709632
+    },
+    {
+      "mode": "processes",
+      "size": 1024,
+      "batch": 16,
+      "workers": 8,
+      "counter_bytes": [
+        221193,
+        221193,
+        221193
+      ],
+      "limit": 221193,
+      "suffix_bytes": 709632
+    }
+  ],
+  "digest_scope": "lib/polyrun/queue",
+  "first_integration": {
+    "integrated": [
+      {
+        "claim_us": 2437,
+        "ack_us": 2170,
+        "wall_us": 191267,
+        "cpu_us": 156097,
+        "allocated_objects": 10605,
+        "storage_bytes": 44640,
+        "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+        "rss_bytes": 25968640,
+        "read_bytes": 18435,
+        "suffix_bytes": 177408,
+        "replacement_bytes": 263807
+      },
+      {
+        "claim_us": 8613,
+        "ack_us": 5737,
+        "wall_us": 265069,
+        "cpu_us": 153224,
+        "allocated_objects": 10605,
+        "storage_bytes": 44640,
+        "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+        "rss_bytes": 26083328,
+        "read_bytes": 18435,
+        "suffix_bytes": 177408,
+        "replacement_bytes": 263807
+      },
+      {
+        "claim_us": 14076,
+        "ack_us": 9435,
+        "wall_us": 434167,
+        "cpu_us": 151639,
+        "allocated_objects": 10605,
+        "storage_bytes": 44640,
+        "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+        "rss_bytes": 25837568,
+        "read_bytes": 18435,
+        "suffix_bytes": 177408,
+        "replacement_bytes": 263807
+      },
+      {
+        "claim_us": 1547,
+        "ack_us": 1247,
+        "wall_us": 144800,
+        "cpu_us": 135437,
+        "allocated_objects": 10605,
+        "storage_bytes": 44640,
+        "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+        "rss_bytes": 25985024,
+        "read_bytes": 18435,
+        "suffix_bytes": 177408,
+        "replacement_bytes": 263807
+      },
+      {
+        "claim_us": 1516,
+        "ack_us": 1302,
+        "wall_us": 147320,
+        "cpu_us": 137285,
+        "allocated_objects": 10605,
+        "storage_bytes": 44640,
+        "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+        "rss_bytes": 25985024,
+        "read_bytes": 18435,
+        "suffix_bytes": 177408,
+        "replacement_bytes": 263807
+      }
+    ],
+    "failures": [
+      "claim_us",
+      "ack_us",
+      "wall_us",
+      "cpu_us"
+    ]
+  },
+  "io_ceilings": {
+    "read_bytes": 19664,
+    "suffix_bytes": 204019,
+    "replacement_bytes": 303378
+  },
+  "gate": {
+    "size": 256,
+    "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+    "allocated_objects": 10660
+  },
+  "gate_basis": "Provisional resource limits from calibration and trials. Preserve failed integrations.",
+  "resource_checks": {
+    "drain-resources": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1269,
+          "ack_us": 1064,
+          "wall_us": 118131,
+          "cpu_us": 109351,
+          "allocated_objects": 10602,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1350,
+          "ack_us": 1069,
+          "wall_us": 118222,
+          "cpu_us": 110404,
+          "allocated_objects": 10602,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25542656
+        },
+        {
+          "claim_us": 1360,
+          "ack_us": 1078,
+          "wall_us": 121993,
+          "cpu_us": 113078,
+          "allocated_objects": 10602,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25722880
+        },
+        {
+          "claim_us": 1339,
+          "ack_us": 1204,
+          "wall_us": 124807,
+          "cpu_us": 114475,
+          "allocated_objects": 10602,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25444352
+        }
+      ],
+      "medians": {
+        "claim_us": 1350,
+        "ack_us": 1078,
+        "wall_us": 121993,
+        "cpu_us": 113078,
+        "allocated_objects": 10602,
+        "storage_bytes": 44000,
+        "rss_bytes": 25542656
+      },
+      "failures": []
+    },
+    "backlog-resources": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1415,
+          "ack_us": 1081,
+          "wall_us": 47177,
+          "cpu_us": 42536,
+          "allocated_objects": 3892,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1366,
+          "ack_us": 1086,
+          "wall_us": 46750,
+          "cpu_us": 43230,
+          "allocated_objects": 3892,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 26050560
+        },
+        {
+          "claim_us": 1301,
+          "ack_us": 1004,
+          "wall_us": 50577,
+          "cpu_us": 43805,
+          "allocated_objects": 3892,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 26427392
+        },
+        {
+          "claim_us": 1410,
+          "ack_us": 1091,
+          "wall_us": 46207,
+          "cpu_us": 42672,
+          "allocated_objects": 3892,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f",
+          "rss_bytes": 26132480
+        }
+      ],
+      "medians": {
+        "claim_us": 1366,
+        "ack_us": 1086,
+        "wall_us": 46750,
+        "cpu_us": 43230,
+        "allocated_objects": 3892,
+        "storage_bytes": 191613,
+        "rss_bytes": 26132480
+      },
+      "failures": []
+    },
+    "retries-resources": {
+      "calibration": {
+        "calibration": {
+          "fresh_ack_us": 19,
+          "retry_ack_us": 119
+        },
+        "direct": {
+          "fresh_ack_us": 1001,
+          "retry_ack_us": 1186,
+          "wall_us": 47621,
+          "cpu_us": 44568,
+          "allocated_objects": 3941,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c"
+        }
+      },
+      "samples": [
+        {
+          "fresh_ack_us": 1042,
+          "retry_ack_us": 1136,
+          "wall_us": 48786,
+          "cpu_us": 45642,
+          "allocated_objects": 3941,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 31309824
+        },
+        {
+          "fresh_ack_us": 992,
+          "retry_ack_us": 1071,
+          "wall_us": 47248,
+          "cpu_us": 44110,
+          "allocated_objects": 3941,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 31588352
+        },
+        {
+          "fresh_ack_us": 997,
+          "retry_ack_us": 1166,
+          "wall_us": 48467,
+          "cpu_us": 45360,
+          "allocated_objects": 3941,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c",
+          "rss_bytes": 30867456
+        }
+      ],
+      "medians": {
+        "fresh_ack_us": 997,
+        "retry_ack_us": 1136,
+        "wall_us": 48467,
+        "cpu_us": 45360,
+        "allocated_objects": 3941,
+        "storage_bytes": 609714,
+        "rss_bytes": 31309824
+      },
+      "failures": []
+    },
+    "leases-resources": {
+      "calibration": {
+        "calibration": {
+          "status_us": 19,
+          "reclaim_us": 119,
+          "claim_us": 219
+        },
+        "direct": {
+          "status_us": 3509,
+          "reclaim_us": 9086,
+          "claim_us": 1949,
+          "wall_us": 44935,
+          "cpu_us": 42980,
+          "allocated_objects": 123932,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+        }
+      },
+      "samples": [
+        {
+          "status_us": 3517,
+          "reclaim_us": 8879,
+          "claim_us": 1678,
+          "wall_us": 44322,
+          "cpu_us": 42198,
+          "allocated_objects": 123932,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 35127296
+        },
+        {
+          "status_us": 3535,
+          "reclaim_us": 8939,
+          "claim_us": 1759,
+          "wall_us": 44412,
+          "cpu_us": 42901,
+          "allocated_objects": 123932,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 33193984
+        },
+        {
+          "status_us": 3325,
+          "reclaim_us": 8754,
+          "claim_us": 1558,
+          "wall_us": 43297,
+          "cpu_us": 41764,
+          "allocated_objects": 123932,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383",
+          "rss_bytes": 33882112
+        }
+      ],
+      "medians": {
+        "status_us": 3517,
+        "reclaim_us": 8879,
+        "claim_us": 1678,
+        "wall_us": 44322,
+        "cpu_us": 42198,
+        "allocated_objects": 123932,
+        "storage_bytes": 1679768,
+        "rss_bytes": 33882112
+      },
+      "failures": []
+    },
+    "handoffs-resources": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1261,
+          "ack_us": 1080,
+          "wall_us": 119265,
+          "cpu_us": 111598,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1537,
+          "ack_us": 1254,
+          "wall_us": 129714,
+          "cpu_us": 121136,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25788416
+        },
+        {
+          "claim_us": 1357,
+          "ack_us": 1088,
+          "wall_us": 120597,
+          "cpu_us": 110612,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25903104
+        },
+        {
+          "claim_us": 1298,
+          "ack_us": 1134,
+          "wall_us": 127827,
+          "cpu_us": 114740,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+          "rss_bytes": 25739264
+        }
+      ],
+      "medians": {
+        "claim_us": 1357,
+        "ack_us": 1134,
+        "wall_us": 127827,
+        "cpu_us": 114740,
+        "allocated_objects": 10605,
+        "storage_bytes": 44640,
+        "rss_bytes": 25788416
+      },
+      "failures": []
+    }
+  },
+  "allocation_checks": {
+    "handoffs-gate": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 3378,
+          "ack_us": 4667,
+          "wall_us": 293246,
+          "cpu_us": 198896,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 3584,
+          "ack_us": 2818,
+          "wall_us": 276153,
+          "cpu_us": 197406,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 4078,
+          "ack_us": 2944,
+          "wall_us": 286335,
+          "cpu_us": 202321,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 5608,
+          "ack_us": 6123,
+          "wall_us": 319460,
+          "cpu_us": 198377,
+          "allocated_objects": 10605,
+          "storage_bytes": 44640,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      ],
+      "medians": {
+        "allocated_objects": 10605
+      },
+      "failures": []
+    },
+    "memory-gate": {
+      "samples": [
+        46612480,
+        45875200,
+        45645824
+      ],
+      "limit": 55639245
+    },
+    "retries-gate": {
+      "calibration": {
+        "calibration": {
+          "fresh_ack_us": 19,
+          "retry_ack_us": 119
+        },
+        "direct": {
+          "fresh_ack_us": 1237,
+          "retry_ack_us": 1411,
+          "wall_us": 57042,
+          "cpu_us": 53286,
+          "allocated_objects": 3941,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c"
+        }
+      },
+      "samples": [
+        {
+          "fresh_ack_us": 1049,
+          "retry_ack_us": 1151,
+          "wall_us": 48188,
+          "cpu_us": 44795,
+          "allocated_objects": 3941,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c"
+        },
+        {
+          "fresh_ack_us": 1078,
+          "retry_ack_us": 1332,
+          "wall_us": 48634,
+          "cpu_us": 44861,
+          "allocated_objects": 3941,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c"
+        },
+        {
+          "fresh_ack_us": 1039,
+          "retry_ack_us": 1110,
+          "wall_us": 48506,
+          "cpu_us": 45178,
+          "allocated_objects": 3941,
+          "storage_bytes": 609714,
+          "digest": "076be9b2e54d6860b2b51aad873085ea5ff347e7c610803919ac78c9dd596e0c"
+        }
+      ],
+      "medians": {
+        "allocated_objects": 3941
+      },
+      "failures": []
+    },
+    "leases-gate": {
+      "calibration": {
+        "calibration": {
+          "status_us": 19,
+          "reclaim_us": 119,
+          "claim_us": 219
+        },
+        "direct": {
+          "status_us": 3656,
+          "reclaim_us": 199624,
+          "claim_us": 1940,
+          "wall_us": 236303,
+          "cpu_us": 47538,
+          "allocated_objects": 123932,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+        }
+      },
+      "samples": [
+        {
+          "status_us": 3433,
+          "reclaim_us": 9136,
+          "claim_us": 1966,
+          "wall_us": 46568,
+          "cpu_us": 45434,
+          "allocated_objects": 123932,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+        },
+        {
+          "status_us": 3600,
+          "reclaim_us": 9034,
+          "claim_us": 1917,
+          "wall_us": 46617,
+          "cpu_us": 45442,
+          "allocated_objects": 123932,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+        },
+        {
+          "status_us": 3440,
+          "reclaim_us": 9054,
+          "claim_us": 1843,
+          "wall_us": 45173,
+          "cpu_us": 44276,
+          "allocated_objects": 123932,
+          "storage_bytes": 1679768,
+          "digest": "0e86579ecc143e2a4431165bcb9ab82acffe722ebac0df8ff1539ee4f9726383"
+        }
+      ],
+      "medians": {
+        "allocated_objects": 123932
+      },
+      "failures": []
+    },
+    "drain-gate": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1667,
+          "ack_us": 1480,
+          "wall_us": 327870,
+          "cpu_us": 134871,
+          "allocated_objects": 10602,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1430,
+          "ack_us": 1165,
+          "wall_us": 140343,
+          "cpu_us": 131640,
+          "allocated_objects": 10602,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 1407,
+          "ack_us": 1114,
+          "wall_us": 135968,
+          "cpu_us": 127971,
+          "allocated_objects": 10602,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        },
+        {
+          "claim_us": 1427,
+          "ack_us": 1256,
+          "wall_us": 141798,
+          "cpu_us": 129451,
+          "allocated_objects": 10602,
+          "storage_bytes": 44000,
+          "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307"
+        }
+      ],
+      "medians": {
+        "allocated_objects": 10602
+      },
+      "failures": []
+    },
+    "backlog-gate": {
+      "calibration": {
+        "calibration": {
+          "claim_us": 19,
+          "ack_us": 119
+        },
+        "direct": {
+          "claim_us": 1405,
+          "ack_us": 1117,
+          "wall_us": 48877,
+          "cpu_us": 45340,
+          "allocated_objects": 3892,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        }
+      },
+      "samples": [
+        {
+          "claim_us": 1354,
+          "ack_us": 1073,
+          "wall_us": 47921,
+          "cpu_us": 44811,
+          "allocated_objects": 3892,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        },
+        {
+          "claim_us": 1355,
+          "ack_us": 1130,
+          "wall_us": 47843,
+          "cpu_us": 43020,
+          "allocated_objects": 3892,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        },
+        {
+          "claim_us": 1386,
+          "ack_us": 1350,
+          "wall_us": 49544,
+          "cpu_us": 44471,
+          "allocated_objects": 3892,
+          "storage_bytes": 191613,
+          "digest": "6be1c02f1287c7e45003a493013d8ae30b96cd9e54fa642cdb94d178b8cfaa6f"
+        }
+      ],
+      "medians": {
+        "allocated_objects": 3892
+      },
+      "failures": []
+    }
+  },
+  "integrated": [
+    {
+      "claim_us": 1374,
+      "ack_us": 1168,
+      "wall_us": 123559,
+      "cpu_us": 115034,
+      "allocated_objects": 10605,
+      "storage_bytes": 44640,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 25886720,
+      "read_bytes": 18435,
+      "suffix_bytes": 177408,
+      "replacement_bytes": 263807
+    },
+    {
+      "claim_us": 1366,
+      "ack_us": 1179,
+      "wall_us": 122648,
+      "cpu_us": 113320,
+      "allocated_objects": 10605,
+      "storage_bytes": 44640,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26001408,
+      "read_bytes": 18435,
+      "suffix_bytes": 177408,
+      "replacement_bytes": 263807
+    },
+    {
+      "claim_us": 1554,
+      "ack_us": 1609,
+      "wall_us": 141098,
+      "cpu_us": 120026,
+      "allocated_objects": 10605,
+      "storage_bytes": 44640,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26050560,
+      "read_bytes": 18435,
+      "suffix_bytes": 177408,
+      "replacement_bytes": 263807
+    },
+    {
+      "claim_us": 1370,
+      "ack_us": 1596,
+      "wall_us": 138330,
+      "cpu_us": 119804,
+      "allocated_objects": 10605,
+      "storage_bytes": 44640,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26116096,
+      "read_bytes": 18435,
+      "suffix_bytes": 177408,
+      "replacement_bytes": 263807
+    },
+    {
+      "claim_us": 1308,
+      "ack_us": 1080,
+      "wall_us": 125756,
+      "cpu_us": 116408,
+      "allocated_objects": 10605,
+      "storage_bytes": 44640,
+      "digest": "56693f5327d5c33a68a79ccddd6a6bb1b57162dfc7b947a8314ba93d911e3307",
+      "rss_bytes": 26017792,
+      "read_bytes": 18435,
+      "suffix_bytes": 177408,
+      "replacement_bytes": 263807
+    }
+  ],
+  "failures": []
+}

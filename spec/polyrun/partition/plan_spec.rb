@@ -2,6 +2,45 @@
 require "spec_helper"
 
 RSpec.describe Polyrun::Partition::Plan do
+  it "applies current pins and serial rules even to balanced saved assignments" do
+    plan = described_class.new(
+      items: %w[b a c d], total_shards: 2, strategy: "stable_cost_binpack",
+      costs: %w[a b c d].to_h { |path| [path, 1] },
+      constraints: {pin: {"a" => 0}, serial_glob: ["b"], serial_shard: 1},
+      stable_assignment: {"a" => 1, "b" => 0, "c" => 1, "d" => 0}
+    )
+    expect(plan.shard(0)).to contain_exactly("a", "d")
+    expect(plan.shard(1)).to contain_exactly("b", "c")
+    expect(plan.ordered_items).to eq(%w[a b c d])
+  end
+
+  it "rejects a pin outside the current layout even with a saved assignment" do
+    plan = described_class.new(
+      items: ["a"], total_shards: 1, strategy: "stable_cost_binpack", costs: {"a" => 1},
+      constraints: {pin: {"a" => 1}}, stable_assignment: {"a" => 0}
+    )
+    expect { plan.manifest(0) }.to raise_error(Polyrun::Error, /out of range/)
+  end
+
+  it "honors relative file pins for normalized example locators under a symlink root" do
+    Dir.mktmpdir do |dir|
+      root = File.join(dir, "link")
+      File.symlink(dir, root)
+      plan = described_class.new(
+        items: ["a.rb:10"], total_shards: 2, strategy: "cost_binpack", root: root,
+        costs: {"a.rb:10" => 1}, timing_granularity: :example,
+        constraints: {pin: {"a.rb" => 1}, serial_glob: ["**/*.rb"]}
+      )
+      expect(plan.shard(1)).to eq(["#{File.realpath(dir)}/a.rb:10"])
+    end
+  end
+
+  it "orders equal file weights by path in reports regardless of assignment order" do
+    plan = described_class.new(items: %w[z a], total_shards: 1, strategy: "preserve_order_round_robin")
+    expect(plan.shard_file_weights(0)).to eq([["a", 0.0], ["z", 0.0]])
+    expect(plan.shard_file_weights(0, limit: 1)).to eq([["a", 0.0]])
+  end
+
   it "round-robin assigns stable sorted order" do
     plan = described_class.new(items: %w[c a b], total_shards: 2, strategy: "round_robin")
     expect(plan.shard(0)).to eq(%w[a c])

@@ -3,7 +3,7 @@ require "optparse"
 require "shellwords"
 
 require_relative "../queue/duration"
-require_relative "../queue/worker_loop"
+require_relative "../queue/worker_pool"
 
 module Polyrun
   class CLI
@@ -51,6 +51,10 @@ module Polyrun
           Polyrun::Log.warn "polyrun run-queue: --batch must be >= 1"
           return 2
         end
+        unless %w[exit requeue].include?(on_failure)
+          Polyrun::Log.warn "polyrun run-queue: --on-failure must be exit or requeue"
+          return 2
+        end
         paths_file ||= pc["paths_file"] || pc[:paths_file]
         unless paths_file
           Polyrun::Log.warn "polyrun run-queue: need --paths-file or partition.paths_file"
@@ -73,54 +77,21 @@ module Polyrun
         Polyrun::Log.warn "polyrun run-queue: #{ordered.size} path(s), #{workers} worker(s), batch=#{batch}" if @verbose
 
         run_t0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-        pids = run_queue_spawn_workers(store: store, workers: workers, batch: batch, cmd: cmd, on_failure: on_failure)
-        results = run_queue_wait_workers(pids, store: store, on_failure: on_failure)
+        results = Polyrun::Queue::WorkerPool.new(store).run(workers: workers, batch: batch, cmd: cmd, on_failure: on_failure)
         wall = Process.clock_gettime(Process::CLOCK_MONOTONIC) - run_t0
 
-        stat = store.status(detailed: true)
+        stat = store.status
         Polyrun::Log.warn format(
           "polyrun run-queue: done pending=%d done=%d leases=%d wall=%.1fs batches_ok=%d batches_fail=%d",
           stat["pending"], stat["done"], stat["leases"], wall, results[:ok], results[:fail]
         )
 
-        results[:fail].positive? ? 1 : 0
+        queue_completed?(results, stat, ordered.size) ? 0 : 1
       end
       # rubocop:enable Metrics/AbcSize
 
-      def run_queue_spawn_workers(store:, workers:, batch:, cmd:, on_failure:)
-        pids = []
-        workers.times do |i|
-          wid = "worker-#{i}"
-          pid = Process.fork do
-            result = Polyrun::Queue::WorkerLoop.run(
-              store: store, worker_id: wid, batch: batch, cmd: cmd, on_failure: on_failure
-            )
-            # exit! skips parent at_exit hooks (Coverage finish, RSpec autorun) loaded in this process.
-            exit! result[:exit_code]
-          end
-          pids << {pid: pid, worker_id: wid}
-        end
-        pids
-      end
-
-      def run_queue_wait_workers(pids, store:, on_failure:)
-        ok = 0
-        fail = 0
-        pid_to_worker = pids.each_with_object({}) { |entry, h| h[entry[:pid]] = entry[:worker_id] }
-        while pid_to_worker.any?
-          pid, st = Process.wait2(-1)
-          worker_id = pid_to_worker.delete(pid)
-          next unless worker_id
-
-          if st.success?
-            ok += 1
-          else
-            fail += 1
-            reclaimed = store.reclaim!(worker_id: worker_id)
-            Polyrun::Log.warn "polyrun run-queue: reclaimed #{reclaimed} path(s) from #{worker_id}" if reclaimed.positive?
-          end
-        end
-        {ok: ok, fail: fail}
+      def queue_completed?(results, stat, expected)
+        results[:success] && stat["pending"].zero? && stat["leases"].zero? && stat["done"] == expected
       end
     end
   end

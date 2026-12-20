@@ -30,6 +30,7 @@ module Polyrun
         COUNTERS.each do |key|
           stats[key] = Options.integer(entry.fetch(key, (key == "runs") ? 1 : 0), key, 0)
         end
+        SECONDS.each { |key| stats[key] = 0.0 } if stats["runs"].zero?
         stats
       end
 
@@ -61,11 +62,17 @@ module Polyrun
       def combine(left, right)
         combined = {}
         COUNTERS.each { |key| combined[key] = left[key] + right[key] }
+        return right.merge(combined) if left["runs"].zero?
+        return left.merge(combined) if right["runs"].zero?
+
         %w[last_seconds max p95].each { |key| combined[key] = [left[key], right[key]].max }
         combined["min"] = [left["min"], right["min"]].min
-        runs = combined["runs"]
-        combined["mean"] = (runs == 0) ? 0.0 : left["mean"] * (left["runs"].to_f / runs) + right["mean"] * (right["runs"].to_f / runs)
+        combined["mean"] = weighted_mean(left, right, combined["runs"])
         combined
+      end
+
+      def weighted_mean(left, right, runs)
+        left["mean"] * (left["runs"].to_f / runs) + right["mean"] * (right["runs"].to_f / runs)
       end
 
       def report(data, limit, format_name)

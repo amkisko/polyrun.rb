@@ -46,7 +46,8 @@ RSpec.describe "Performance profiling", :benchmark do
         File.write(path, "def prof_peek_#{index}\n#{body}\nend\n")
       end
 
-      Coverage.start(lines: true)
+      owns_coverage = !Coverage.running?
+      Coverage.start(lines: true) if owns_coverage
       files.times do |index|
         load File.join(bench_dir, "file_#{index}.rb")
         send("prof_peek_#{index}")
@@ -58,6 +59,7 @@ RSpec.describe "Performance profiling", :benchmark do
 
       expect(File).to exist(path)
     ensure
+      Coverage.result if owns_coverage && Coverage.running?
       FileUtils.rm_rf(bench_dir) if bench_dir && File.directory?(bench_dir)
     end
   end
