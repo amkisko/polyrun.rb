@@ -1,6 +1,6 @@
 # Resource and budget mode
 
-Run this mode for every audited tree that can execute. Skip only when the tree never becomes executed bytes, and state that reason. Keep the same finding fields as the rest of the skill.
+Apply the scope rules in `engineering-audit.md`. Keep the same finding fields as the rest of the skill.
 
 ## Time versus utilization
 

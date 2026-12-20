@@ -16,7 +16,7 @@ Each performance claim names the surface or endpoint, the metric, the fixture, a
 
 When comparing old and new API contracts, keep contract equivalence, serving work, client request behavior, and person-visible interface behavior as separate planes. Record cache state, effective concurrency, build and asset revisions, repeated raw samples, and alternating run order. HTTP `no-store` alone does not prove a cold client run. Use `api-contract-migration` when that skill is available.
 
-When the person separately requests a fix for a performance finding, the remediation replication check is the named measurement against the named budget and fixture, not a prose latency claim. Fix only after that check fails for the claimed cause, per `engineering-audit.md`.
+For explicitly requested performance fixes, use the named measurement, budget, and fixture for the failing check in the `engineering-audit.md` remediation loop.
 
 ## Shapes
 

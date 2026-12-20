@@ -1,7 +1,5 @@
 # {{title}}
 
-Design-only. Not committed work.
-
 ## Participants
 
 

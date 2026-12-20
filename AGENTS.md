@@ -250,19 +250,17 @@ Related: `engineering-audit` enumerates those boundary conditions; `finite-state
 <!-- pray:ca94e22d -->
 ## Writing and changelog prose checks
 
-- Docs timestamp trees, prayer sources, and deliverable templates use plain prose: headings, lists, backticks, YAML frontmatter, code fences; no tables or styling. Prioritize factual accuracy.
-- Use ASCII punctuation for structure, lists or ASCII text fences for diagrams.
+- Use plain prose in docs timestamp trees, prayer sources, and deliverable templates: headings, lists, backticks, YAML frontmatter, and code fences. Use ASCII structure and diagrams. Omit tables and styling.
 - Write checkable instructions: name actor, action, target, and applicable conditions, limits, failure behavior, and completion evidence.
 - Use must for requirements, must not for prohibitions, may for permissions. Name exceptions; keep recommendations distinct.
-- Do not use friction, difficulties, or difficulty as substitutes for technical conditions. Name the blocked operation, failed outcome, missing prerequisite, resource cost, or required interaction.
-- Use computing or system-domain terms; preserve technical terms and identifiers. Define terms only to execute or check instructions; omit unrelated definitions and analogies.
-- Attribute reports of a person's experience; do not substitute them for technical conditions.
+- Name the blocked operation, failed outcome, missing prerequisite, resource cost, or required interaction. Attribute reports of people's experience.
+- Use computing or system-domain terms and preserve identifiers. Define terms needed to execute or check instructions. Omit unrelated definitions and analogies.
 - Delete filler, marketing claims, invented objections, empty contrasts, and repetition. Retain action, scope, conditions, limits, rationale, and evidence.
 - Do not invent thresholds, mechanisms, or results. Name missing decisions or evidence; preserve necessary negation and uncertainty.
-- Ease, lexical diversity, coherence, mechanics, and claim integrity are separate. Automated matches, readability, similarity, and model preference prompt review; preserve meaning.
+- Audit prose in passes: run format checks, inspect meaning in context, then verify authorized edits against sources and nearby instructions. Stop when no material issue remains or record what blocks review. Treat scores and automated matches as review cues.
 - Keep agency on the person who acts. Tools and processes do mechanical work.
 - Technical names, APIs, CLI verbs, RFC titles, identifiers, and UI copy use instrument and protocol terms: check-in, last-seen, probe, monitor, expected tick. Keep body and organism metaphors out of contracts and code. HTTP `/health` stays the liveness probe until a later RFC.
-- Keep paragraph flow; one sentence holds one point. Do not stack short sentences that repeat it.
+- Keep paragraph flow, give each sentence one point, and remove repeated claims.
 - Use `claims-audit` for material external claims, quotations, dates, or research summaries.
 - Signed tracker comments speak as the account holder to the named person. Keep chat in chat. Use a greeting, short body, close, and tracker identity name; first person for their work.
 - Cite only publicly checkable sources. Keep confidential traces, unique working locators, and unverifiable session evidence in chat. Do not post source material without the person's consent.
@@ -348,10 +346,13 @@ Related: `engineering-audit` resource and budget mode audits utilization during 
 <!-- pray:b0255184 -->
 ## Efficiency priorities
 
-After correctness, security, and required tests:
-1. hot-path performance budgets (measure before claiming faster);
-2. lowest resource use that still meets the requirement;
-3. less code when it does not worsen (1) or (2).
+Preserve correctness and security. Pass required tests. Then apply this order.
+
+1. Measure hot-path performance against named budgets and meet them.
+2. Minimize measured resource use within requirements.
+3. Reduce code while meeting those budgets and using no more resources.
+
+`correctness->security->performance->low code` is optional shorthand for this order.
 
 Unmeasured faster, cheaper, or smaller claims stay inference.
 <!-- pray:b0255184 -->

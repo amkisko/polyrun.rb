@@ -49,6 +49,7 @@ Rules that fail the episode if skipped:
 - name one primary series before each optimize cycle; change only that series until prove
 - samples-per-load >= 3 for gate, propose, and write; n=1 is observe only
 - episode iterations N >= 10 before accept (pressure cooker); one green prove is not enough
+- follow the `efficiency-priorities` order in `references/pressure-loop.md` when choosing and accepting optimizations
 - do not claim stage RSS without an isolated probe
 
 Read `references/pressure-loop.md` before changing ceilings or claiming cheaper.
@@ -81,3 +82,4 @@ explicit one-off commands and records them in the live-work note.
 - dependency-audit upgrade impact - fitness reassessment when load shows a dependency miss
 - dependency-audit disposition sweep - Pass 4 keep/upgrade/remove/replace/absorb handoff
 - delivery-budgets - continuous ship-path absolute size and build-timing gates
+- `efficiency-priorities` - decision order for optimizations

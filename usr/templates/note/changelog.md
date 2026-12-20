@@ -1,9 +1,5 @@
 # {{title}}
 
-Intent:
-
-
-
 ## Participants
 
 
