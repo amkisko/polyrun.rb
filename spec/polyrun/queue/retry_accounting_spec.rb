@@ -157,6 +157,9 @@ RSpec.describe Polyrun::Queue::FileStore do
       store.ack!(worker_id: "one", lease_id: lease(store))
       child = fork do
         exit!((described_class.new(root).reclaim_lease!(active) == 1) ? 0 : 1)
+      rescue => error
+        warn error.full_message
+        exit! 99
       end
       expect(Process.wait2(child).last).to be_success
       store.reclaim_lease!(lease(store))

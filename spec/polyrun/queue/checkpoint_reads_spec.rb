@@ -17,18 +17,28 @@ RSpec.describe Polyrun::Queue::FileStore do
   end
 
   def claim(queue, size)
-    queue.claim!(worker_id: "one", batch_size: size).fetch("lease_id").tap { |id| expect(id).not_to be_nil }
+    lease_id = expect_success { queue.claim!(worker_id: "one", batch_size: size) }.fetch("lease_id")
+    expect(lease_id).not_to be_nil
+    lease_id
   end
 
   def ack(queue)
-    queue.ack!(worker_id: "one", lease_id: claim(queue, 1))
+    expect_success { queue.ack!(worker_id: "one", lease_id: claim(queue, 1)) }
+  end
+
+  def ack_lease(queue, lease)
+    expect_success { queue.ack!(worker_id: "one", lease_id: lease) }
   end
 
   def prepare(queue)
-    queue.init!(%w[a b c d e f g h])
-    queue.reclaim_lease!(claim(queue, 8))
+    expect_success { queue.init!(%w[a b c d e f g h]) }
+    expect(expect_success { queue.reclaim_lease!(claim(queue, 8)) }).to eq(8)
     2.times { ack(queue) }
     claim(queue, 1)
+  end
+
+  def status(queue)
+    expect_success { queue.status }
   end
 
   def modify(file, operation)
@@ -57,9 +67,9 @@ RSpec.describe Polyrun::Queue::FileStore do
           expect { reader.ack!(worker_id: "one", lease_id: lease) }.to raise_error(Polyrun::Error, /attempts/)
         end
       end
-      expect(queue.status).to eq("pending" => 5, "done" => 2, "leases" => 1)
-      expect(queue.ack!(worker_id: "one", lease_id: lease)).to be(true)
-      expect(store.status.fetch("done")).to eq(3)
+      expect(status(queue)).to eq("pending" => 5, "done" => 2, "leases" => 1)
+      expect(ack_lease(queue, lease)).to be(true)
+      expect(status(store).fetch("done")).to eq(3)
     end
   end
 
@@ -84,7 +94,7 @@ RSpec.describe Polyrun::Queue::FileStore do
       modify(file, :overwrite) do
         expect { queue.ack!(worker_id: "one", lease_id: lease) }.to raise_error(Polyrun::Error, /attempts/)
       end
-      expect(store.status).to eq("pending" => 5, "done" => 2, "leases" => 1)
+      expect(status(store)).to eq("pending" => 5, "done" => 2, "leases" => 1)
     end
   end
 
@@ -99,8 +109,8 @@ RSpec.describe Polyrun::Queue::FileStore do
       File.write(path, JSON.generate(meta))
       expect { store.ack!(worker_id: "one", lease_id: lease) }.to raise_error(Polyrun::Error)
       File.write(path, original)
-      expect(queue.status).to eq("pending" => 5, "done" => 2, "leases" => 1)
-      expect(store.ack!(worker_id: "one", lease_id: lease)).to be(true)
+      expect(status(queue)).to eq("pending" => 5, "done" => 2, "leases" => 1)
+      expect(ack_lease(store, lease)).to be(true)
     end
   end
 
@@ -114,10 +124,10 @@ RSpec.describe Polyrun::Queue::FileStore do
       expect { store.ack!(worker_id: "one", lease_id: lease) }.to raise_error(Polyrun::Error, /attempts/)
     end
     expect { store.ack!(worker_id: "one", lease_id: lease) }.not_to raise_error
-    store.reclaim_lease!(claim(store, 5))
+    expect_success { store.reclaim_lease!(claim(store, 5)) }
     failures = File.readlines(File.join(@root, "failed.jsonl")).map { |line| JSON.parse(line).fetch("path") }
     expect(failures).to eq(%w[d e f g h])
-    expect(store.status).to eq("pending" => 0, "done" => 3, "leases" => 0)
+    expect(status(store)).to eq("pending" => 0, "done" => 3, "leases" => 0)
   end
 
   it "keeps the third lease when a verified completion suffix disappears" do
@@ -125,7 +135,7 @@ RSpec.describe Polyrun::Queue::FileStore do
     lease = prepare(queue)
     File.truncate(File.join(@root, "done.jsonl"), 0)
     expect { queue.ack!(worker_id: "one", lease_id: lease) }.to raise_error(Polyrun::Error, /attempts/)
-    expect(store.status).to eq("pending" => 5, "done" => 2, "leases" => 1)
+    expect(status(store)).to eq("pending" => 5, "done" => 2, "leases" => 1)
   end
 
   %w[done.jsonl path_attempts.json].each do |file|
@@ -135,10 +145,10 @@ RSpec.describe Polyrun::Queue::FileStore do
       ack(store)
       modify(file, :overwrite) do
         expect { queue.ack!(worker_id: "one", lease_id: lease) }.to raise_error(Polyrun::Error, /attempts/)
-        expect(store.status).to eq("pending" => 4, "done" => 3, "leases" => 1)
+        expect(status(store)).to eq("pending" => 4, "done" => 3, "leases" => 1)
       end
-      expect(queue.ack!(worker_id: "one", lease_id: lease)).to be(true)
-      expect(store.status.fetch("done")).to eq(4)
+      expect(ack_lease(queue, lease)).to be(true)
+      expect(status(store).fetch("done")).to eq(4)
     end
   end
 
@@ -156,14 +166,14 @@ RSpec.describe Polyrun::Queue::FileStore do
     modify("done.jsonl", :overwrite) do
       expect { queue.status }.to raise_error(Polyrun::Error, /intent/)
     end
-    2.times { expect(queue.status).to eq("pending" => 5, "done" => 3, "leases" => 0) }
+    2.times { expect(status(queue)).to eq("pending" => 5, "done" => 3, "leases" => 0) }
   end
 
   it "rechecks the checkpoint when another store advances the same queue" do
     queue = store
     lease = prepare(queue)
     ack(store)
-    queue.ack!(worker_id: "one", lease_id: lease)
+    ack_lease(queue, lease)
     expect(expect_success { store.reclaim_lease!(claim(queue, 4)) }).to eq(4)
     completed = File.readlines(File.join(@root, "done.jsonl")).map { |line| JSON.parse(line) }
     failures = File.readlines(File.join(@root, "failed.jsonl")).map { |line| JSON.parse(line) }

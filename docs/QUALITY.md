@@ -19,11 +19,13 @@ g.check(:stack_size, input: g.integer(min: 0, max: 10), examples: [0, 10]) do |n
 end
 ```
 
-    polyrun --suite checks validate
-    polyrun --suite checks config quality.property
-    polyrun --suite checks property run --id stack_size --seed 42 --cases 100 --shrink
-    polyrun --suite checks property replay --id stack_size --seed 42 --index 0
-    polyrun --suite checks property replay --id stack_size --seed 42 --example-index 1
+```bash
+polyrun --suite checks validate
+polyrun --suite checks config quality.property
+polyrun --suite checks property run --id stack_size --seed 42 --cases 100 --shrink
+polyrun --suite checks property replay --id stack_size --seed 42 --index 0
+polyrun --suite checks property replay --id stack_size --seed 42 --example-index 1
+```
 
 The example runs 102 accepted cases. The first generated input is 6. The second explicit example is 10. Indices start at zero. Omit `--id` on a run to select all registered properties in ID order. Omit the seed to request a random unsigned 64-bit seed. Use short public labels matching `[a-z][a-z0-9_]{0,63}` for properties, assertions and optional `--run-id`.
 
@@ -37,9 +39,11 @@ With `--shrink`, the runner tests smaller candidates, including explicit example
 
 Declare [public revisions and optional private storage](QUALITY_CONFIGURATION.md#verification-and-disposable-fixtures) before the original run. For a failing check called `copy`, use a fresh report path and the actual retained filename.
 
-    polyrun property run --id copy --seed 42 --output report.json
-    polyrun property replay --report report.json --id copy
-    polyrun property replay --case private/FILE.polyrun-case.json --mode regression
+```bash
+polyrun property run --id copy --seed 42 --output report.json
+polyrun property replay --report report.json --id copy
+polyrun property replay --case private/FILE.polyrun-case.json --mode regression
+```
 
 The default `verify` mode checks the recorded failure against the current generator, examples, public fixture digests, declarations and runtime context before calling the property. Trusted definition files still run during discovery. A matching failure twice returns FAIL with reason `reproduced`. Two passes return INCOMPLETE. Only a retained case permits `regression`, which allows a changed workload revision and reports two passes as `fixed`. Keep the assertion and fixture contracts unchanged. Set up fresh state for each evaluation. Digests detect inconsistencies and do not authenticate the producer.
 
@@ -53,12 +57,14 @@ In this checkout, run `bundle exec polyrun --suite properties property run --see
 
 ## Graph workflow
 
-    polyrun graph --enable index --json
-    polyrun graph --enable inspect 'Account#save' --calls --callers --callees --json
-    polyrun graph --enable inspect --control-plane --json
-    polyrun graph --enable plan change.json --json
-    polyrun graph --enable check PLAN --json --prove -- bundle exec rspec
-    polyrun graph --enable apply PLAN --json
+```bash
+polyrun graph --enable index --json
+polyrun graph --enable inspect 'Account#save' --calls --callers --callees --json
+polyrun graph --enable inspect --control-plane --json
+polyrun graph --enable plan change.json --json
+polyrun graph --enable check PLAN --json --prove -- bundle exec rspec
+polyrun graph --enable apply PLAN --json
+```
 
 Every graph command accepts `--root PATH` and `--timeout SECONDS`. State is stored under `.polyrun/graph`. Indexing parses source without executing it. It scans `lib` and `app` when present; otherwise it scans the project excluding development artifacts. The JSON index reuses unchanged source snapshots. Method identifiers, call identifiers, byte ranges, source fingerprints, and provenance describe the indexed source. Statically resolved edges are labeled `static_guess`; dynamic dispatch remains `unknown`. Lifecycle and signal inspection is a naming heuristic, not proof of runtime control flow.
 
@@ -90,10 +96,12 @@ Rebuild a deleted index from source with `graph index`. Recreate deleted plans f
 
 ## Mutation testing
 
-    polyrun mutate --enable --subject 'Account#save' --workers 2 --timeout 120 -- bundle exec rspec
-    polyrun mutate --enable --subjects-file subjects.txt --shard 1 --total 3 -- ruby -Ilib test/probe.rb
-    polyrun mutate --enable --plan PLAN --max-mutations 1000 -- ruby -Ilib test/probe.rb
-    polyrun mutate --enable --observed tmp/observed.json -- ruby -Ilib test/probe.rb
+```bash
+polyrun mutate --enable --subject 'Account#save' --workers 2 --timeout 120 -- bundle exec rspec
+polyrun mutate --enable --subjects-file subjects.txt --shard 1 --total 3 -- ruby -Ilib test/probe.rb
+polyrun mutate --enable --plan PLAN --max-mutations 1000 -- ruby -Ilib test/probe.rb
+polyrun mutate --enable --observed tmp/observed.json -- ruby -Ilib test/probe.rb
+```
 
 Arguments after `--` are the actual test command. Polyrun generates syntax-valid mutations of literals, comparison and arithmetic operators, and method bodies using Prism. The Ruby API accepts operator objects implementing `call(node)` for extension. This initial operator set does not cover every Ruby construct or establish semantic equivalence.
 
@@ -115,16 +123,20 @@ The JSON report names the Polyrun engine, baseline, selected subjects, executed 
 
 Run the project's normal parallel suite and coverage merge before a narrower mutation selection:
 
-    bundle exec polyrun run-shards --workers 2 --merge-coverage -- bundle exec rspec
-    bundle exec polyrun mutate --enable --subjects-file subjects.txt --shard 1 --total 3 --workers 2 --output mutation-1.json -- bundle exec rspec
+```bash
+bundle exec polyrun run-shards --workers 2 --merge-coverage -- bundle exec rspec
+bundle exec polyrun mutate --enable --subjects-file subjects.txt --shard 1 --total 3 --workers 2 --output mutation-1.json -- bundle exec rspec
+```
 
 Repeat the mutation job for shard numbers 1 through 3 with the same subject file. Mutation shard numbers are one-based; the existing worker environment uses its own documented index convention. Keep each job's report as an artifact and use the command's status as its gate. Use `graph check PLAN --prove -- bundle exec rspec` to test a staged edit before apply. These commands stay independently useful; a graph plan is not required for mutation testing.
 
 ## Observation and measurement
 
-    polyrun observe --enable --output tmp/observed.json -- ruby -Ilib test/probe.rb
-    polyrun measure --enable --label tests --output tmp/measurement.json -- bundle exec rspec
-    polyrun measure --enable --ceilings ceilings.json -- ruby -Ilib test/probe.rb
+```bash
+polyrun observe --enable --output tmp/observed.json -- ruby -Ilib test/probe.rb
+polyrun measure --enable --label tests --output tmp/measurement.json -- bundle exec rspec
+polyrun measure --enable --ceilings ceilings.json -- ruby -Ilib test/probe.rb
+```
 
 Observe injects an opt-in Ruby TracePoint hook through RUBYOPT. It records bounded call counts, named subjects, and relative paths within the requested root. It skips anonymous owners, records no arguments or receiver values, and disables injection into descendants. Missing or truncated observations are not complete mutation selections. Observation proves calls in that run, not test coverage or static dispatch.
 
