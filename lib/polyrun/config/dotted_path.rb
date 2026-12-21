@@ -13,7 +13,7 @@ module Polyrun
           break nil if m.nil?
           break nil unless m.is_a?(Hash)
 
-          m[seg] || m[seg.to_sym]
+          m.key?(seg) ? m[seg] : m[seg.to_sym]
         end
       end
     end

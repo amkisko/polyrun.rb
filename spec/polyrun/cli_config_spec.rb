@@ -51,6 +51,20 @@ RSpec.describe "Polyrun::CLI config" do
     end
   end
 
+  it "prints a false yaml value" do
+    Dir.mktmpdir do |dir|
+      with_chdir(dir) do
+        File.write("polyrun.yml", <<~YAML)
+          start:
+            prepare: false
+        YAML
+        out, status = polyrun("config", "start.prepare")
+        expect(status.success?).to be true
+        expect(out.chomp).to eq("false")
+      end
+    end
+  end
+
   it "fails when path has no value" do
     Dir.mktmpdir do |dir|
       with_chdir(dir) do

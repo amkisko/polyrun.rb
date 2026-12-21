@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- Print `false` from `polyrun config` when a configuration path resolves to false. A missing path still exits 1.
+
 ## 3.3.2 (2026-12-21)
 
 - Keep a method defined when `mutate` replaces its body and the method uses a method-level `rescue` or `ensure`.

@@ -20,6 +20,16 @@ RSpec.describe Polyrun::Config::DottedPath do
       expect(described_class.dig(tree, "partition.shard_index")).to eq(1)
     end
 
+    it "returns false from nested string keys" do
+      tree = {"start" => {"prepare" => false}}
+      expect(described_class.dig(tree, "start.prepare")).to eq(false)
+    end
+
+    it "returns false from nested symbol keys" do
+      tree = {start: {prepare: false}}
+      expect(described_class.dig(tree, "start.prepare")).to eq(false)
+    end
+
     it "returns nil for missing paths" do
       expect(described_class.dig(tree, "partition.missing")).to be_nil
       expect(described_class.dig(tree, "missing.child")).to be_nil
