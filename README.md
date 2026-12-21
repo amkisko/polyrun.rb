@@ -122,6 +122,7 @@ bin/polyrun hook run before_suite   # run hooks.before_suite from polyrun.yml (m
 
 ### Matrix shards and timing
 
+- [Checking parallel runs](docs/CHECKING_PARALLEL_RUNS.md) shows how to detect missing, repeated and misplaced examples across CI jobs. In example mode, HRW uses project-relative locations for placement and keeps local absolute paths in each plan. Regenerate all matrix plans together when upgrading.
 - With `weighted_hrw`, positive `partition.shard_weights` act as penalties. Increasing one weight can move paths away from that shard. Missing weights default to 1. For example, `[2, 1]` favors the second shard. The weights do not specify a target ratio of execution times.
 - `ci-shard-run` — Pass the command as separate words after `--` (e.g. `ci-shard-run -- bundle exec rspec`). One combined string with spaces is split via `Shellwords`, not a full shell; shell-only quoting does not apply.
 - Timing JSON — Run `plan`, `queue init`, and `merge-timing` from the same repository root (cwd) you use when producing `polyrun_timing.json` so path keys normalize consistently. `Polyrun::Partition::Plan.load_timing_costs` and `TimingKeys.load_costs_json_file` accept `root:` to align keys to a fixed directory.

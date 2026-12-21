@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "gem_size",
+  "name": "polyrun",
+  "version": "3.2.0",
+  "context": {
+    "repository": "amkisko/polyrun.rb",
+    "workflow": "local",
+    "job": "release",
+    "step": "measure gems",
+    "run": "2026-12-21T07:31:39.383243Z",
+    "runner": "arm64-darwin24",
+    "ruby": "4.0.10",
+    "rubygems": "4.0.20",
+    "started_at": "2026-12-21T07:31:39.383243Z",
+    "finished_at": "2026-12-21T07:31:39.458751Z"
+  },
+  "build": null,
+  "platforms": {
+    "ruby": {
+      "bytes": 200704,
+      "sha256": "48f41a42ae68260c28d8ec023908b9a911716db52e282a151f1c20fc8321a936",
+      "payload_bytes": 740294,
+      "files": 225,
+      "binary_files": 0,
+      "lines": 20134,
+      "words": 90515,
+      "unique_words": 3161,
+      "frequencies": {
+        "end": 2891,
+        "polyrun": 2330,
+        "path": 1512,
+        "def": 1430,
+        "file": 1295,
+        "if": 1190,
+        "shard": 1084,
+        "to": 905,
+        "s": 814,
+        "return": 809,
+        "nil": 711,
+        "merge": 684,
+        "env": 657,
+        "run": 649,
+        "paths": 639
+      }
+    },
+    "java": {
+      "bytes": 198144,
+      "sha256": "dd97ecdea0c791160acd543cb94790c79588d830aeabb9287edbcedd3758ffba",
+      "payload_bytes": 727883,
+      "files": 223,
+      "binary_files": 0,
+      "lines": 19633,
+      "words": 88770,
+      "unique_words": 3140,
+      "frequencies": {
+        "end": 2882,
+        "polyrun": 2325,
+        "path": 1512,
+        "def": 1430,
+        "file": 1284,
+        "if": 1146,
+        "shard": 1084,
+        "to": 893,
+        "s": 813,
+        "return": 755,
+        "nil": 678,
+        "merge": 660,
+        "env": 657,
+        "run": 649,
+        "paths": 639
+      }
+    }
+  }
+}

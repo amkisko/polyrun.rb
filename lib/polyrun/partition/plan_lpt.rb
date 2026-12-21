@@ -34,7 +34,7 @@ module Polyrun
       end
 
       def fallback_shard_for(item)
-        Hrw.shard_for(path: item, total_shards: @plan.total_shards, seed: @plan.send(:hrw_salt))
+        Hrw.shard_for(path: @plan.send(:hrw_path, item), total_shards: @plan.total_shards, seed: @plan.send(:hrw_salt))
       end
 
       def imbalance_ratio(buckets)

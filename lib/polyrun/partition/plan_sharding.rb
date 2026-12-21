@@ -14,13 +14,13 @@ module Polyrun
                 Integer(fj)
               elsif weighted
                 Hrw.weighted_shard_for(
-                  path: path,
+                  path: hrw_path(path),
                   total_shards: total_shards,
                   seed: salt,
                   shard_weights: @shard_weights
                 )
               else
-                Hrw.shard_for(path: path, total_shards: total_shards, seed: salt)
+                Hrw.shard_for(path: hrw_path(path), total_shards: total_shards, seed: salt)
               end
             raise Polyrun::Error, "constraint shard out of range" if j < 0 || j >= total_shards
 
@@ -50,6 +50,14 @@ module Polyrun
         return Integer(s) if s && s != ""
 
         0
+      end
+
+      private
+
+      def hrw_path(path)
+        return path unless timing_granularity == :example
+
+        path.delete_prefix(@hrw_root_prefix ||= TimingKeys.root_prefix(root))
       end
     end
   end

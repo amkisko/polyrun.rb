@@ -13,6 +13,7 @@ Gem::Specification.new do |spec|
 
   spec.files = (
     Dir["lib/**/*", "sig/**/*.rbs", "bin/polyrun", "README.md", "CHANGELOG.md", "docs/SETUP_PROFILE.md", "docs/QUALITY.md", "docs/QUALITY_CONFIGURATION.md", "LICENSE", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "polyrun.gemspec"] +
+    %w[docs/CHECKING_PARALLEL_RUNS.md examples/partition_strategies/check_manifests.rb] +
     Dir["ext/**/extconf.rb", "ext/**/*.c", "ext/**/*.h"]
   ).uniq.reject { |f| File.directory?(f) }
   spec.bindir = "bin"

@@ -1,4 +1,5 @@
 require "spec_helper"
+require "fileutils"
 
 RSpec.describe Polyrun::Partition::Plan do
   def partition(items, count, **options)
@@ -13,6 +14,14 @@ RSpec.describe Polyrun::Partition::Plan do
       bucket << item
     end
     buckets
+  end
+
+  def expected_owner(path, seed:, total:, weights: nil, short: false)
+    (0...total).max_by do |index|
+      hex = Digest::SHA256.hexdigest("#{seed}\n#{path}\n#{index}")
+      score = (short ? hex[0, 16] : hex).hex
+      weights ? score.quo(weights.fetch(index)) : score
+    end
   end
 
   it "matches a direct greedy scan for short lists with ties, zero cost and repeated paths" do
@@ -49,6 +58,35 @@ RSpec.describe Polyrun::Partition::Plan do
                stable_assignment: {"a" => 1, "b" => 1, "c" => 0}}
     expect(partition(%w[a b c], 2, **options, stable_imbalance_threshold: 1.5)).to eq([["c"], %w[a b]])
     expect(partition(%w[a b c], 2, **options, stable_imbalance_threshold: 1.5.prev_float)).to eq([["a"], %w[b c]])
+  end
+
+  %w[hrw rendezvous weighted_hrw stable_cost_binpack].each do |strategy|
+    it "keeps #{strategy} example assignments across checkouts and preserves local paths" do
+      items = (1..24).map { |line| "spec/a.rb:#{line}" } + %w[spec/a.rb:2 spec/b.rb:1]
+      options = {strategy: strategy, seed: 42, timing_granularity: :example, shard_weights: [1, 2, 1],
+                 costs: {"spec/b.rb:1" => 2}, stable_assignment: {"spec/b.rb:1" => 1},
+                 stable_imbalance_threshold: 3, constraints: {pin: {"spec/a.rb:1" => 2}}}
+      expected = Array.new(3) { [] }
+      weights = options[:shard_weights] if strategy == "weighted_hrw"
+      items.each do |item|
+        index = expected_owner(item, seed: 42, total: 3, weights: weights)
+        index = 2 if item == "spec/a.rb:1"
+        index = 1 if strategy == "stable_cost_binpack" && item == "spec/b.rb:1"
+        expected[index] << item
+      end
+
+      Dir.mktmpdir do |directory|
+        roots = Array.new(3) { |index| File.join(directory, "job-#{index}") }
+        roots.each { |root| FileUtils.mkdir_p(File.join(root, "spec")) }
+        link = File.join(directory, "link")
+        File.symlink(roots.first, link)
+        roots.each_with_index do |root, index|
+          plan = described_class.new(items: items, root: index.zero? ? link : root, total_shards: 3, **options)
+          paths = plan.manifest(index).fetch("paths")
+          expect(paths).to eq(expected[index].map { |item| File.join(File.realpath(root), item) })
+        end
+      end
+    end
   end
 
   it "applies the first matching pin before serial or saved placement" do
@@ -90,11 +128,7 @@ RSpec.describe Polyrun::Partition::Plan do
       [nil, [1, 3, 2, 1]].each do |weights|
         expected = Array.new(4) { [] }
         paths.each do |path|
-          index = (0...4).max_by do |shard|
-            hex = Digest::SHA256.hexdigest("7\n#{path}\n#{shard}")
-            score = (mode ? hex[0, 16] : hex).hex
-            weights ? score.quo(weights.fetch(shard)) : score
-          end
+          index = expected_owner(path, seed: 7, total: 4, weights: weights, short: mode)
           expected[index] << path
         end
         strategy = weights ? "weighted_hrw" : "hrw"

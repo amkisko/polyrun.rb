@@ -7,7 +7,7 @@ RSpec.describe "property mutation evidence" do
     report = JSON.parse(run.fetch("stdout"))
     expect(report).to include("schema" => "polyrun.quality/1", "operation" => "property.run")
     results = report.fetch("data").fetch("properties")
-    expect(results.map { |row| row.fetch("id") }).to eq(%w[cooker_rank queue_recovery])
+    expect(results.map { |row| row.fetch("id") }).to contain_exactly("cooker_rank", "coverage_lines", "matrix_placement", "queue_recovery")
     expect(results.map { |row| row.fetch("seed") }.uniq).to eq(["42"])
     results
   end
@@ -22,14 +22,15 @@ RSpec.describe "property mutation evidence" do
       expect(status.exitstatus).to eq(0), output
       report = JSON.parse(output)
       baseline = property_rows(report.fetch("baseline"))
-      expect(baseline.map { |row| row.fetch("status") }).to eq(%w[PASS PASS])
-      expect(baseline.map { |row| row.dig("counts", "passed") }).to eq([102, 101])
+      expect(baseline.map { |row| row.fetch("status") }).to all(eq("PASS"))
+      expect(baseline.to_h { |row| [row.fetch("id"), row.dig("counts", "passed")] })
+        .to eq("cooker_rank" => 102, "coverage_lines" => 101, "matrix_placement" => 101, "queue_recovery" => 101)
       results = report.fetch("results")
       expect(results.map { |row| row.fetch("id") }.uniq.size).to eq(6)
       labels = results.map do |mutation|
         expect(mutation).to include("code" => "KILLED", "exitstatus" => 1)
         rows = property_rows(mutation)
-        expect(rows.map { |row| row.fetch("status") }).to contain_exactly("PASS", "FAIL")
+        expect(rows.map { |row| row.fetch("status") }.tally).to eq("PASS" => 3, "FAIL" => 1)
         failed = rows.find { |row| row["status"] == "FAIL" }
         expect(failed.fetch("counts")).to include("failed" => 1, "confirmations" => 1)
         failure = failed.dig("replay", "failure")

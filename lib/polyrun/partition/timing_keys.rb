@@ -12,6 +12,12 @@ module Polyrun
     module TimingKeys
       module_function
 
+      def root_prefix(root)
+        File.join(File.realpath(root), "")
+      rescue SystemCallError
+        File.join(root, "")
+      end
+
       # Resolves the parent directory with +File.realpath+ so +/var/...+ and +/private/var/...+ (macOS
       # tmpdirs) and symlink segments map to one key for the same file.
       def canonical_file_path(abs_path, directories = nil)

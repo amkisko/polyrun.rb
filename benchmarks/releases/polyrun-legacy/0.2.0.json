@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "gem_size",
+  "name": "polyrun-legacy",
+  "version": "0.2.0",
+  "context": {
+    "repository": "amkisko/polyrun.rb",
+    "workflow": "local",
+    "job": "release",
+    "step": "measure gems",
+    "run": "2026-12-21T07:31:39.714226Z",
+    "runner": "arm64-darwin24",
+    "ruby": "4.0.10",
+    "rubygems": "4.0.20",
+    "started_at": "2026-12-21T07:31:39.714226Z",
+    "finished_at": "2026-12-21T07:31:39.719742Z"
+  },
+  "build": null,
+  "platforms": {
+    "ruby": {
+      "bytes": 30720,
+      "sha256": "cdd807a36732bb80ecda3c36ed21806b6cda5c6095a8649486b33c62cdc16500",
+      "payload_bytes": 91135,
+      "files": 36,
+      "binary_files": 0,
+      "lines": 2423,
+      "words": 10712,
+      "unique_words": 1119,
+      "frequencies": {
+        "end": 381,
+        "settings": 198,
+        "def": 173,
+        "polyrun": 157,
+        "path": 156,
+        "paths": 148,
+        "if": 146,
+        "file": 144,
+        "value": 139,
+        "index": 117,
+        "a": 111,
+        "shard": 107,
+        "name": 106,
+        "module": 102,
+        "argumenterror": 98
+      }
+    }
+  }
+}

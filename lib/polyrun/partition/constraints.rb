@@ -70,9 +70,7 @@ module Polyrun
       private
 
       def root_prefix
-        @root_prefix ||= File.join(File.realpath(@root), "")
-      rescue SystemCallError
-        @root_prefix = File.join(@root, "")
+        @root_prefix ||= TimingKeys.root_prefix(@root)
       end
 
       def match_pattern?(pattern, candidate)

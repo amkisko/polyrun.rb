@@ -5,6 +5,7 @@ require "optparse"
 require "shellwords"
 require_relative "../../lib/polyrun/version"
 require_relative "../lib/release_artifacts"
+require_relative "../lib/release_metrics"
 require_relative "../lib/release_version_check"
 
 def execute_command(command)
@@ -23,21 +24,28 @@ end
 root_dir = File.expand_path("../..", __dir__)
 output_directory = "tmp/release"
 build_only = false
+record_metrics = false
 artifact_directory = nil
 OptionParser.new do |options|
   options.on("--build-only", "Build the release gems locally") { build_only = true }
+  options.on("--record-metrics", "Save version metrics with --build-only") { record_metrics = true }
   options.on("--output DIR", "Directory for built gems") { |value| output_directory = File.expand_path(value) }
   options.on("--artifacts DIR", "Publish previously built gems") { |value| artifact_directory = File.expand_path(value) }
 end.parse!
 abort "Unexpected release arguments: #{ARGV.join(" ")}" unless ARGV.empty?
 abort "Choose --build-only or --artifacts" if build_only && artifact_directory
+abort "--record-metrics requires --build-only" if record_metrics && !build_only
 
 version = Polyrun::VERSION
+gem_name = "polyrun"
 
 # rubocop:disable ThreadSafety/DirChdir -- release script must run from repo root regardless of caller cwd
 Dir.chdir(root_dir) do
   if build_only
-    ReleaseArtifacts.build(output_directory, version).each do |artifact|
+    artifacts = ReleaseMetrics.run(gem_name, version, record: record_metrics) do
+      ReleaseArtifacts.build(output_directory, version)
+    end
+    artifacts.each do |artifact|
       puts "#{artifact[:sha]}  #{artifact[:path]}"
     end
     exit 0
@@ -66,16 +74,12 @@ Dir.chdir(root_dir) do
     exit 1
   end
 
-  gem_name = "polyrun"
-
   ReleaseVersionCheck.require_changelog_version!(version: version)
   changelog_notes = ReleaseVersionCheck.require_changelog_notes!(version: version)
   ReleaseVersionCheck.warn_if_already_released(version: version, package_name: gem_name, registry: :rubygems)
 
-  artifacts = if artifact_directory
-    ReleaseArtifacts.read(artifact_directory, version)
-  else
-    ReleaseArtifacts.build(output_directory, version)
+  artifacts = ReleaseMetrics.run(gem_name, version, publish: true, reused: !artifact_directory.nil?) do
+    artifact_directory ? ReleaseArtifacts.read(artifact_directory, version) : ReleaseArtifacts.build(output_directory, version)
   end
 
   puts "Ready to release #{gem_name} #{version}"

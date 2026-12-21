@@ -1,0 +1,4 @@
+{
+  "polyrun": {"max_bytes": 262144, "max_growth_percent": 10},
+  "polyrun-legacy": {"max_bytes": 262144, "max_growth_percent": 10}
+}

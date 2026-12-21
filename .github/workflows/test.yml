@@ -27,6 +27,11 @@ jobs:
       - name: Run lint
         run: make lint
 
+      - name: Check release gem sizes
+        run: |
+          ruby usr/bin/release.rb --build-only --output "$RUNNER_TEMP/polyrun"
+          ruby usr/bin/release_legacy.rb --build-only --output "$RUNNER_TEMP/polyrun-legacy"
+
       - name: Graph, mutation, observe, and measure against self
         run: make quality-self
 

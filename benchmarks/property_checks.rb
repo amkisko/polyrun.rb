@@ -4,7 +4,9 @@ require "tmpdir"
 require "polyrun/property"
 require "polyrun/error"
 require "polyrun/benchmark/pressure/cooker"
+require "polyrun/coverage/merge"
 require "polyrun/queue/file_store"
+require "polyrun/partition/plan"
 
 generators = Polyrun::Property
 samples = generators.array(of: generators.integer(min: 0, max: 10_000), min: 1, max: 40)
@@ -13,6 +15,34 @@ generators.check(:cooker_rank, input: samples, examples: [[0], (0..10).to_a]) do
     rank = ((values.size - 1) * percent + 50) / 100
     actual = Polyrun::Benchmark::Pressure::Cooker.percentile(values, percent / 100.0)
     check.assert("p#{percent}", actual == values.sort.fetch(rank))
+  end
+end
+
+hits = generators.array(of: generators.elements([nil, 0, 1, 7, 1000]), min: 0, max: 16)
+fragments = generators.array(of: hits, min: 2, max: 8)
+generators.check(:coverage_lines, input: fragments, examples: [[[nil, 0, 7], [], [nil, 1]]]) do |rows, check|
+  expected = Array.new(rows.map(&:size).max) do |index|
+    counts = rows.filter_map { |row| row[index] }
+    counts.sum unless counts.empty?
+  end
+  merge = Polyrun::Coverage::Merge
+  folded = rows.reduce { |left, right| merge.merge_line_arrays_ruby(left, right) }
+  check.assert(:ruby_sum, folded == expected)
+  blobs = rows.reverse.map { |lines| {"sample.rb" => {"lines" => lines}} }
+  check.assert(:tree_sum, merge.merge_blob_tree(blobs).dig("sample.rb", "lines") == expected)
+end
+
+locations = generators.array(of: generators.integer(min: 1, max: 32), min: 1, max: 32)
+generators.check(:matrix_placement, input: locations, examples: [[1, 2, 2, 3, 4, 5]]) do |lines, check|
+  items = lines.map { |line| "sample_spec.rb:#{line}" }
+  %w[hrw weighted_hrw].each do |strategy|
+    assigned = 3.times.flat_map do |index|
+      root = File.expand_path("matrix-#{index}", __dir__)
+      plan = Polyrun::Partition::Plan.new(items: items, root: root, total_shards: 3,
+        strategy: strategy, seed: 42, timing_granularity: :example, shard_weights: [1, 2, 1])
+      plan.manifest(index).fetch("paths").map { |path| path.delete_prefix("#{root}/") }
+    end
+    check.assert(strategy, assigned.tally == items.tally)
   end
 end
 

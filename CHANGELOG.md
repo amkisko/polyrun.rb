@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 3.3.1 (2026-12-21)
+
+- Prevent missing or repeated examples when CI jobs use different checkout directories. In example mode, `hrw`, `rendezvous` and `weighted_hrw` now assign project files by relative path and line number. The same fix applies to entries missing from a saved `stable_cost_binpack` plan.
+- Regenerate all matrix plans with the same Polyrun version when upgrading. Existing example assignments can change. Each job still receives its local absolute paths.
+- Use the new `docs/CHECKING_PARALLEL_RUNS.md` guide and `examples/partition_strategies/check_manifests.rb` to check for missing, repeated or misplaced examples in unconstrained HRW plans.
+
 ## 3.3.0 (2026-12-19)
 
 - Add experimental `polyrun property run` checks for explicit examples and seeded inputs in trusted Ruby files.

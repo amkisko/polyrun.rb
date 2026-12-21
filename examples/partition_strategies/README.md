@@ -49,6 +49,10 @@ $POLYRUN plan --total 2 --shard 0 --strategy hrw --timing polyrun_timing.json --
 
 With a config file, global `-c` must come **before** the subcommand — e.g. **`polyrun -c hrw.yml plan --shard 0 --total 2`**, not `polyrun plan … -c hrw.yml`.
 
+## Check plans across CI jobs
+
+Follow [Checking parallel runs](../../docs/CHECKING_PARALLEL_RUNS.md#try-a-matrix-check) to run [check_manifests.rb](check_manifests.rb) against two independent HRW plans. The example uses project-relative `file:line` inputs and checks every occurrence against its expected shard.
+
 ## Rails demos using different strategies
 
 | App | Default in `polyrun.yml` | Where to see cost-based / timing |

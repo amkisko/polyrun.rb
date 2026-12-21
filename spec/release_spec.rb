@@ -8,6 +8,13 @@ RSpec.describe ReleaseVersionCheck do
     <<~RUBY
       require_relative "usr/lib/release_version_check"
       require_relative "usr/lib/release_artifacts"
+      require_relative "usr/lib/release_metrics"
+      module ReleaseMetrics
+        def self.run(*, **)
+          puts "Reviewed release metrics"
+          yield
+        end
+      end
       module ReleaseVersionCheck
         def self.warn_if_already_released(**); end
 
@@ -70,6 +77,7 @@ RSpec.describe ReleaseVersionCheck do
 
     aggregate_failures do
       expect(status).to be_success, error
+      expect(output).to include("Reviewed release metrics")
       expect(output).to include("EXEC:gem push")
       expect(output.lines.grep(/EXEC:gem push/).size).to eq(2)
       expect(output).to include("EXEC:gh release create")
@@ -131,6 +139,7 @@ RSpec.describe ReleaseVersionCheck do
     Dir.mktmpdir do |directory|
       output, error, status = Open3.capture3(Gem.ruby, "usr/bin/release.rb", "--build-only", "--output", directory)
       expect(status).to be_success, "#{output}\n#{error}"
+      expect(output).to include("bytes", "files", "lines", "words", "frequencies")
 
       archives = Dir[File.join(directory, "*.gem")].map { |file| Gem::Package.new(file) }
       variants = archives.to_h { |archive| [archive.spec.platform.to_s, archive] }

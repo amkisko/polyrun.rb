@@ -53,7 +53,7 @@ Use [the queue example](../spec/polyrun/quality/state_machine_spec.rb) to define
 
 Use [a disposable fault check](../spec/polyrun/quality/fault_spec.rb) with a separate plan and explicit permission. For example, run `polyrun property run --id store --faults lost_ack --enable-faults --cases 1 --seed 42`. The control runs first. The scheduled run must trigger every declared exception in order, recover the same projection and release its fixture. Reports total requested and fired events across primary cases and show the latest trace. Keep the adapter in a dedicated suite. Use seed and index for replay with the same plan or step count. Revision verification, retention and shrinking currently cover ordinary checks only.
 
-In this checkout, run `bundle exec polyrun --suite properties property run --seed 42` to check queue recovery and percentile ranks, or `bundle exec polyrun --suite properties mutate` to exercise the checks against operator edits.
+In this checkout, run `bundle exec polyrun --suite properties property run --seed 42` to check queue recovery, percentile ranks, matrix placement and coverage sums. See [Checking parallel runs](CHECKING_PARALLEL_RUNS.md) for independent expectations, negative controls and a CI example. Run `bundle exec polyrun --suite properties mutate` to exercise operator edits in queue recovery and percentile calculation.
 
 ## Graph workflow
 

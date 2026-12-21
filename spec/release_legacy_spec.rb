@@ -11,6 +11,12 @@ RSpec.describe "polyrun-legacy release" do
       require_relative "usr/lib/release_version_check"
       require_relative "usr/lib/release_artifacts"
       require_relative "usr/lib/release_legacy_artifacts"
+      require_relative "usr/lib/release_metrics"
+      module ReleaseMetrics
+        def self.run(*, **)
+          yield
+        end
+      end
       require_relative "legacy/lib/polyrun/legacy/version"
       module ReleaseVersionCheck
         def self.warn_if_already_released(**); end
@@ -100,6 +106,7 @@ RSpec.describe "polyrun-legacy release" do
     Dir.mktmpdir do |directory|
       output, error, status = Open3.capture3(Gem.ruby, "usr/bin/release_legacy.rb", "--build-only", "--output", directory)
       expect(status).to be_success, "#{output}\n#{error}"
+      expect(output).to include("bytes", "files", "lines", "words", "frequencies")
 
       path = File.join(directory, "polyrun-legacy-#{Polyrun::Legacy::VERSION}.gem")
       archive = Gem::Package.new(path)

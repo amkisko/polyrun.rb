@@ -102,6 +102,7 @@ spec/polyrun/minitest_support_spec.rb
 spec/polyrun/partition/constraints_spec.rb
 spec/polyrun/partition/forecast_spec.rb
 spec/polyrun/partition/hrw_spec.rb
+spec/polyrun/partition/matrix_manifest_spec.rb
 spec/polyrun/partition/min_heap_spec.rb
 spec/polyrun/partition/paths_build_extra_spec.rb
 spec/polyrun/partition/paths_build_spec.rb
@@ -202,5 +203,6 @@ spec/polyrun/timing/variance_report_spec.rb
 spec/polyrun/worker_output_spec.rb
 spec/polyrun/worker_ping_spec.rb
 spec/release_legacy_spec.rb
+spec/release_metrics_spec.rb
 spec/release_spec.rb
 spec/release_version_check_spec.rb
