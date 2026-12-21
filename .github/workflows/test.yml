@@ -27,6 +27,9 @@ jobs:
       - name: Run lint
         run: make lint
 
+      - name: Check property invariants
+        run: make properties
+
       - name: Check release gem sizes
         run: |
           ruby usr/bin/release.rb --build-only --output "$RUNNER_TEMP/polyrun"

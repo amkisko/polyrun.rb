@@ -40,4 +40,30 @@ RSpec.describe "Polyrun mutation operators" do
     expect(report).to include("ok" => true, "mutations" => 1, "killed" => 1)
     expect(report["results"].first).to include("operator" => "answer", "code" => "KILLED")
   end
+
+  it "replaces a method-level rescue body without removing the definition" do
+    source = <<~RUBY
+      class Account
+        def self.parse(text)
+          Integer(text)
+        rescue ArgumentError
+          0
+        end
+        private_class_method :parse
+      end
+    RUBY
+    File.write(File.join(@root, "lib/account.rb"), source)
+    command = [Gem.ruby, "-Ilib", "-e", <<~RUBY]
+      begin
+        require "account"
+      rescue Exception
+        exit 3
+      end
+      abort unless Account.send(:parse, "2") == 2 && Account.send(:parse, "nope") == 0
+    RUBY
+    report = expect_success { Polyrun::Mutation::Runner.new(root: @root, arguments: command, operators: [Polyrun::Mutation::Operators::Body.new]).call(["Account.*"]) }
+    expect(report).to include("ok" => true, "survived" => 0)
+    expect(report["killed"]).to eq(4)
+    expect(report["results"].map { |row| row["code"] }).to all(eq("KILLED"))
+  end
 end

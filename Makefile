@@ -1,4 +1,4 @@
-.PHONY: trunk-fmt trunk-check lint native-extension native-extension-test release release-legacy test test-coverage smoke-legacy smoke-engine smoke-spinel bench-load graph mutate observe measure quality-self clean
+.PHONY: trunk-fmt trunk-check lint native-extension native-extension-test release release-legacy test test-coverage smoke-legacy smoke-engine smoke-spinel bench bench-load bench-calibrate bench-cooker-propose bench-cooker-gate properties graph mutate observe measure quality-self clean
 
 # macOS Xcode linkers can reject arm64e.x1 stubs in newer MacOSX SDKs; prefer CLT when present.
 # Override with DEVELOPER_DIR=... or NATIVE_EXTENSION_MAKE=... when a different toolchain is required.
@@ -54,6 +54,10 @@ smoke-engine:
 smoke-spinel:
 	ruby usr/scripts/smoke_polyrun_spinel.rb
 
+properties:
+	bundle exec polyrun --suite properties validate
+	bundle exec polyrun --suite properties property run --seed 42
+
 graph:
 	mkdir -p tmp
 	bundle exec polyrun graph index
@@ -61,6 +65,7 @@ graph:
 mutate:
 	mkdir -p tmp
 	bundle exec polyrun --suite self mutate
+	bundle exec polyrun --suite properties mutate
 
 observe:
 	mkdir -p tmp
@@ -70,7 +75,9 @@ measure:
 	mkdir -p tmp
 	bundle exec polyrun --suite self measure
 
-quality-self: graph mutate observe measure
+quality-self: properties graph mutate observe measure
+
+bench: bench-load
 
 bench-load:
 	bundle exec ruby benchmarks/load.rb

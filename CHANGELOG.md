@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 3.3.2 (2026-12-21)
+
+- Keep a method defined when `mutate` replaces its body and the method uses a method-level `rescue` or `ensure`.
+
 ## 3.3.1 (2026-12-21)
 
 - Prevent missing or repeated examples when CI jobs use different checkout directories. In example mode, `hrw`, `rendezvous` and `weighted_hrw` now assign project files by relative path and line number. The same fix applies to entries missing from a saved `stable_cost_binpack` plan.
