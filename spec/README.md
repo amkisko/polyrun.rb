@@ -32,3 +32,5 @@ When fixing a bug: add or update a spec that fails before the fix, then implemen
 ## Environment
 
 `spec_helper.rb` clears shard and CI env vars before each example. Examples that need `POLYRUN_*` flags should set and restore them in the example or an `around` block.
+
+Release metric examples discard command output unless `SPEC_VERBOSE=1`. `make mutate` prints killed and survived counts. The direct `polyrun mutate` command still prints the full JSON report.

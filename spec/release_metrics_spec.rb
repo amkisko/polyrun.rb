@@ -1,9 +1,11 @@
 require "spec_helper"
 require_relative "../usr/lib/release_artifacts"
 require_relative "../usr/lib/release_metrics"
+require_relative "support/release_metrics"
 
 RSpec.describe ReleaseMetrics do
   include PolyrunCliHelpers
+  include ReleaseMetricsSpec
 
   around do |example|
     Dir.mktmpdir do |root|
@@ -13,7 +15,7 @@ RSpec.describe ReleaseMetrics do
       File.write(File.join(@history, "limits.json"), JSON.generate("polyrun" => {
         "max_bytes" => 500_000, "max_growth_percent" => 10
       }))
-      example.run
+      silence_release_commands { example.run }
     end
   end
 

@@ -63,9 +63,16 @@ graph:
 	bundle exec polyrun graph index
 
 mutate:
-	mkdir -p tmp
-	bundle exec polyrun --suite self mutate
-	bundle exec polyrun --suite properties mutate
+	@mkdir -p tmp
+	@bundle exec polyrun --suite self mutate --output tmp/self-mutation.json > tmp/self-mutation.stdout; \
+	status=$$?; \
+	if [ $$status -ne 0 ]; then cat tmp/self-mutation.stdout; exit $$status; fi; \
+	ruby -rjson -e 'report = JSON.parse(File.read(ARGV.fetch(0))); abort "self mutate: incomplete report" unless report["ok"]; puts "self mutate: #{report.fetch("killed")} killed, #{report.fetch("survived")} survived"' tmp/self-mutation.json
+	@bundle exec polyrun --suite properties mutate --output tmp/properties-mutation.json > tmp/properties-mutation.stdout; \
+	status=$$?; \
+	if [ $$status -ne 0 ]; then cat tmp/properties-mutation.stdout; exit $$status; fi; \
+	ruby -rjson -e 'report = JSON.parse(File.read(ARGV.fetch(0))); abort "properties mutate: incomplete report" unless report["ok"]; puts "properties mutate: #{report.fetch("killed")} killed, #{report.fetch("survived")} survived"' tmp/properties-mutation.json
+
 
 observe:
 	mkdir -p tmp
