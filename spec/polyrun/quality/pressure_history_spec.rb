@@ -32,4 +32,15 @@ RSpec.describe Polyrun::Benchmark::Pressure::History do
       expect { record(rows) }.to raise_error(ArgumentError)
     end
   end
+
+  it "uses exact upper median and nearest-index ranks per sample and keeps large counters" do
+    metrics = %w[allocations wall_ns cpu_ns].zip(%w[p95 median max]).to_h do |name, statistic|
+      [name, {"direction" => "lower", "scope" => "process", "statistic" => statistic, "absolute" => 1}]
+    end
+    history = described_class.new(series: "drain", context: context, metrics: metrics, iterations: 12)
+    samples.each { |s| s["metrics"] = metrics.transform_values { (1..11).to_a.reverse << (2**53 - 1) } }
+    row = history.record(id: "first", revision: "sample", protocol_digest: history.protocol_digest, warmups_completed: 1, samples: samples)
+    expect(row["summary"].transform_values { |v| v["median"] }).to eq("allocations" => 11, "wall_ns" => 7, "cpu_ns" => 2**53 - 1)
+    expect(row["content_digest"]).to eq(Polyrun::Quality::Evidence.digest(row.except("record_id", "summary", "content_digest")))
+  end
 end

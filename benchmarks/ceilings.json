@@ -10,7 +10,8 @@
       "MERGE_LINES": 80,
       "MERGE_FRAGMENTS": 10
     },
-    "tightened_factor": 0.85
+    "tightened_factor": 0.85,
+    "digest": "400f1dabb5009945ad0e5a4572c5b8c08d645ab9295950f329ff38979f1a5a48"
   },
   "ceilings": {
     "wall_s": 0.01137614499639312,

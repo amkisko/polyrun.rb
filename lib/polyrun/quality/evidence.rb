@@ -62,11 +62,11 @@ module Polyrun
         raise ArgumentError
       end
 
-      def path(relative)
+      def path(relative, root: Dir.pwd)
         raise ArgumentError unless relative.is_a?(String) && !relative.empty? && !relative.start_with?("~") && !relative.include?("\\") &&
           relative.split("/", -1).none? { |part| ["", ".", ".."].include?(part) }
 
-        name = File.expand_path(relative)
+        name = File.expand_path(relative, root)
         raise ArgumentError unless File.realpath(name) == name
 
         name
@@ -76,8 +76,8 @@ module Polyrun
         raise ArgumentError unless stat.owned? && (stat.mode & 0o077).zero?
       end
 
-      def read(relative, private_file: false)
-        name = path(relative)
+      def read(relative, private_file: false, root: Dir.pwd)
+        name = path(relative, root: root)
         raise ArgumentError unless File.file?(name)
 
         File.open(name, File::RDONLY | File::NOFOLLOW | File::NONBLOCK) do |file|

@@ -19,7 +19,7 @@ Use when the contract is memory layout, syscalls, drivers, kernels, tight native
 
 ## Language-runtime proximate
 
-Nearest authority is a language VM or runtime inside a native process (scheduler, GC, bytecode interpreter or JIT). The process is native; the program primarily speaks the runtime's model.
+Nearest authority is a language VM or runtime inside a native process (scheduler, GC, bytecode interpreter or JIT). The process is native; the runtime defines how the program executes.
 
 Examples: Go native; Swift with its runtime; JVM languages; CLR / .NET managed execution (ECMA-335 Virtual Execution System / CIL); BEAM (Erlang, Elixir); CPython; MRI / YARV Ruby; PHP Zend; Haskell GHC runtime; OCaml native with its runtime.
 

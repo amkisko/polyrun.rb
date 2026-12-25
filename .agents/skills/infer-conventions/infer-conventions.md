@@ -1,6 +1,6 @@
 # Infer conventions (procedure)
 
-Encode how this tree writes. Do not improve it. Do not record an aspiration in prose. A convention that matters fails a command: formatter, linter, architecture test, pack boundary, or CI path filter.
+Encode the conventions already in use. Do not record an aspiration in prose. A convention that matters fails a command: formatter, linter, architecture test, pack boundary, or CI path filter.
 
 ## Ground rules
 
@@ -12,7 +12,7 @@ Skip what an active tool already enforces. Inspect formatter, linter, codemod, a
 
 Encode decisions, not defaults. A consistent pattern earns a check only when the tree took one valid option among others, or the pattern would surprise a competent agent. Framework defaults steer nothing. A real fork is not enough on its own. Weigh the side the tree took, and encode only the side an agent would not reach for by itself. Watch for a false fork: two tools that double different things are not a choice against each other. The test for every candidate: without this check, would the next change plausibly take the other side? Only yes earns a check.
 
-Architecture choices are the highest-signal convention. Encode presence and deliberate absence. The structural pattern the tree commits to is the one no default tool decides: dedicated operation objects and how they are invoked, query objects, data objects, an events spine versus direct calls, domain or module folders. Also encode a consistent non-pattern, such as handlers querying the persistence library directly with no extra layer, so a new layer fails the suite.
+Architecture choices are the highest-signal convention. Encode presence and deliberate absence. The structural pattern the tree commits to is the one no default tool decides: dedicated operation objects and how they are invoked, query objects, data objects, event dispatch versus direct calls, domain or module folders. Also encode a consistent non-pattern, such as handlers querying the persistence library directly with no extra layer, so a new layer fails the suite.
 
 Never duplicate an existing check. Read tool config, architecture tests, pack boundaries, and CI path filters before the sweep. A dimension already enforced there is done.
 
@@ -28,7 +28,7 @@ Fan out when you can. If the environment can spawn subagents, do Step 0 yourself
 
 ### Step 0: Orient
 
-Read the package manifest (installed packages tell you which dimensions apply), formatter and linter and codemod config, architecture tests, pack or CI path filters, composed overlay files, and the application source tree. List every directory under the application root (and any modules, `src/`, packages, or domain root). Every folder beyond the framework's default skeleton is a structural pattern the tree committed to.
+Read the package manifest (installed packages tell you which dimensions apply), formatter and linter and codemod config, architecture tests, pack or CI path filters, composed overlay files, and the application source tree. List every directory under the application root (and any modules, `src/`, packages, or domain root). Every folder beyond the framework's default layout is a structural pattern the tree committed to.
 
 Done when: you have the applicable dimensions, the dimensions already enforced, and a list of every non-default application directory mapped to the pattern it represents.
 
@@ -40,9 +40,9 @@ Inspect at least these families when they apply to the tree. Stay on concepts. U
 
 - Validation and input: where rules live; typed accessors versus raw parameters.
 - Handlers and routing: single-purpose versus multi-method; fat handlers versus delegated operations; closures versus classes; where middleware is assigned; implicit binding versus manual lookup.
-- Authorization: where policy lives; where it is invoked.
+- Authorization: where code defines and applies policy.
 - Persistence: which attributes a request-derived update may set; query home (handlers versus repositories versus query objects); scopes versus dedicated builders; key type; model events.
-- Architecture: operation objects and invocation method; data objects; injection versus service location; events versus direct calls; default skeleton versus domain or module folders.
+- Architecture: operation objects and invocation method; data objects; injection versus service location; events versus direct calls; default layout versus domain or module folders.
 - Views or API: template stack versus API plus a separate client; how templates compose.
 - Schema: foreign keys; reversible versus one-way migrations; where enumerations live.
 - Tests: runner; database reset; how records are created; how this tree's own types are doubled; assertion style for comparable endpoints.

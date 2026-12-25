@@ -35,6 +35,10 @@ module Polyrun
       end
 
       def apply_overlay!(base, overlay)
+        if base["quality"].is_a?(Hash) && overlay["quality"].is_a?(Hash) && overlay["quality"].key?("history")
+          inherited = base["quality"].slice("history")
+          overlay["quality"] = deep_merge_hashes(inherited, overlay["quality"])
+        end
         errors = Tools.validate(overlay)
         raise Polyrun::Error, errors.join("; ") unless errors.empty?
 

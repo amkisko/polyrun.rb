@@ -22,7 +22,7 @@ module Polyrun
         {
           "cpu_s" => after.utime + after.stime - before.utime - before.stime,
           "child_cpu_s" => after.cutime + after.cstime - before.cutime - before.cstime,
-          "orchestrator_rss_bytes" => rss.positive? ? rss : nil
+          "orchestrator_rss_bytes" => rss&.positive? ? rss : nil
         }
       end
 

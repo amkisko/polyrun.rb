@@ -37,19 +37,13 @@ module Polyrun
 
         def aggregate(samples, label:, basis: "median")
           metrics_list = samples.map { |s| flatten_metrics(s["metrics"]) }
-          keys = SERIES_KEYS
           summary = {}
-          keys.each do |key|
-            values = metrics_list.filter_map { |m| m[key] }
+          SERIES_KEYS.each do |key|
+            values = metrics_list.map { |m| m[key] }
+            next unless values.all? { |v| v.is_a?(Numeric) && v.finite? }
             next if values.empty?
 
-            summary[key] = {
-              "samples" => values,
-              "median" => percentile(values, 0.5),
-              "max" => values.max,
-              "min" => values.min,
-              "basis_value" => (basis.to_s == "max") ? values.max : percentile(values, 0.5)
-            }
+            summary[key] = describe_series(values, basis)
           end
           wall = summary.dig("wall_s", "basis_value")
           ops = samples.first && samples.first["ops"]
@@ -66,6 +60,18 @@ module Polyrun
           }
         end
 
+        def describe_series(values, basis)
+          median = percentile(values, 0.5)
+          {
+            "samples" => values,
+            "median" => median,
+            "max" => values.max,
+            "min" => values.min,
+            "basis_value" => (basis.to_s == "max") ? values.max : median
+          }
+        end
+        private_class_method :describe_series
+
         def flatten_metrics(metrics)
           flat = metrics.dup
           flat["allocated_objects"] = metrics.dig("gc", "allocated_objects")
@@ -73,13 +79,14 @@ module Polyrun
         end
 
         def propose_ceilings(series_summary, headroom: DEFAULT_HEADROOM, keys: nil)
-          keys ||= SERIES_KEYS
+          raise ArgumentError unless headroom.finite? && headroom.positive?
+          keys ||= SERIES_KEYS & (series_summary["series"] || series_summary).keys
           keys.each_with_object({}) do |key, out|
             entry = series_summary[key] || series_summary.dig("series", key)
-            next unless entry
+            raise ArgumentError unless entry.is_a?(Hash) && entry.fetch("samples", []).size >= DEFAULT_SAMPLES
 
-            value = entry.is_a?(Hash) ? entry["basis_value"] : entry
-            next if value.nil?
+            value = entry.fetch("basis_value")
+            raise ArgumentError unless value.is_a?(Numeric) && value.finite?
 
             out[key] = value.to_f * headroom
           end

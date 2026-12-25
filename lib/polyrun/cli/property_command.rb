@@ -41,7 +41,7 @@ module Polyrun
       def dispatch_property(root, flags, settings, envelope)
         destination = report_destination(root, flags["output"]) if flags["output"]
         result = run_property_child(root, settings)
-        destination ? publish_property(destination, envelope, result) : result
+        destination ? publish_quality_report(destination, envelope, result) : result
       end
 
       def report_destination(root, file)
@@ -55,7 +55,7 @@ module Polyrun
         path
       end
 
-      def publish_property(path, envelope, result)
+      def publish_quality_report(path, envelope, result)
         require_relative "../quality/evidence"
         Quality::Evidence.publish(path, JSON.generate(envelope.merge(result)) + "\n")
         result

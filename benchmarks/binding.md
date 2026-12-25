@@ -12,6 +12,10 @@
 - primary series default: `allocated_objects` (hot-path merge cost)
 - gate / propose / write: `SCENARIO=gate|propose|write` on `benchmarks/cooker.rb`
 
+For the coverage gate use `make bench-cooker-gate`. Direct gate and write invocations must specify the stress dimensions, currently `MERGE_FILES=60 MERGE_LINES=80 MERGE_FRAGMENTS=10`. Write verifies the requested ceilings with fresh samples before saving them. Each gate sample must reproduce the stored digest of the merged output.
+
+The measured loop includes fixture generation, disk I/O, merging and result hashing. The [December audit](../docs/issues/20261225094021_pressure-regression-checks.md) changed fixture generation and added hashing while retaining the existing ceilings. Compare merge costs only under the same harness.
+
 ## Mathematical contract checks
 
 Run from the checkout. The normal RSpec suite includes the contract examples. CI also runs the operator mutations selected by the `contracts` suite and tests branch collection with a freshly compiled extension.
@@ -293,3 +297,17 @@ for version in 3.4.13 4.0.10; do RBENV_VERSION=$version ruby benchmarks/replay_p
 - The batch loss probe rotates batch sizes 1, 4, 8 and 16 for five rounds over 32 paths. Each child command sleeps 12 ms for multiples of seven and 1 ms otherwise. Terminate the first worker immediately after a successful command and before ACK. Reclaim its lease and drain with two replacements. Verify that only the lost batch ran twice. Replay time covers the repeated command body. Total time includes process startup, loss, reclaim and drain. This sample cannot establish starvation bounds.
 - History uses two records, each with five fresh processes for the same 128 paths, one warmup and 320 measured queue operations per process. Each sample has one iteration. Report the median and median absolute deviation across samples. Microseconds converted to nanoseconds retain microsecond precision. A one-iteration p95 is that sole measurement. No relative threshold or paired estimate follows from these records.
 - Replay seed 42 serially and in reversed groups of four child processes. Compare reported results and observed inputs per index including confirmations. Test the one-second timeout with a three-second callback and check for late writes after the scheduled completion. The outer wall time includes launching the CLI. This is a qualification probe, not a parallel property runner.
+
+## Recording pressure history
+
+```sh
+ruby -Ilib benchmarks/history.rb calibrate 32
+ruby -Ilib benchmarks/history.rb measure 32
+ruby -Ilib benchmarks/history.rb measure 128
+ruby -Ilib benchmarks/history.rb gate
+ruby -Ilib benchmarks/history.rb resources
+```
+
+The [episode](history-episode.json) measures construction and JSON export of an independent record with 101 samples, each containing two integer series. Raise only the observations per series. One warmup precedes three measured records per process. Calibration recovers 19 and 119 microseconds. The shared contract probe uses nearest rank for stage p95, the maximum of three in this case. Stored observation statistics follow the separate nearest-index convention in RFC 0020. Whole-loop CPU and elapsed times include checks and hashing. Storage is the size of one serialized record. The probe performs no network or history writes. RSS includes the process and fixtures.
+
+Use the maximum of five stress samples times 1.15 for initial limits. Each trial targets at least one fewer allocation than its three-process control median while retaining any tighter limit. Alternate three fresh process pairs. Compare output digests and every median with the limits. Run at least ten trials before reviewing the integrated sample. The read-only gate checks allocations and the digest. Resources checks the remaining host-specific limits as well. See the [audit](../docs/issues/20261225094021_pressure-regression-checks.md) and the [CLI guide](../docs/QUALITY.md#pressure-comparisons).

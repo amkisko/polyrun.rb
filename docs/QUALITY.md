@@ -143,3 +143,40 @@ Observe injects an opt-in Ruby TracePoint hook through RUBYOPT. It records bound
 Measure reports wall time, orchestrator CPU, waited child CPU, an orchestrator resident-memory sample, and command status. Memory is not child peak RSS; CPU is only an energy proxy. Ceilings fail closed for invalid or unavailable metrics. Local pressure commands, isolated full-process RSS measurements, and their limits are documented in [the benchmark binding](../benchmarks/quality-binding.md).
 
 All child commands use argument arrays, bounded output, a finite timeout, and process-group cancellation. Project tests and prove commands execute with the caller's authority. Copies isolate source edits, not filesystem or network access. Reports may contain project paths and command diagnostics; review them before sharing.
+
+## Pressure comparisons
+
+Use `pressure record` and `pressure compare` for independent measurements of a workload. Use `pressure diff` to alternate two trusted Git commits. [Configure a series](QUALITY_CONFIGURATION.md#pressure-settings) first. Use a fresh output name per invocation. Check the exit status and the JSON report together.
+
+From this checkout, collect two independent controls on the same implementation. Each input contains five fresh processes. Change the measured library between collections to compare different implementations. Choose identifiers that describe the actual revisions.
+
+```sh
+mkdir -p tmp
+ruby -Ilib benchmarks/timing_probe.rb input reference > tmp/reference.json
+ruby -Ilib benchmarks/timing_probe.rb input candidate > tmp/candidate.json
+ruby -Ilib bin/polyrun -c benchmarks/pressure.yml pressure record --series timing_merge --input tmp/reference.json --id first
+ruby -Ilib bin/polyrun -c benchmarks/pressure.yml pressure record --series timing_merge --input tmp/candidate.json --id second
+ruby -Ilib bin/polyrun -c benchmarks/pressure.yml pressure compare --series timing_merge --baseline first --candidate second --output tmp/comparison.json
+```
+
+The timing example checks a fixed output digest after merging three fragments, ranking paths and reloading weights. It counts Ruby objects over the whole three-repetition loop, including result checks. Its zero growth allowance is an advisory experiment. Allocations can vary across fresh processes.
+
+For another workload, the trusted adapter builds `Polyrun::Benchmark::Pressure::History.new(series:, context:, metrics:, samples:, iterations:, warmups:)` with the original measurement definitions. Write a standalone JSON object with `schema` equal to `polyrun.pressure/1`, the instance's `protocol_digest`, `series`, `revision`, `context`, `warmups_completed` and `samples`. Each sample has a zero-based unique `index`, Boolean `correct` and `metrics` mapping names to ordered arrays of unsigned integers. Verify all expected work before setting `correct`. Preserve the original precision and scope. See [the adapter](../benchmarks/timing_probe.rb) and [RFC 0020](../rfcs/0020-history-pressure-regressions.md).
+
+Repeated writes of identical evidence to one ID converge. The store rejects conflicting data. Keep the directory local and trusted. Digests detect inconsistent content and do not authenticate a writer. Each series allows 100 records and 64 MiB total, with 16 MiB per artifact. At capacity, stop writers, retain pinned baselines and comparison inputs, copy unused complete records to private storage, verify the copies, then remove only those archived originals. Each record is self-contained. No derived index or automatic promotion is involved.
+
+### Comparing Git commits
+
+```sh
+ruby -Ilib bin/polyrun -c benchmarks/pressure.yml pressure diff --series timing_merge --base HEAD^1 --candidate HEAD --probe benchmarks/timing_probe.rb
+```
+
+Use a repository root and two locally available commits. This executes trusted code with the caller's permissions. Each side uses a separate temporary checkout. Uncommitted library changes, untracked builds and submodule contents are excluded. Both sides use the same local probe file, Ruby executable and `-Ilib` from their checkout. The runner clears `RUBYOPT`, `RUBYLIB` and `BUNDLE_GEMFILE`. Only compare self-contained workloads. The adapter must check any required native build and runtime settings. No compilation or installation runs automatically.
+
+The probe gets iteration count, warmup count and zero-based pair index as arguments. Emit one JSON object with paired `context`, `warmups_completed`, `correct`, `metrics` and `digest` (64 lowercase hexadecimal characters identifying the checked answer). Keep fixtures independent across processes. Each side reuses its checkout during the run. Child commands have a 60-second timeout and 1 MiB output limit. The dispatch deadline is 600 seconds.
+
+Inspect the paired sample statistics, order, differences and interval of signed budget margins. A positive margin misses the relative limit. Mixed passing and failing pairs are inconclusive. The absolute check uses the candidate median. A suspected regression must recur on the same metric and condition with reversed starting order. An inconclusive result does not establish a speed change. Paired measurements never enter independent history.
+
+With `--profile tmp/diagnostic.json`, a confirmed regression triggers a separate StackProf run per side. Install StackProf for the probe Ruby first. Object sampling applies to allocation failures, CPU sampling otherwise. The private file includes frame names and covers the whole probe, including setup. Review it before sharing. Missing diagnostics leave the verdict intact.
+
+All three commands emit `polyrun.quality/1`. Exit 0 means PASS for the requested operation, 1 means FAIL, 2 means INVALID and 3 means INCOMPLETE. Use `--run-id` to correlate a public run label and `--output` to keep a separate report. Use existing parent directories outside the history tree. Configuration and report paths must be local. No data is uploaded by these commands.

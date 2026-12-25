@@ -1,7 +1,7 @@
 ---
 name: infer-conventions
 description: >-
-  Learn how a repository actually writes, then encode genuine forks as
+  Identify established repository conventions and encode design choices as
   executable checks. Use when the user wants to detect, infer, or
   standardize project conventions, resolve mixed patterns, or stop agents
   from inventing a second style. Documents reality by making the majority
@@ -15,7 +15,7 @@ description: >-
 Read `infer-conventions.md` in this skill directory for ground rules, steps,
 verdicts, how to choose a check, and edge cases.
 
-You are encoding how this tree writes. You are not improving it. A convention
+Encode established practice. Keep proposed changes separate. A convention
 that matters fails a command.
 
 ## Quick reference

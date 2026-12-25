@@ -68,17 +68,17 @@ module Polyrun
           end
 
           stdout, status = Open3.capture2("ps", "-o", "rss=", "-p", Process.pid.to_s)
-          return 0 unless status.success?
+          return unless status.success? && stdout.to_i.positive?
 
           stdout.strip.to_i * 1024
         rescue
-          0
+          nil
         end
 
         def heap_bytes
           ObjectSpace.memsize_of_all
         rescue
-          0
+          nil
         end
 
         def gc_sample
@@ -113,9 +113,9 @@ module Polyrun
         def memory_diff(before, after_sample)
           {
             rss: after_sample["rss_bytes"],
-            rss_delta: after_sample["rss_bytes"] - before["rss_bytes"],
+            rss_delta: after_sample["rss_bytes"] && before["rss_bytes"] && after_sample["rss_bytes"] - before["rss_bytes"],
             heap: after_sample["heap_bytes"],
-            heap_delta: after_sample["heap_bytes"] - before["heap_bytes"]
+            heap_delta: after_sample["heap_bytes"] && before["heap_bytes"] && after_sample["heap_bytes"] - before["heap_bytes"]
           }
         end
 

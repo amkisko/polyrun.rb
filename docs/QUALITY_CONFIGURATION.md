@@ -148,3 +148,32 @@ Unknown keys, malformed types, escaping source/state paths, and nonpositive reso
 `quality.spec_quality` accepts the settings documented in [SPEC_QUALITY.md](SPEC_QUALITY.md), including collection filters, thresholds, profiling, sampling, and report gates. Root `source_roots` supplies its `track_under` fallback. The existing environment activation and disable switches still apply; `POLYRUN_SPEC_QUALITY_DISABLE` always prevents collection. `POLYRUN_QUALITY` controls the observe and measure commands, not per-example collection.
 
 The default dedicated spec-quality file provides settings below the main file's `quality.spec_quality` block. An explicitly selected dedicated file overrides the main block, followed by environment and explicit Ruby API overrides. Enabling settings does not install test hooks: use the existing RSpec, Minitest, or Quick integration. Direct graph and mutation Ruby API calls are explicit opt-in; pass a resolved `Polyrun::Config::Tools.resolve` mapping as `settings:` to use the same defaults and validation.
+
+## Pressure settings
+
+Enable [pressure comparisons](QUALITY.md#pressure-comparisons) with `quality.history.enabled` or `--enable`. An explicit `--no-enable` wins. A suite may declare its own series. This sample allows up to 10 percent growth and a maximum of 12 ms for the median of the five sample statistics.
+
+```yaml
+quality:
+  history:
+    enabled: true
+    directory: tmp/pressure
+    series:
+      parse:
+        samples: 5
+        iterations: 7
+        warmups: 1
+        metrics:
+          wall_ns:
+            direction: lower
+            scope: stage
+            statistic: p95
+            relative_bp: 1000
+            absolute: 12000000
+```
+
+The example shows the defaults for the directory and counts. Use an odd sample count from 5 through 101, 1 through 10,000 iterations and at least one excluded warmup. Each metric requires a direction (`lower` or `higher`), scope (`stage`, `process`, `child`, `orchestrator` or `server`) and statistic (`p95`, `median`, `max` or `total`). Use one observation for a total and exactly the iteration count otherwise. The zero-based percentile index is the nearest integer to (n - 1) times the fraction, with ties rounded up. For seven observations p95 is the maximum.
+
+Allowed units are `wall_ns`, `cpu_ns`, `rss_bytes`, `allocations`, `reads` and `operations_per_second`. Specify `absolute`, `relative_bp` (0 through 10,000 basis points) or both. All configured limits must hold. Higher is better for throughput. With a zero throughput reference, require an absolute floor. Never substitute zero for an unavailable reading.
+
+Use public labels matching `[a-z][a-z0-9_]{0,63}` for IDs, revisions and context labels. The context requires positive integer `load`, `operations_per_iteration` and `concurrency` plus labels for `fixture_revision`, `workload_revision`, `unit`, `runtime`, `runner_class`, `instrumentation_revision`, `clock`, `isolation`, `cache_state` and `collection_mode` (`independent` or `paired`). Use separate series for different loads. Observations and bounds must be integers between 0 and 9007199254740991 inclusive.

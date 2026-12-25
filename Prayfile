@@ -41,6 +41,7 @@ tree ".agents/skills" do
   pray "amkisko/planned-release", "~> 1.2"
   pray "amkisko/infer-conventions", "~> 1.0"
   pray "amkisko/engineering-audit", "~> 2.14"
+  pray "amkisko/contract-audit", "~> 1.0"
   pray "amkisko/pressure-benchmarking", "~> 1.0"
   pray "amkisko/changelog-update", "~> 3.0"
   pray "amkisko/claims-audit", "~> 1.2"

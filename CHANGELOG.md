@@ -1,7 +1,13 @@
 # CHANGELOG
 
-## Unreleased
+## 3.4.0 (2026-12-25)
 
+- Enable experimental benchmark comparisons with `quality.history.enabled` or `--enable`.
+- Save verified workload measurements with `polyrun pressure record`. Compare them against an explicit baseline with `pressure compare` without moving the baseline.
+- Set absolute limits, relative allowances or both for elapsed time, CPU time, memory, allocations, reads and throughput.
+- Compare two trusted Git commits with `pressure diff`. Alternate the run order and repeat suspected regressions before reporting a failure. Uncommitted changes are excluded.
+- Check for `INCOMPLETE` when measurements are missing or the comparison is inconclusive. Use `--profile PATH` with StackProf to investigate a confirmed regression.
+- Reject coverage benchmark results for the wrong workload or a different merged output. Require every sample of a budgeted metric to be available.
 - Print `false` from `polyrun config` when a configuration path resolves to false. A missing path still exits 1.
 
 ## 3.3.2 (2026-12-21)

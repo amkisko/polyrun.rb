@@ -134,6 +134,8 @@ spec/polyrun/quality/native_mutation_spec.rb
 spec/polyrun/quality/observe_cli_spec.rb
 spec/polyrun/quality/observed_functions_spec.rb
 spec/polyrun/quality/package_spec.rb
+spec/polyrun/quality/pressure_command_spec.rb
+spec/polyrun/quality/pressure_diff_spec.rb
 spec/polyrun/quality/pressure_history_spec.rb
 spec/polyrun/quality/property_boundaries_spec.rb
 spec/polyrun/quality/property_cli_spec.rb

@@ -55,4 +55,14 @@ RSpec.describe Polyrun::Benchmark::Pressure do
       targets
     )).to eq(true)
   end
+
+  it "does not pass a missing target or report an unavailable probe as zero" do
+    expect(described_class.targets_met?({}, {"wall_s" => 1})).to be(false)
+    allow(described_class::ProcessSample).to receive(:rss_bytes).and_return(nil)
+    row = described_class.measure(label: "idle", extras: {"targets" => {"rss_delta_bytes" => 100}}) {}
+    expect(row["pass"]).to be(false)
+    expect(row["metrics"]["rss_delta_bytes"]).to be_nil
+    expect(row["report"]).to include("unavailable")
+    expect(described_class.targets_from(row["metrics"])).not_to have_key("rss_delta_bytes")
+  end
 end

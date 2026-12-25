@@ -1,0 +1,974 @@
+{
+  "started_at": "2026-12-25T09:45:00Z",
+  "revision": "960482a84d0e6f973c4a030157aa87fe4cf59908",
+  "runtime": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [arm64-darwin24]",
+  "load": "observations per metric in each of 101 samples",
+  "network": "not_in_scope",
+  "memory_probe_class": "process_lifetime",
+  "basis": "max * 1.15",
+  "calibration": {
+    "calibration": {
+      "record_us": 19,
+      "encode_us": 119
+    },
+    "direct": {
+      "record_us": 3727,
+      "encode_us": 42,
+      "wall_us": 10582,
+      "cpu_us": 10584,
+      "allocated_objects": 40025,
+      "storage_bytes": 28360,
+      "digest": "3b60df14ad91c5ce8b795211cf0f14e956ea66115379735136df706358785d42"
+    },
+    "rss_bytes": 25264128
+  },
+  "baseline_32": [
+    {
+      "record_us": 4113,
+      "encode_us": 43,
+      "wall_us": 11266,
+      "cpu_us": 11250,
+      "allocated_objects": 40029,
+      "storage_bytes": 28360,
+      "digest": "3b60df14ad91c5ce8b795211cf0f14e956ea66115379735136df706358785d42",
+      "rss_bytes": 25198592
+    },
+    {
+      "record_us": 5359,
+      "encode_us": 44,
+      "wall_us": 12989,
+      "cpu_us": 12147,
+      "allocated_objects": 40029,
+      "storage_bytes": 28360,
+      "digest": "3b60df14ad91c5ce8b795211cf0f14e956ea66115379735136df706358785d42",
+      "rss_bytes": 25559040
+    },
+    {
+      "record_us": 3774,
+      "encode_us": 42,
+      "wall_us": 10942,
+      "cpu_us": 10923,
+      "allocated_objects": 40029,
+      "storage_bytes": 28360,
+      "digest": "3b60df14ad91c5ce8b795211cf0f14e956ea66115379735136df706358785d42",
+      "rss_bytes": 25493504
+    }
+  ],
+  "stress_128": [
+    {
+      "record_us": 10865,
+      "encode_us": 142,
+      "wall_us": 32993,
+      "cpu_us": 32931,
+      "allocated_objects": 98207,
+      "storage_bytes": 101518,
+      "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+      "rss_bytes": 26918912
+    },
+    {
+      "record_us": 11028,
+      "encode_us": 151,
+      "wall_us": 32792,
+      "cpu_us": 32751,
+      "allocated_objects": 98207,
+      "storage_bytes": 101518,
+      "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+      "rss_bytes": 26640384
+    },
+    {
+      "record_us": 13219,
+      "encode_us": 138,
+      "wall_us": 37558,
+      "cpu_us": 35202,
+      "allocated_objects": 98207,
+      "storage_bytes": 101518,
+      "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+      "rss_bytes": 26591232
+    },
+    {
+      "record_us": 11198,
+      "encode_us": 152,
+      "wall_us": 33326,
+      "cpu_us": 33289,
+      "allocated_objects": 98207,
+      "storage_bytes": 101518,
+      "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+      "rss_bytes": 26771456
+    },
+    {
+      "record_us": 10909,
+      "encode_us": 148,
+      "wall_us": 32571,
+      "cpu_us": 32522,
+      "allocated_objects": 98207,
+      "storage_bytes": 101518,
+      "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+      "rss_bytes": 27066368
+    }
+  ],
+  "initial_limits": {
+    "record_us": 15202,
+    "encode_us": 175,
+    "wall_us": 43192,
+    "cpu_us": 40482,
+    "allocated_objects": 112938,
+    "storage_bytes": 116746,
+    "rss_bytes": 31126323
+  },
+  "initial_source": "075859667c1160ad7311095a62e5edfddd89385367b442bcefcdf0d430a066d6",
+  "trials": [
+    {
+      "trial": 1,
+      "primary": "allocated_objects",
+      "change": "Check Boolean identity without an array",
+      "control": "075859667c1160ad7311095a62e5edfddd89385367b442bcefcdf0d430a066d6",
+      "candidate": "7f4c0375258e3ebf2618be9d98e7b606521781ac481f15d1a7c7e3e197aa6665",
+      "allocation_target": 98206,
+      "failures": [],
+      "pairs": [
+        {
+          "candidate": {
+            "record_us": 10953,
+            "encode_us": 137,
+            "wall_us": 32308,
+            "cpu_us": 32264,
+            "allocated_objects": 97904,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26656768
+          },
+          "control": {
+            "record_us": 13806,
+            "encode_us": 149,
+            "wall_us": 36517,
+            "cpu_us": 34923,
+            "allocated_objects": 98207,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26820608
+          }
+        },
+        {
+          "control": {
+            "record_us": 10901,
+            "encode_us": 149,
+            "wall_us": 32555,
+            "cpu_us": 32514,
+            "allocated_objects": 98207,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26771456
+          },
+          "candidate": {
+            "record_us": 10494,
+            "encode_us": 143,
+            "wall_us": 31635,
+            "cpu_us": 31600,
+            "allocated_objects": 97904,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26542080
+          }
+        },
+        {
+          "candidate": {
+            "record_us": 10902,
+            "encode_us": 143,
+            "wall_us": 32489,
+            "cpu_us": 32419,
+            "allocated_objects": 97904,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 27049984
+          },
+          "control": {
+            "record_us": 10804,
+            "encode_us": 144,
+            "wall_us": 32578,
+            "cpu_us": 32509,
+            "allocated_objects": 98207,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26836992
+          }
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "primary": "allocated_objects",
+      "change": "Reuse fixed row keys",
+      "control": "7f4c0375258e3ebf2618be9d98e7b606521781ac481f15d1a7c7e3e197aa6665",
+      "candidate": "514dc18bb9332560649409113e82462ac245e2a6779017468ed5c0b7321e99cb",
+      "allocation_target": 97903,
+      "failures": [],
+      "pairs": [
+        {
+          "control": {
+            "record_us": 11222,
+            "encode_us": 151,
+            "wall_us": 33089,
+            "cpu_us": 32772,
+            "allocated_objects": 97904,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26787840
+          },
+          "candidate": {
+            "record_us": 10912,
+            "encode_us": 154,
+            "wall_us": 32583,
+            "cpu_us": 32545,
+            "allocated_objects": 96692,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26574848
+          }
+        },
+        {
+          "candidate": {
+            "record_us": 10921,
+            "encode_us": 147,
+            "wall_us": 32802,
+            "cpu_us": 32772,
+            "allocated_objects": 96692,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 27066368
+          },
+          "control": {
+            "record_us": 10787,
+            "encode_us": 158,
+            "wall_us": 32373,
+            "cpu_us": 32327,
+            "allocated_objects": 97904,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26722304
+          }
+        },
+        {
+          "control": {
+            "record_us": 11023,
+            "encode_us": 135,
+            "wall_us": 33141,
+            "cpu_us": 33093,
+            "allocated_objects": 97904,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26886144
+          },
+          "candidate": {
+            "record_us": 10980,
+            "encode_us": 151,
+            "wall_us": 32797,
+            "cpu_us": 32726,
+            "allocated_objects": 96692,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26935296
+          }
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "primary": "allocated_objects",
+      "change": "Check each metric name without building set difference",
+      "control": "514dc18bb9332560649409113e82462ac245e2a6779017468ed5c0b7321e99cb",
+      "candidate": "44219418ba0f65f0e69250b9a301642b773aa05c6308dbbad56ce1fbb622f451",
+      "allocation_target": 96691,
+      "failures": [
+        "allocated_objects"
+      ],
+      "pairs": [
+        {
+          "candidate": {
+            "record_us": 11167,
+            "encode_us": 157,
+            "wall_us": 33017,
+            "cpu_us": 32997,
+            "allocated_objects": 96692,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 27115520
+          },
+          "control": {
+            "record_us": 11090,
+            "encode_us": 141,
+            "wall_us": 33309,
+            "cpu_us": 33256,
+            "allocated_objects": 96692,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 27115520
+          }
+        },
+        {
+          "control": {
+            "record_us": 10556,
+            "encode_us": 143,
+            "wall_us": 32064,
+            "cpu_us": 32030,
+            "allocated_objects": 96692,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26492928
+          },
+          "candidate": {
+            "record_us": 10828,
+            "encode_us": 138,
+            "wall_us": 32754,
+            "cpu_us": 32706,
+            "allocated_objects": 96692,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26607616
+          }
+        },
+        {
+          "candidate": {
+            "record_us": 10959,
+            "encode_us": 143,
+            "wall_us": 32381,
+            "cpu_us": 32327,
+            "allocated_objects": 96692,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 27000832
+          },
+          "control": {
+            "record_us": 11094,
+            "encode_us": 149,
+            "wall_us": 33297,
+            "cpu_us": 33150,
+            "allocated_objects": 96692,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26918912
+          }
+        }
+      ]
+    },
+    {
+      "trial": 4,
+      "primary": "allocated_objects",
+      "change": "Check membership while retrieving the metric",
+      "control": "514dc18bb9332560649409113e82462ac245e2a6779017468ed5c0b7321e99cb",
+      "candidate": "e93009f77228855b0e21f2e5dd250df5d1f90a0a8e8fa6491f74e22cd803dfda",
+      "allocation_target": 96691,
+      "failures": [],
+      "pairs": [
+        {
+          "control": {
+            "record_us": 11144,
+            "encode_us": 142,
+            "wall_us": 33206,
+            "cpu_us": 33153,
+            "allocated_objects": 96692,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26886144
+          },
+          "candidate": {
+            "record_us": 11240,
+            "encode_us": 158,
+            "wall_us": 33308,
+            "cpu_us": 33156,
+            "allocated_objects": 95783,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26705920
+          }
+        },
+        {
+          "candidate": {
+            "record_us": 10691,
+            "encode_us": 140,
+            "wall_us": 32079,
+            "cpu_us": 32016,
+            "allocated_objects": 95783,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26525696
+          },
+          "control": {
+            "record_us": 10913,
+            "encode_us": 154,
+            "wall_us": 32864,
+            "cpu_us": 32824,
+            "allocated_objects": 96692,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26836992
+          }
+        },
+        {
+          "control": {
+            "record_us": 10811,
+            "encode_us": 147,
+            "wall_us": 32090,
+            "cpu_us": 32027,
+            "allocated_objects": 96692,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26869760
+          },
+          "candidate": {
+            "record_us": 10600,
+            "encode_us": 144,
+            "wall_us": 32163,
+            "cpu_us": 32125,
+            "allocated_objects": 95783,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 27066368
+          }
+        }
+      ]
+    },
+    {
+      "trial": 5,
+      "primary": "allocated_objects",
+      "change": "Use integer bounds on the index",
+      "control": "e93009f77228855b0e21f2e5dd250df5d1f90a0a8e8fa6491f74e22cd803dfda",
+      "candidate": "a97f5f190a858230b11300a3f098a63970158280d379a5500d833dc5e70a3a37",
+      "allocation_target": 95782,
+      "failures": [],
+      "pairs": [
+        {
+          "candidate": {
+            "record_us": 10903,
+            "encode_us": 146,
+            "wall_us": 32868,
+            "cpu_us": 32750,
+            "allocated_objects": 95480,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26951680
+          },
+          "control": {
+            "record_us": 10792,
+            "encode_us": 144,
+            "wall_us": 32845,
+            "cpu_us": 32801,
+            "allocated_objects": 95783,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26607616
+          }
+        },
+        {
+          "control": {
+            "record_us": 10837,
+            "encode_us": 144,
+            "wall_us": 32512,
+            "cpu_us": 32473,
+            "allocated_objects": 95783,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26673152
+          },
+          "candidate": {
+            "record_us": 10936,
+            "encode_us": 143,
+            "wall_us": 32950,
+            "cpu_us": 32917,
+            "allocated_objects": 95480,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26853376
+          }
+        },
+        {
+          "candidate": {
+            "record_us": 10972,
+            "encode_us": 149,
+            "wall_us": 32662,
+            "cpu_us": 32619,
+            "allocated_objects": 95480,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 27017216
+          },
+          "control": {
+            "record_us": 10617,
+            "encode_us": 150,
+            "wall_us": 32061,
+            "cpu_us": 32013,
+            "allocated_objects": 95783,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26804224
+          }
+        }
+      ]
+    },
+    {
+      "trial": 6,
+      "primary": "allocated_objects",
+      "change": "Avoid runtime range allocation for observations",
+      "control": "a97f5f190a858230b11300a3f098a63970158280d379a5500d833dc5e70a3a37",
+      "candidate": "a4e9b7898f633a028f1892df3fbb89204e90fff3c6b1adff4d72258f7d0ad0c6",
+      "allocation_target": 95479,
+      "failures": [],
+      "pairs": [
+        {
+          "control": {
+            "record_us": 10943,
+            "encode_us": 170,
+            "wall_us": 32733,
+            "cpu_us": 32677,
+            "allocated_objects": 95480,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26804224
+          },
+          "candidate": {
+            "record_us": 9094,
+            "encode_us": 151,
+            "wall_us": 27815,
+            "cpu_us": 27753,
+            "allocated_objects": 17908,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28917760
+          }
+        },
+        {
+          "candidate": {
+            "record_us": 8928,
+            "encode_us": 152,
+            "wall_us": 27212,
+            "cpu_us": 27184,
+            "allocated_objects": 17908,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28721152
+          },
+          "control": {
+            "record_us": 10871,
+            "encode_us": 144,
+            "wall_us": 32617,
+            "cpu_us": 32594,
+            "allocated_objects": 95480,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26591232
+          }
+        },
+        {
+          "control": {
+            "record_us": 10678,
+            "encode_us": 145,
+            "wall_us": 32272,
+            "cpu_us": 32249,
+            "allocated_objects": 95480,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 26460160
+          },
+          "candidate": {
+            "record_us": 8977,
+            "encode_us": 145,
+            "wall_us": 27111,
+            "cpu_us": 27058,
+            "allocated_objects": 17908,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28721152
+          }
+        }
+      ]
+    },
+    {
+      "trial": 7,
+      "primary": "allocated_objects",
+      "change": "Validate duplicate indices in sorted order",
+      "control": "a4e9b7898f633a028f1892df3fbb89204e90fff3c6b1adff4d72258f7d0ad0c6",
+      "candidate": "3ee940b8f9feb417b0e5af1b978b6611aaa4afbf92934a31caaa2aebdd89f4eb",
+      "allocation_target": 17907,
+      "failures": [
+        "allocated_objects"
+      ],
+      "pairs": [
+        {
+          "candidate": {
+            "record_us": 9082,
+            "encode_us": 152,
+            "wall_us": 27567,
+            "cpu_us": 27378,
+            "allocated_objects": 17908,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 29048832
+          },
+          "control": {
+            "record_us": 8949,
+            "encode_us": 163,
+            "wall_us": 27156,
+            "cpu_us": 27119,
+            "allocated_objects": 17908,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28917760
+          }
+        },
+        {
+          "control": {
+            "record_us": 9151,
+            "encode_us": 149,
+            "wall_us": 27763,
+            "cpu_us": 27684,
+            "allocated_objects": 17908,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28999680
+          },
+          "candidate": {
+            "record_us": 9197,
+            "encode_us": 146,
+            "wall_us": 27343,
+            "cpu_us": 27323,
+            "allocated_objects": 17908,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28803072
+          }
+        },
+        {
+          "candidate": {
+            "record_us": 8937,
+            "encode_us": 122,
+            "wall_us": 27046,
+            "cpu_us": 27019,
+            "allocated_objects": 17908,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28819456
+          },
+          "control": {
+            "record_us": 13872,
+            "encode_us": 152,
+            "wall_us": 35630,
+            "cpu_us": 31984,
+            "allocated_objects": 17908,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 29147136
+          }
+        }
+      ]
+    },
+    {
+      "trial": 8,
+      "primary": "allocated_objects",
+      "change": "Use direct value sort for indices",
+      "control": "a4e9b7898f633a028f1892df3fbb89204e90fff3c6b1adff4d72258f7d0ad0c6",
+      "candidate": "27a4e53471ab76d88e263ed9bdd95ebcd356611bb3d7e0c3dde1749074e2faa9",
+      "allocation_target": 17907,
+      "failures": [],
+      "pairs": [
+        {
+          "control": {
+            "record_us": 9183,
+            "encode_us": 151,
+            "wall_us": 27679,
+            "cpu_us": 27644,
+            "allocated_objects": 17908,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 29327360
+          },
+          "candidate": {
+            "record_us": 9294,
+            "encode_us": 161,
+            "wall_us": 28244,
+            "cpu_us": 28153,
+            "allocated_objects": 17902,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28753920
+          }
+        },
+        {
+          "candidate": {
+            "record_us": 9207,
+            "encode_us": 145,
+            "wall_us": 27933,
+            "cpu_us": 27873,
+            "allocated_objects": 17902,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 29097984
+          },
+          "control": {
+            "record_us": 9059,
+            "encode_us": 148,
+            "wall_us": 27172,
+            "cpu_us": 27130,
+            "allocated_objects": 17908,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28868608
+          }
+        },
+        {
+          "control": {
+            "record_us": 9072,
+            "encode_us": 149,
+            "wall_us": 27448,
+            "cpu_us": 27402,
+            "allocated_objects": 17908,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 29425664
+          },
+          "candidate": {
+            "record_us": 9050,
+            "encode_us": 165,
+            "wall_us": 27384,
+            "cpu_us": 27367,
+            "allocated_objects": 17902,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 29179904
+          }
+        }
+      ]
+    },
+    {
+      "trial": 9,
+      "primary": "allocated_objects",
+      "change": "Use one sorted copy for median deviation",
+      "control": "27a4e53471ab76d88e263ed9bdd95ebcd356611bb3d7e0c3dde1749074e2faa9",
+      "candidate": "ac8e628f14f364eefbdea512c66c7bac76369d5af663e2984888c6c59c069b7c",
+      "allocation_target": 17901,
+      "failures": [],
+      "pairs": [
+        {
+          "candidate": {
+            "record_us": 9351,
+            "encode_us": 152,
+            "wall_us": 28083,
+            "cpu_us": 28035,
+            "allocated_objects": 17896,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28819456
+          },
+          "control": {
+            "record_us": 8904,
+            "encode_us": 147,
+            "wall_us": 27086,
+            "cpu_us": 27053,
+            "allocated_objects": 17902,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28819456
+          }
+        },
+        {
+          "control": {
+            "record_us": 10189,
+            "encode_us": 146,
+            "wall_us": 29342,
+            "cpu_us": 29243,
+            "allocated_objects": 17902,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28999680
+          },
+          "candidate": {
+            "record_us": 9072,
+            "encode_us": 142,
+            "wall_us": 27390,
+            "cpu_us": 27365,
+            "allocated_objects": 17896,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28819456
+          }
+        },
+        {
+          "candidate": {
+            "record_us": 8986,
+            "encode_us": 152,
+            "wall_us": 27358,
+            "cpu_us": 27331,
+            "allocated_objects": 17896,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 29048832
+          },
+          "control": {
+            "record_us": 9200,
+            "encode_us": 165,
+            "wall_us": 28010,
+            "cpu_us": 27981,
+            "allocated_objects": 17902,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28950528
+          }
+        }
+      ]
+    },
+    {
+      "trial": 10,
+      "primary": "allocated_objects",
+      "change": "Canonicalize the sample payload once, then merge sorted metadata",
+      "control": "ac8e628f14f364eefbdea512c66c7bac76369d5af663e2984888c6c59c069b7c",
+      "candidate": "bbe321a06d6bb6540a6012a1d30c5babb8b0a947591f498852d12d3bf84e9e7a",
+      "allocation_target": 17895,
+      "failures": [],
+      "pairs": [
+        {
+          "control": {
+            "record_us": 8874,
+            "encode_us": 150,
+            "wall_us": 26997,
+            "cpu_us": 26956,
+            "allocated_objects": 17896,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 29229056
+          },
+          "candidate": {
+            "record_us": 5927,
+            "encode_us": 148,
+            "wall_us": 18087,
+            "cpu_us": 18074,
+            "allocated_objects": 10375,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28377088
+          }
+        },
+        {
+          "candidate": {
+            "record_us": 6199,
+            "encode_us": 156,
+            "wall_us": 18764,
+            "cpu_us": 18731,
+            "allocated_objects": 10375,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28852224
+          },
+          "control": {
+            "record_us": 9298,
+            "encode_us": 168,
+            "wall_us": 27775,
+            "cpu_us": 27745,
+            "allocated_objects": 17896,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28999680
+          }
+        },
+        {
+          "control": {
+            "record_us": 9117,
+            "encode_us": 149,
+            "wall_us": 27841,
+            "cpu_us": 27782,
+            "allocated_objects": 17896,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 29130752
+          },
+          "candidate": {
+            "record_us": 6029,
+            "encode_us": 152,
+            "wall_us": 18528,
+            "cpu_us": 18493,
+            "allocated_objects": 10375,
+            "storage_bytes": 101518,
+            "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+            "rss_bytes": 28442624
+          }
+        }
+      ]
+    }
+  ],
+  "ceilings": {
+    "record_us": 15202,
+    "encode_us": 175,
+    "wall_us": 43192,
+    "cpu_us": 40482,
+    "allocated_objects": 17895,
+    "storage_bytes": 116746,
+    "rss_bytes": 31126323
+  },
+  "gate": {
+    "size": 128,
+    "allocated_objects": 17895,
+    "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202"
+  },
+  "final_source": "bbe321a06d6bb6540a6012a1d30c5babb8b0a947591f498852d12d3bf84e9e7a",
+  "finished_at": "2026-12-25T09:45:11Z",
+  "integration": {
+    "source": "09153e28eb4ef2e3d40e132af3ded5aa4273b8d7415ade1f7477e729391f5ac8",
+    "probe": "108d659bf1894439f80e50a5edd7363e1c980d56b566b72078801dd42dceb7cf",
+    "result": {
+      "calibration": {
+        "calibration": {
+          "record_us": 19,
+          "encode_us": 119
+        },
+        "direct": {
+          "record_us": 6026,
+          "encode_us": 165,
+          "wall_us": 18349,
+          "cpu_us": 18324,
+          "allocated_objects": 10371,
+          "storage_bytes": 101518,
+          "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202"
+        }
+      },
+      "samples": [
+        {
+          "record_us": 6005,
+          "encode_us": 144,
+          "wall_us": 18197,
+          "cpu_us": 18159,
+          "allocated_objects": 10375,
+          "storage_bytes": 101518,
+          "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+          "rss_bytes": 26181632
+        },
+        {
+          "record_us": 6209,
+          "encode_us": 140,
+          "wall_us": 18289,
+          "cpu_us": 18268,
+          "allocated_objects": 10375,
+          "storage_bytes": 101518,
+          "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+          "rss_bytes": 26443776
+        },
+        {
+          "record_us": 6176,
+          "encode_us": 207,
+          "wall_us": 18543,
+          "cpu_us": 18519,
+          "allocated_objects": 10375,
+          "storage_bytes": 101518,
+          "digest": "95e2cb5c13e0ad0fa30bb1919d0c015e8411d0e918bdfab6a085683d0881d202",
+          "rss_bytes": 26492928
+        }
+      ],
+      "medians": {
+        "record_us": 6176,
+        "encode_us": 144,
+        "wall_us": 18289,
+        "cpu_us": 18268,
+        "allocated_objects": 10375,
+        "storage_bytes": 101518,
+        "rss_bytes": 26443776
+      },
+      "failures": []
+    }
+  }
+}

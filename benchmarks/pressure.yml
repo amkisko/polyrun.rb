@@ -1,0 +1,13 @@
+quality:
+  history:
+    enabled: true
+    series:
+      timing_merge:
+        samples: 5
+        iterations: 3
+        metrics:
+          allocations:
+            direction: lower
+            scope: process
+            statistic: total
+            relative_bp: 0

@@ -34,9 +34,9 @@ Skip when the directory already has a language. Match that language and open the
 ## Procedure
 
 1. Confirm ownership. If the path already belongs to a language tree, stop. Match that language.
-2. Name the nearest semantic authority the new code must speak: CPU/ISA or freestanding ABI, OS ABI and syscalls, browser document and style engines, a named language VM or runtime, a database engine, a GPU shader pipeline, a build or cluster orchestrator, a game or media engine, or another named host.
+2. Name the nearest semantic authority that defines how the new code executes: CPU/ISA or freestanding ABI, OS ABI and syscalls, browser document and style engines, a named language VM or runtime, a database engine, a GPU shader pipeline, a build or cluster orchestrator, a game or media engine, or another named host.
 3. Place the work in a proximity band from `references/proximity-bands.md`. The band is a house heuristic about ordinary execution placement.
-4. Shortlist languages whose common execution form lives in that band. Prefer the closest band that still meets the contract. Familiar source syntax does not move a guest into a closer band.
+4. Shortlist languages that typically execute in that band. Prefer the closest band that still meets the contract. Familiar source syntax does not move a guest into a closer band.
 5. Apply a house shortcut only when proximity and team practice agree (ruby web/API, elixir concurrent/distributed on the BEAM, rust systems/native performance, javascript/html/css browser surface).
 6. Ask the person when two candidates remain in the same band and the choice changes architecture or operability. Do not ask when the tree or authority already decides.
 7. Record in the work product: chosen language or combo, nearest authority, proximity band, and why a closer option was rejected or unavailable.

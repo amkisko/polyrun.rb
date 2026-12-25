@@ -10,6 +10,7 @@
 lib = ENV["PRESSURE_POLYRUN_LIB"] || File.expand_path("../lib", __dir__)
 $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 
+require "digest"
 require "fileutils"
 require "json"
 require "tmpdir"
@@ -48,7 +49,7 @@ module Polyrun
           when "propose" then propose!(files, lines, fragments, samples, headroom)
           when "measure" then measure_load!(files, lines, fragments, samples, label: ENV.fetch("COOKER_STAGE", "measure"))
           when "gate" then gate!(files, lines, fragments, samples)
-          when "write" then write_ceilings_from_env!
+          when "write" then write_ceilings_from_env!(files, lines, fragments, samples)
           else
             raise "Unknown SCENARIO=#{scenario.inspect}"
           end
@@ -72,6 +73,7 @@ module Polyrun
 
       def measure_load!(files, lines, fragments, samples, label:)
         storages = []
+        digests = []
         agg = Polyrun::Benchmark::Pressure::Cooker.measure_samples(
           n: samples,
           label: label,
@@ -79,7 +81,8 @@ module Polyrun
           extras: {"basis" => "median"}
         ) do
           bytes = 0
-          disk_once(files, lines, fragments) { |n| bytes += n }
+          merged = disk_once(files, lines, fragments) { |n| bytes += n }
+          digests << Digest::SHA256.hexdigest(JSON.generate(merged))
           storages << bytes
         end
         storage_med = Polyrun::Benchmark::Pressure::Cooker.percentile(storages, 0.5)
@@ -91,6 +94,9 @@ module Polyrun
           "max" => storages.max,
           "min" => storages.min
         }
+        agg["digests"] = digests
+        agg["gateable"] &&= digests.uniq.one?
+        agg["load"] = dimensions(files, lines, fragments)
         agg["network"] = "not_in_scope"
         agg["memory_probe_class"] = "process_lifetime"
         agg["report"] = format(
@@ -129,25 +135,46 @@ module Polyrun
         }
       end
 
+      def dimensions(files, lines, fragments)
+        raise ArgumentError, "invalid load" unless [files, lines, fragments].all?(&:positive?)
+
+        {"MERGE_FILES" => files, "MERGE_LINES" => lines, "MERGE_FRAGMENTS" => fragments}
+      end
+
       def gate!(files, lines, fragments, samples)
         ceilings_doc = Polyrun::Benchmark::Pressure::Cooker.load_ceilings(CEILINGS)
         ceilings = ceilings_doc["ceilings"] || ceilings_doc
         raise "missing ceilings at #{CEILINGS}; run SCENARIO=propose then SCENARIO=write" if ceilings.nil? || ceilings.empty?
 
+        raise ArgumentError, "load differs from stored ceilings" unless ceilings_doc.dig("meta", "load") == dimensions(files, lines, fragments)
+
         measured = measure_load!(files, lines, fragments, samples, label: "gate_L1")
         result = Polyrun::Benchmark::Pressure::Cooker.gate(measured, ceilings)
+        unless measured["digests"].all? { |digest| digest == ceilings_doc.dig("meta", "digest") }
+          result["failures"] << "digest"
+          result["pass"] = false
+        end
         result["report"] = "gate pass=#{result["pass"]} failures=#{result["failures"].inspect}"
         result["measured"] = measured
         result
       end
 
-      def write_ceilings_from_env!
+      def write_ceilings_from_env!(files, lines, fragments, samples)
         raw = ENV.fetch("CEILINGS_JSON")
         ceilings = JSON.parse(raw)
+        raise ArgumentError unless ceilings.is_a?(Hash) && !ceilings.empty? && ceilings.values.all? { |v| v.is_a?(Numeric) && v.finite? && v >= 0 }
+
+        load = dimensions(files, lines, fragments)
+        measured = measure_load!(files, lines, fragments, samples, label: "verify")
+        result = Polyrun::Benchmark::Pressure::Cooker.gate(measured, ceilings)
+        return result unless result["pass"]
+
         path = Polyrun::Benchmark::Pressure::Cooker.write_ceilings!(
           CEILINGS,
           ceilings,
           meta: {
+            "load" => load,
+            "digest" => measured["digests"].first,
             "propose_basis" => "median",
             "headroom" => ENV.fetch("HEADROOM", "1.15").to_f,
             "memory_probe_class" => "process_lifetime",
@@ -193,10 +220,9 @@ module Polyrun
             case rng.rand(100)
             when 0 then nil
             when 1 then "ignored"
-            else rng.rand(0..15)
+            else (rng.rand(16) + offset) % 8
             end
           end
-          row.map! { |x| x.is_a?(Integer) ? (x + offset) % 8 : x }
           h[path] = {"lines" => row}
         end
         h

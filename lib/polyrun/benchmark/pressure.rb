@@ -57,12 +57,12 @@ module Polyrun
         {
           "wall_s" => metrics["wall_s"] * factor,
           "cpu_s" => metrics["cpu_s"] * factor,
-          "rss_delta_bytes" => [metrics["rss_delta_bytes"] * factor, 0].max,
-          "heap_delta_bytes" => [metrics["heap_delta_bytes"] * factor, 0].max,
+          "rss_delta_bytes" => metrics["rss_delta_bytes"] && [metrics["rss_delta_bytes"] * factor, 0].max,
+          "heap_delta_bytes" => metrics["heap_delta_bytes"] && [metrics["heap_delta_bytes"] * factor, 0].max,
           "storage_delta_bytes" => [metrics["storage_delta_bytes"] * factor, 0].max,
           "network_in_bytes" => metrics["network_in_bytes"] * factor,
           "network_out_bytes" => metrics["network_out_bytes"] * factor
-        }
+        }.compact
       end
 
       def targets_met?(metrics, targets)
@@ -70,9 +70,8 @@ module Polyrun
 
         targets.all? do |key, limit|
           next true if limit.nil?
-          next true unless metrics.key?(key)
-
-          metrics[key].to_f <= limit.to_f
+          value = metrics[key]
+          value.is_a?(Numeric) && value.finite? && limit.is_a?(Numeric) && limit.finite? && value <= limit
         end
       end
 
@@ -104,6 +103,8 @@ module Polyrun
       end
 
       def human_bytes(value)
+        return "unavailable" if value.nil?
+
         n = value.to_f
         units = %w[B KiB MiB GiB]
         i = 0
